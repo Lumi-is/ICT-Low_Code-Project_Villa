@@ -1,16 +1,39 @@
+using Global;
 using Godot;
-using System;
-using System.Threading;
 
+[GlobalClass]
 public partial class Harvestable : Node2D, IClickable
 {
 	[Export] Sprite2D graphics;
-	string type;
+	[Export] public ResourceManager.ResourceType type;
+	[Export] public int amount;
 
 	float woodLoot;
 	float stoneLoot;
 	float magicLoot;
 	float foodLoot;
+
+    public override void _Ready()
+    {
+        OnSpawn();
+    }
+	
+	private void OnSpawn()
+	{
+		WorldManager.harvestableDict[WorldManager.GetNearestCell(GlobalPosition)] = this;
+	}
+
+	public void Destruct()
+	{
+		OnDestroy();
+		QueueFree();
+	}
+
+	private void OnDestroy()
+	{
+		WorldManager.harvestableDict.Remove(WorldManager.GetNearestCell(GlobalPosition));
+		ResourceManager.Add(type, amount);
+	}
 
 	public Sprite2D GetGraphics()
 	{

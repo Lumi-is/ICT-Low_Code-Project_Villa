@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://yq1nwpu76s2m" path="res://Scenes/Troops/TroopRook.tscn" id="7_i20cl"]
 [ext_resource type="PackedScene" uid="uid://lhit70dgmqg2" path="res://Scenes/Troops/TroopBishop.tscn" id="7_ij6p1"]
 [ext_resource type="PackedScene" uid="uid://indd0jq1d8ma" path="res://Scenes/Tile.tscn" id="7_y1la5"]
+[ext_resource type="PackedScene" uid="uid://birj8jsgmagxm" path="res://Scenes/Harvestables/HarvestableWood.tscn" id="8_ij6p1"]
 
 [node name="Root" type="Node2D" unique_id=1171577489]
 
@@ -62,3 +63,7 @@ position = Vector2(-64, -64)
 
 [node name="TroopRook" parent="." unique_id=364071834 instance=ExtResource("7_i20cl")]
 position = Vector2(64, -64)
+
+[node name="HarvestableWood" parent="." unique_id=2078667320 instance=ExtResource("8_ij6p1")]
+position = Vector2(192, -64)
+amount = 20

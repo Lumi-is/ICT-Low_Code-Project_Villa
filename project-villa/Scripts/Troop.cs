@@ -163,7 +163,16 @@ public partial class Troop : Node2D, IClickable, IDraggable
 				return false;
 			}
 			
-		} else
+		} else if (WorldManager.GetCellContentsType(releasePos) == typeof(Harvestable))
+		{
+			WorldManager.harvestableDict.TryGetValue(nearestCellToRelease, out Harvestable harvestable);
+			
+			harvestable.Destruct(); 
+			Hud.instance.ShowMessage("Resources harvested.");
+			
+			return true;
+		}
+		else 
 		{
 			return false;
 		}
