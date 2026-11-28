@@ -6,12 +6,11 @@ public partial class Building : Node2D
 {
 	public virtual void OnBuild()
 	{
-		
-
 		var nearestCell = WorldManager.GetNearestCell(GlobalPosition);
 
 		// Debug
-		GD.Print(WorldManager.buildingGrid[nearestCell[0] + 256, nearestCell[1] + 256].Name + " was built to position "+nearestCell);
+		WorldManager.buildingDict.TryGetValue(nearestCell, out Building building);
+		GD.Print(building.Name + " was built to position "+nearestCell);
 	}
 
 	public void Destruct()

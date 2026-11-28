@@ -16,18 +16,18 @@ public partial class ExplosiveSpell : Card
 
         if(WorldManager.GetCellContentsType(playPos) == typeof(Building))
         {
-            Building building = WorldManager.buildingGrid[nearestCell.X+256,nearestCell.Y+256];
+            Building building = WorldManager.buildingDict[nearestCell];
 
-            WorldManager.buildingGrid[nearestCell.X+256,nearestCell.Y+256] = null;
+            WorldManager.buildingDict[nearestCell] = null;
 
             building.Destruct();
             return true;
         } 
         else if(WorldManager.GetCellContentsType(playPos) == typeof(Troop))
         {
-            Troop troop = WorldManager.troopGrid[nearestCell.X+256,nearestCell.Y+256];
+            Troop troop = WorldManager.troopDict[nearestCell];
 
-            WorldManager.troopGrid[nearestCell.X+256,nearestCell.Y+256] = null;
+            WorldManager.troopDict[nearestCell] = null;
 
             troop.Destruct();
             return true;
