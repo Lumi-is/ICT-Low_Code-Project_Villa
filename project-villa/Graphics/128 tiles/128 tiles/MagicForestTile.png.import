@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxljxpefktf8t"
-path="res://.godot/imported/Testing tilemap tile 2-7.png-d2835404d7112c6195361cc4fb07730f.ctex"
+uid="uid://bx1wr787ppnbx"
+path="res://.godot/imported/MagicForestTile.png-4532bde7943f47b5b84b64ce8b312302.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/128 tiles/128 tiles/Testing tilemap tile 2-7.png"
-dest_files=["res://.godot/imported/Testing tilemap tile 2-7.png-d2835404d7112c6195361cc4fb07730f.ctex"]
+source_file="res://Graphics/128 tiles/128 tiles/MagicForestTile.png"
+dest_files=["res://.godot/imported/MagicForestTile.png-4532bde7943f47b5b84b64ce8b312302.ctex"]
 
 [params]
 

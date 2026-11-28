@@ -44,12 +44,14 @@ public static partial class ResourceManager
 		if (amount >= 0)
 		{
 			_amounts[(int)type] = amount;
+			Hud.instance.UpdateResourcesUI();
 		}
 	}
 
 	public static void Add(ResourceType type, int amount)
 	{
 		Set(type, Get(type) + amount);
+		Hud.instance.UpdateResourcesUI();
 	}
 
 	public static bool CanAfford(ResourceType type, int amount)

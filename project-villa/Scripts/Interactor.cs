@@ -17,10 +17,16 @@ public partial class Interactor : Node2D
 
 	[Export]
 	public int DraggablePriority = 4096;
+
+	[Export]
+	public int TroopPriority = 6;
+
 	[Export]
 	public int BuildingPriority = 4;
+
 	[Export]
-	public int TroopPriority = 2;
+	public int HarvestablePriority = 2;
+	
 	[Export]
 	public int TilePriority = 0;
 
@@ -140,14 +146,20 @@ public partial class Interactor : Node2D
 
 	private void CheckTypeAndSetPrio(IClickable clickable, int i)
 	{
-		if(clickable is IBuilding)
-		{
-			// Move this to
-			SetCanvasPriority(clickable, clickable.GetGraphics(), BuildingPriority + i);
-		} else if(clickable is Troop)
+		if(clickable is Troop)
 		{
 			SetCanvasPriority(clickable, clickable.GetGraphics(), TroopPriority + i);
-		} else if(clickable is Tile)
+			// Move this to
+			
+		} else if(clickable is Building)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), BuildingPriority + i);
+		
+		} else if(clickable is Harvestable)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), HarvestablePriority + i);
+		}
+		else if(clickable is Tile)
 		{
 			SetCanvasPriority(clickable, clickable.GetGraphics(), TilePriority + i);
 		}
@@ -155,16 +167,22 @@ public partial class Interactor : Node2D
 
 	private void CheckTypeAndSetPrio(IDraggable clickable, int i)
 	{
-		if(clickable is IBuilding)
+		if(clickable is Troop)
 		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), TroopPriority);
 			// Move this to
-			SetCanvasPriority(clickable, clickable.GetGraphics(), BuildingPriority + i);
-		} else if(clickable is Troop)
+			
+		} else if(clickable is Building)
 		{
-			SetCanvasPriority(clickable, clickable.GetGraphics(), TroopPriority + i);
-		} else if(clickable is Tile)
+			SetCanvasPriority(clickable, clickable.GetGraphics(), BuildingPriority);
+		
+		} else if(clickable is Harvestable)
 		{
-			SetCanvasPriority(clickable, clickable.GetGraphics(), TilePriority + i);
+			SetCanvasPriority(clickable, clickable.GetGraphics(), HarvestablePriority);
+		}
+		else if(clickable is Tile)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), TilePriority);
 		}
 	}
 

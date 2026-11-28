@@ -17,12 +17,12 @@ public partial class Troop : Node2D, IClickable, IDraggable
 
 	public void OnSpawn()
 	{
+		var nearestCell = WorldManager.GetNearestCell(GlobalPosition);
 		WorldManager.troopList.Add(this);
-		WorldManager.troopGrid[WorldManager.GetNearestCell(GlobalPosition)[0]+256,WorldManager.GetNearestCell(GlobalPosition)[1]+256] = this;
+		WorldManager.troopDict[nearestCell] = this;
 
 		// Debug
-		var nearestCell = WorldManager.GetNearestCell(GlobalPosition);
-		GD.Print(WorldManager.troopGrid[nearestCell[0] + 256, nearestCell[1] + 256].Name + " was spawned to position "+nearestCell);
+		GD.Print(WorldManager.troopDict[nearestCell].Name + " was spawned to position "+nearestCell);
 	}
 
 	private void OnDestroy()
@@ -114,8 +114,8 @@ public partial class Troop : Node2D, IClickable, IDraggable
 			var releasePos = GetGlobalMousePosition();
 			var nearestCellToRelease = WorldManager.GetNearestCell(releasePos);
 
-			WorldManager.troopGrid[nearestCellToStart.X+256, nearestCellToStart.Y+256] = null;
-			WorldManager.troopGrid[nearestCellToRelease.X+256,nearestCellToRelease.Y+256] = this;
+			WorldManager.troopDict[nearestCellToStart] = null;
+			WorldManager.troopDict[nearestCellToRelease] = this;
 			Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
 			Reparent(currentTile);
 			GlobalPosition = currentTile.GlobalPosition; 
@@ -140,7 +140,7 @@ public partial class Troop : Node2D, IClickable, IDraggable
 	{
 		var nearestCellToRelease = WorldManager.GetNearestCell(releasePos);
 		var nearestCellToStart = WorldManager.GetNearestCell(startPos);
-		int[] cellOffset = [nearestCellToRelease[0]-nearestCellToStart[0],nearestCellToRelease[1]-nearestCellToStart[1]];
+		var cellOffset = nearestCellToRelease-nearestCellToStart;
 
 		// Check for whether or not player is trying to move the troop too far away from original position
 		if(2 + cellOffset[0] >= viableLocations.Length || 2 + cellOffset[1] >= viableLocations.Length || 2 - cellOffset[0] < 0 || 2 - cellOffset[1] < 0) return false;
@@ -149,11 +149,10 @@ public partial class Troop : Node2D, IClickable, IDraggable
 
 		if(viableLocations[2 + cellOffset[1]][2 + cellOffset[0]] && cellContents == null)
 		{
-			
 			return true;
 		} else if(WorldManager.GetCellContentsType(releasePos) == typeof(Troop))
-		{
-			Troop troop = WorldManager.troopGrid[nearestCellToRelease[0]+256,nearestCellToRelease[1]+256];
+		{ 
+			WorldManager.troopDict.TryGetValue(nearestCellToRelease, out Troop troop);
 			if(!troop.isPlayerControlled)
 			{
 				Hud.instance.ShowMessage("Enemy troop was destroyed.");
@@ -164,7 +163,16 @@ public partial class Troop : Node2D, IClickable, IDraggable
 				return false;
 			}
 			
-		} else
+		} else if (WorldManager.GetCellContentsType(releasePos) == typeof(Harvestable))
+		{
+			WorldManager.harvestableDict.TryGetValue(nearestCellToRelease, out Harvestable harvestable);
+			
+			harvestable.Destruct(); 
+			Hud.instance.ShowMessage("Resources harvested.");
+			
+			return true;
+		}
+		else 
 		{
 			return false;
 		}

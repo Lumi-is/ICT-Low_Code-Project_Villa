@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Godot;
 
 namespace Global
@@ -9,14 +10,17 @@ namespace Global
 		public static float tileSize = 128;
 
 		public static Tile highlightedTile; 
-		public static List<List<Tile>> groundLevelGrid;
-		public static List<List<Tile>> treeLevelGrid;
-		public static Building[,] buildingGrid = new Building[512,512];
-		public static Troop[,] troopGrid = new Troop[512,512];
-		public static List<Building> buildingList = new();
-		public static List<Troop> troopList = new();
+		// Change these to be dictionaries or lists later
+		//public static Building[,] buildingGrid = new Building[512,512];
+		//public static Troop[,] troopGrid = new Troop[512,512];
 
-		private static readonly Dictionary<Vector2I, Tile> _tiles = new();
+		public static List<Building> buildingList = [];
+		public static List<Troop> troopList = [];
+
+		public static Dictionary<Vector2I, Tile> tileDict = new();
+		public static Dictionary<Vector2I, Troop> troopDict = new();
+		public static Dictionary<Vector2I, Building> buildingDict = new();
+		public static Dictionary<Vector2I, Harvestable> harvestableDict = new();
 
 		public static Vector2I GetNearestCell(Vector2 position)
 		{
@@ -66,29 +70,29 @@ namespace Global
 		public static void Reset()
 		{
 			highlightedTile = null;
-			_tiles.Clear();
-			Array.Clear(buildingGrid, 0, buildingGrid.Length);
+			tileDict.Clear();
+			buildingDict.Clear();
+			troopDict.Clear();
+			harvestableDict.Clear();
 		}
 
-		public static void RegisterTile(Tile tile)
+		public static void Register(Node2D obj)
 		{
-			if (tile == null)
-			{
-				return;
-			}
+			Vector2I index = GetNearestCell(obj.GlobalPosition);
 
-			Vector2I index = GetGridIndex(tile.GlobalPosition);
-
-			if (IsValidIndex(index))
+			if(obj is Tile)
 			{
-				_tiles[index] = tile;
+				tileDict[index] = (Tile)obj;
+			} else if(obj is Harvestable)
+			{
+				harvestableDict[index] = (Harvestable)obj;
 			}
 		}
 
 		public static Tile GetTileAtWorldPosition(Vector2 worldPosition)
 		{
-			Vector2I index = GetGridIndex(worldPosition);
-			_tiles.TryGetValue(index, out Tile tile);
+			Vector2I index = GetNearestCell(worldPosition);
+			tileDict.TryGetValue(index, out Tile tile);
 			return tile;
 		}
 
@@ -99,8 +103,9 @@ namespace Global
 				return false;
 			}
 
-			Vector2I index = GetGridIndex(tile.GlobalPosition);
-			return IsValidIndex(index) && buildingGrid[index.X, index.Y] == null;
+			Vector2I index = GetNearestCell(tile.GlobalPosition);
+			buildingDict.TryGetValue(index, out Building building);
+			return building == null;
 		}
 
 		public static void MoveOwner(Node2D someSnappable, Vector2 snapPos)
@@ -177,18 +182,18 @@ namespace Global
 
 		public static bool TryPlace(object placeable, Vector2 pos)
 		{
-			Vector2 gridIndex = new(GetNearestCell(pos)[0]+256, GetNearestCell(pos)[1]+256);
-			Building building = buildingGrid[(int)gridIndex.X, (int)gridIndex.Y];
-			Troop troop = troopGrid[(int)gridIndex.X, (int)gridIndex.Y];
+			Vector2I gridIndex = GetNearestCell(pos);
+			buildingDict.TryGetValue(gridIndex, out Building building);
+			troopDict.TryGetValue(gridIndex, out Troop troop);
 
 			if(building == null && troop == null && placeable is Building)
 			{
-				building = buildingGrid[(int)gridIndex.X, (int)gridIndex.Y] = (Building)placeable;
+				buildingDict[gridIndex] = (Building)placeable;
 				buildingList.Add(building);
 				return true;
 			} else if (building == null && troop == null && placeable is Troop)
 			{
-				troop = troopGrid[(int)gridIndex.X, (int)gridIndex.Y] = (Troop)placeable;
+				troop = troopDict[gridIndex] = (Troop)placeable;
 				troopList.Add(troop);
 				
 				return true;
@@ -203,28 +208,37 @@ namespace Global
 		{
 			var nearestCell = GetNearestCell(pos);
 
-			if(buildingGrid[nearestCell[0] + 256, nearestCell[1] + 256] != null)
+			buildingDict.TryGetValue(nearestCell, out Building b);
+			troopDict.TryGetValue(nearestCell, out Troop t);
+			harvestableDict.TryGetValue(nearestCell, out Harvestable h);
+
+			if(b != null)
 			{
 				return typeof(Building);
-			} else if(troopGrid[nearestCell[0] + 256, nearestCell[1] + 256] != null)
+			} else if(t != null)
 			{
 				return typeof(Troop);
+			} else if(h != null)
+			{
+				return typeof(Harvestable);
 			} else
 			{
 				return null;
 			}
 		}
 
+		/*
 		private static Vector2I GetGridIndex(Vector2 worldPosition)
 		{
 			Vector2 cell = new(GetNearestCell(worldPosition)[0],GetNearestCell(worldPosition)[1]);
 			return new Vector2I(Mathf.RoundToInt(cell.X) + 256, Mathf.RoundToInt(cell.Y) + 256);
-		}
+		}*/
 
+		/*
 		private static bool IsValidIndex(Vector2I index)
 		{
 			return index.X >= 0 && index.X < buildingGrid.GetLength(0)
 				&& index.Y >= 0 && index.Y < buildingGrid.GetLength(1);
-		}
+		}*/
 	}
 }

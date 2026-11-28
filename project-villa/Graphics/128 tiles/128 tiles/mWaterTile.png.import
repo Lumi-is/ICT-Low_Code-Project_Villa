@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx1wr787ppnbx"
-path="res://.godot/imported/Testing tilemap tile 10-2.png-e3de517c8b2c65a055a3c0bf969a0489.ctex"
+uid="uid://bxljxpefktf8t"
+path="res://.godot/imported/mWaterTile.png-985ade212f254455e200fdddab099d88.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/128 tiles/128 tiles/Testing tilemap tile 10-2.png"
-dest_files=["res://.godot/imported/Testing tilemap tile 10-2.png-e3de517c8b2c65a055a3c0bf969a0489.ctex"]
+source_file="res://Graphics/128 tiles/128 tiles/mWaterTile.png"
+dest_files=["res://.godot/imported/mWaterTile.png-985ade212f254455e200fdddab099d88.ctex"]
 
 [params]
 
