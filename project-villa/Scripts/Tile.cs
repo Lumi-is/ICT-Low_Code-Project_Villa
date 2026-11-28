@@ -10,7 +10,7 @@ public partial class Tile : Node2D, IClickable
 
     public override void _Ready()
     {
-        WorldManager.MoveOwner(this, WorldManager.CalculateSnapPos(GlobalPosition));
+        GlobalPosition = WorldManager.CalculateSnapPos(GlobalPosition);
         WorldManager.Register(this);
     }
 

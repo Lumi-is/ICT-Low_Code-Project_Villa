@@ -13,6 +13,7 @@ troopType = "bishop"
 graphics = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
+z_index = 1
 texture = ExtResource("1_87t73")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
