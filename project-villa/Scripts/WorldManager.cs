@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using Godot;
 
 namespace Global
@@ -9,14 +10,17 @@ namespace Global
 		public static float tileSize = 128;
 
 		public static Tile highlightedTile; 
-		public static List<List<Tile>> groundLevelGrid;
-		public static List<List<Tile>> treeLevelGrid;
-		public static Building[,] buildingGrid = new Building[512,512];
-		public static Troop[,] troopGrid = new Troop[512,512];
-		public static List<Building> buildingList = new();
-		public static List<Troop> troopList = new();
+		// Change these to be dictionaries or lists later
+		//public static Building[,] buildingGrid = new Building[512,512];
+		//public static Troop[,] troopGrid = new Troop[512,512];
 
-		private static readonly Dictionary<Vector2I, Tile> _tiles = new();
+		public static List<Building> buildingList = [];
+		public static List<Troop> troopList = [];
+
+		private static readonly Dictionary<Vector2I, Tile> tileDict = new();
+		private static readonly Dictionary<Vector2I, Tile> troopDict = new();
+		private static readonly Dictionary<Vector2I, Tile> buildingDict = new();
+		private static readonly Dictionary<Vector2I, Harvestable> harvestableDict = new();
 
 		public static Vector2I GetNearestCell(Vector2 position)
 		{
@@ -66,29 +70,34 @@ namespace Global
 		public static void Reset()
 		{
 			highlightedTile = null;
-			_tiles.Clear();
+			tileDict.Clear();
 			Array.Clear(buildingGrid, 0, buildingGrid.Length);
 		}
 
-		public static void RegisterTile(Tile tile)
+		public static void Register(Node2D obj)
 		{
-			if (tile == null)
+			if (obj == null)
 			{
 				return;
 			}
 
-			Vector2I index = GetGridIndex(tile.GlobalPosition);
+			Vector2I index = GetGridIndex(obj.GlobalPosition);
 
-			if (IsValidIndex(index))
+			if(obj is Tile)
 			{
-				_tiles[index] = tile;
+				tileDict[index] = (Tile)obj;
+			} else if(obj is Harvestable)
+			{
+				harvestableDict[index] = (Harvestable)obj;
 			}
+
+			
 		}
 
 		public static Tile GetTileAtWorldPosition(Vector2 worldPosition)
 		{
 			Vector2I index = GetGridIndex(worldPosition);
-			_tiles.TryGetValue(index, out Tile tile);
+			tileDict.TryGetValue(index, out Tile tile);
 			return tile;
 		}
 
