@@ -16,6 +16,7 @@ public partial class CardView : Control
 	private Label _description;
 	private Label _category;
 	private ColorRect _icon;
+	private TextureRect _artwork;
 	private PanelContainer _panel;
 	private StyleBoxFlat _style;
 
@@ -29,6 +30,7 @@ public partial class CardView : Control
 		_description = GetNode<Label>("%Description");
 		_category = GetNode<Label>("%Category");
 		_icon = GetNode<ColorRect>("%IconPanel");
+		_artwork = GetNodeOrNull<TextureRect>("%Artwork");
 		_panel = GetNode<PanelContainer>("%Panel");
 
 		_style = new StyleBoxFlat
@@ -156,6 +158,13 @@ public partial class CardView : Control
 		_category.Text = Card.Category.ToUpper();
 		_style.BorderColor = Card.AccentColor;
 		_icon.Color = Card.AccentColor.Darkened(0.65f);
+
+		if (_artwork != null)
+		{
+			Texture2D artwork = Card.GetArtwork();
+			_artwork.Texture = artwork;
+			_artwork.Visible = artwork != null;
+		}
 	}
 
 	private static void SetCostLabel(Label label, int amount, Color accent)

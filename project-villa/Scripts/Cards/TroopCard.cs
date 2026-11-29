@@ -7,6 +7,11 @@ public partial class TroopCard : Card
 {
 	[Export] public string path = "res://Scenes/Troops/TroopRook.tscn";
 
+	public override Texture2D GetArtwork()
+	{
+		return TextureFromScene(path);
+	}
+
 	public override bool TryPlay(CardPlayController game, Vector2 playPos)
 	{
 		Tile target = WorldManager.GetTileAtWorldPosition(playPos);
