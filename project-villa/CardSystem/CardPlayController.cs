@@ -5,6 +5,7 @@ namespace ProjectVilla.Cards;
 [GlobalClass]
 public partial class CardPlayController : Node2D
 {
+	public static CardPlayController instance;
 	[Export] public NodePath HudPath = "../..";
 	[Export] public NodePath HandPath = "../../BottomPanel/HBoxContainer/CardHandSection/CardHand";
 
@@ -13,6 +14,7 @@ public partial class CardPlayController : Node2D
 
 	public override void _Ready()
 	{
+		instance = this;
 		Hud = GetNodeOrNull<Hud>(HudPath);
 		Hand = GetNodeOrNull<CardHand>(HandPath);
 	}

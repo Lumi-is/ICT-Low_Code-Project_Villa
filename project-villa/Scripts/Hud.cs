@@ -43,8 +43,21 @@ public partial class Hud : CanvasLayer
 
 	public int MessageVersion { get; private set; }
 
+    public override void _Process(double delta)
+    {
+        if(TurnManager.instance.currentPhase == "playerActionPhase")
+		{
+			Show();
+		} else
+		{
+			Hide();
+		}
+    }
+
+
 	public override void _Ready()
 	{
+		Hide();
 		instance = this;
 		ProcessMode = ProcessModeEnum.Always;
 		ResourceManager.Reset();

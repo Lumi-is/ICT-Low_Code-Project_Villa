@@ -8,12 +8,13 @@ radius = 256.0
 
 [node name="TroopRook" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
 scale = Vector2(0.25, 0.25)
+priority = 4
 script = ExtResource("1_v5yy3")
 troopType = "rook"
 graphics = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
-z_index = 1
+z_index = 4
 texture = ExtResource("1_vn7u4")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]

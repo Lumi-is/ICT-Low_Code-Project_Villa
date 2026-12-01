@@ -12,14 +12,19 @@ using System;
 
 public partial class TownCentreBuilding : Building
 {
+
+	public static TownCentreBuilding instance;
 	[Export]
 	public int level2Requirement = 5;
 	[Export]
 	public int level3Requirement = 15;
 	public static int amountOfHousing;
 
+	public int level = 1;
+
     public override void _Ready()
     {
+		instance = this;
 		WorldManager.buildingList.Add(this);
     }
 
@@ -27,7 +32,7 @@ public partial class TownCentreBuilding : Building
 	{
 		amountOfHousing = 0;
 		
-		foreach (IBuilding building in WorldManager.buildingList)
+		foreach (Building building in WorldManager.buildingList)
 		{
 			if (building is HousingBuilding)
 			{
@@ -45,6 +50,8 @@ public partial class TownCentreBuilding : Building
 			}
 		}
 	}
+
+
 
 	public override void OnTurnStart()
 	{

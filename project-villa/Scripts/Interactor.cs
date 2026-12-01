@@ -90,6 +90,7 @@ public partial class Interactor : Node2D
 
 	public override void _Process(double delta)
 	{
+		if(TurnManager.instance.currentPhase != "playerActionPhase") return;
 		mousePos = GetGlobalMousePosition();
 
 		if (_draggedCard != null)

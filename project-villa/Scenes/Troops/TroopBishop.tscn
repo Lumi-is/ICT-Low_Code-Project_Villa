@@ -7,13 +7,14 @@
 radius = 265.08865
 
 [node name="TroopBishop" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
+z_index = 4
 scale = Vector2(0.25, 0.25)
 script = ExtResource("2_483v5")
 troopType = "bishop"
 graphics = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
-z_index = 1
+z_index = 4
 texture = ExtResource("1_87t73")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
