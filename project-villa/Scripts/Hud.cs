@@ -115,7 +115,7 @@ public partial class Hud : CanvasLayer
 		for (int i = 0; i < _resourceNames.Length; i++)
 		{
 			ResourceManager.ResourceType type = (ResourceManager.ResourceType)i;
-			parts.Add(ResourceManager.Get(type) + " : [img=24x24]" + _resourceIcons[i] + "[/img] " + _resourceNames[i]);
+			parts.Add(ResourceManager.Get(type) + " : [img=32x32]" + _resourceIcons[i] + "[/img] " + _resourceNames[i]);
 		}
 
 		ResourcesLabel.Text = string.Join("\n", parts);

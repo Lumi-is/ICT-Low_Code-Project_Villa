@@ -6,8 +6,17 @@ public partial class OptionsMenu : CanvasLayer
 	public delegate void ClosedEventHandler();
 
 	[Export] private HSlider _sfxSlider;
+	[Export] private OptionButton _windowModeOption;
+	[Export] private OptionButton _resolutionOption;
 	[Export] private Button _creditsButton;
 	[Export] private Button _backButton;
+
+	private static readonly Vector2I[] _resolutions =
+	{
+		new Vector2I(1280, 720),
+		new Vector2I(1600, 900),
+		new Vector2I(1920, 1080)
+	};
 
 	[Export(PropertyHint.File, "*.tscn")]
 	public string CreditsScenePath = "res://Scenes/credits_menu.tscn";
@@ -17,10 +26,25 @@ public partial class OptionsMenu : CanvasLayer
 		ProcessMode = ProcessModeEnum.Always;
 
 		_sfxSlider ??= GetNode<HSlider>("%SfxSlider");
+		_windowModeOption ??= GetNode<OptionButton>("%WindowModeOption");
+		_resolutionOption ??= GetNode<OptionButton>("%ResolutionOption");
 		_creditsButton ??= GetNode<Button>("%CreditsButton");
 		_backButton ??= GetNode<Button>("%BackButton");
 
+		_windowModeOption.Clear();
+		_windowModeOption.AddItem("Windowed");
+		_windowModeOption.AddItem("Fullscreen");
+		_windowModeOption.Selected = 1;
+
+		_resolutionOption.Clear();
+		_resolutionOption.AddItem("1280 x 720");
+		_resolutionOption.AddItem("1600 x 900");
+		_resolutionOption.AddItem("1920 x 1080");
+		_resolutionOption.Selected = 2;
+
 		_sfxSlider.ValueChanged += OnSfxVolumeChanged;
+		_windowModeOption.ItemSelected += OnWindowModeSelected;
+		_resolutionOption.ItemSelected += OnResolutionSelected;
 		_creditsButton.Pressed += OnCreditsPressed;
 		_backButton.Pressed += OnBackPressed;
 
@@ -41,6 +65,45 @@ public partial class OptionsMenu : CanvasLayer
 
 		float db = value > 0.0 ? Mathf.LinearToDb((float)value) : -60f;
 		AudioServer.SetBusVolumeDb(bus, db);
+	}
+
+	private void OnWindowModeSelected(long index)
+	{
+		if (index == 0)
+		{
+			DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+			ApplySelectedResolution();
+		}
+		else if (index == 1)
+		{
+			DisplayServer.WindowSetMode(DisplayServer.WindowMode.ExclusiveFullscreen);
+			ApplySelectedResolution();
+		}
+	}
+
+	private void OnResolutionSelected(long index)
+	{
+		if (index < 0 || index >= _resolutions.Length)
+		{
+			return;
+		}
+
+		ApplyWindowSize(_resolutions[index]);
+	}
+
+	private void ApplySelectedResolution()
+	{
+		int index = _resolutionOption.Selected;
+		if (index >= 0 && index < _resolutions.Length)
+		{
+			ApplyWindowSize(_resolutions[index]);
+		}
+	}
+
+	private void ApplyWindowSize(Vector2I size)
+	{
+		GetTree().Root.Size = size;
+		DisplayServer.WindowSetSize(size, 0);
 	}
 
 	private void OnCreditsPressed()

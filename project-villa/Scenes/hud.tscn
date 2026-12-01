@@ -40,9 +40,10 @@ script = ExtResource("4_controller")
 HandPath = NodePath("../../HBoxContainer/CardHandSection/CardHand")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=429358879]
-offset_top = 448.0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_left = 764.0
+offset_top = 877.0
+offset_right = 1916.0
+offset_bottom = 1077.0
 
 [node name="SpacerLeft" type="Control" parent="HBoxContainer" unique_id=52933357]
 layout_mode = 2
@@ -90,15 +91,16 @@ ControllerPath = NodePath("../../../CardSystem/CardPlayController")
 Controller = NodePath("../../../CardSystem/CardPlayController")
 
 [node name="resources" type="RichTextLabel" parent="." unique_id=1479460138]
-custom_minimum_size = Vector2(260, 0)
+custom_minimum_size = Vector2(360, 0)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -260.0
-offset_bottom = 200.0
+offset_left = -360.0
+offset_bottom = 300.0
 grow_horizontal = 0
 size_flags_vertical = 0
 theme_override_fonts/normal_font = ExtResource("6_43w4t")
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 horizontal_alignment = 2
 
