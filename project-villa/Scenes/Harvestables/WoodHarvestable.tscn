@@ -7,11 +7,13 @@
 radius = 64.0
 
 [node name="WoodHarvestable" type="Area2D" unique_id=2098830247 node_paths=PackedStringArray("graphics")]
+z_index = 1
 script = ExtResource("1_kg47b")
 graphics = NodePath("Sprite2D")
 amount = 20
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1896520029]
+z_index = 1
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("2_kg47b")
 

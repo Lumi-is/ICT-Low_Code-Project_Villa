@@ -128,8 +128,19 @@ namespace Global
 
 		public static bool InstantiateObject(Vector2 pos, string path, Tile targetTile)
 		{
-			// If object would be too far from an existing troop, it can't be instantiated - Work more this to make it more understandable and include buildings
-			if(Compute.Distance(targetTile.GlobalPosition, GetNearestTroop(targetTile.GlobalPosition, troopList).GlobalPosition) > maxPlaceableDistance) return false;
+			// If object would be too far from an existing troop, it can't be instantiated
+			var t = GetNearestTroopOrNull(targetTile.GlobalPosition, troopList);
+			var b = GetNearestBuildingOrNull(targetTile.GlobalPosition, buildingList);
+
+			if(t != null)
+			{
+				if(Compute.Distance(targetTile.GlobalPosition, t.GlobalPosition) > maxPlaceableDistance) return false;
+			}
+			if(b != null)
+			{
+				if(Compute.Distance(targetTile.GlobalPosition, b.GlobalPosition) > maxPlaceableDistance) return false;
+			}
+			
 			if (targetTile == null)	return false;
 			
 
@@ -190,12 +201,12 @@ namespace Global
 			if(building == null && troop == null && placeable is Building)
 			{
 				buildingDict[gridIndex] = (Building)placeable;
-				buildingList.Add(building);
+				//buildingList.Add(building);
 				return true;
 			} else if (building == null && troop == null && placeable is Troop)
 			{
 				troop = troopDict[gridIndex] = (Troop)placeable;
-				troopList.Add(troop);
+				//troopList.Add(troop);
 				
 				return true;
 			}
@@ -228,7 +239,7 @@ namespace Global
 			}
 		}
 
-		public static Troop GetNearestTroop(Vector2 pos, List<Troop> nodes)
+		public static Troop GetNearestTroopOrNull(Vector2 pos, List<Troop> nodes)
 		{
 			for (int i = 0; i < nodes.Count - 1;)
 			{
@@ -245,11 +256,17 @@ namespace Global
 				}
 			}
 
-			return nodes[0];
+			if(nodes.Count > 0)
+			{
+				return nodes[0];
+			} else
+			{
+				return null;
+			}
 		}
 
-		/*
-		public static Building GetNearestBuilding(Vector2 pos, List<Building> nodes)
+		
+		public static Building GetNearestBuildingOrNull(Vector2 pos, List<Building> nodes)
 		{
 			for (int i = 0; i < nodes.Count - 1;)
 			{
@@ -266,8 +283,14 @@ namespace Global
 				}
 			}
 
-			return nodes[0];
-		}*/
+			if(nodes.Count > 0)
+			{
+				return nodes[0];
+			} else
+			{
+				return null;
+			}
+		}
 
 		/*
 		private static Vector2I GetGridIndex(Vector2 worldPosition)

@@ -7,6 +7,8 @@ public partial class Building : Node2D
 	public virtual void OnBuild()
 	{
 		var nearestCell = WorldManager.GetNearestCell(GlobalPosition);
+		WorldManager.buildingList.Add(this);
+		WorldManager.buildingDict[nearestCell] = this;
 
 		// Debug
 		WorldManager.buildingDict.TryGetValue(nearestCell, out Building building);
