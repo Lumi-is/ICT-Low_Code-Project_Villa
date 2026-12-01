@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://p2g1wquqbqwl" path="res://Scripts/TurnManager.cs" id="2_x8jca"]
 [ext_resource type="PackedScene" uid="uid://yq1nwpu76s2m" path="res://Scenes/Troops/TroopRook.tscn" id="7_i20cl"]
 [ext_resource type="PackedScene" uid="uid://lhit70dgmqg2" path="res://Scenes/Troops/TroopBishop.tscn" id="7_ij6p1"]
+[ext_resource type="PackedScene" uid="uid://c85sw3nmty5fh" path="res://Scenes/Harvestables/WoodHarvestable.tscn" id="8_ij6p1"]
 [ext_resource type="PackedScene" uid="uid://da31eg5fxekkf" path="res://Scenes/Tilesets/FieldTileset.tscn" id="8_y1la5"]
 
 [node name="Root" type="Node2D" unique_id=1171577489]
@@ -50,3 +51,15 @@ position = Vector2(-320, 320)
 
 [node name="FieldTileset4" parent="GlobalTileParent" unique_id=1217341691 instance=ExtResource("8_y1la5")]
 position = Vector2(320, 320)
+
+[node name="WoodHarvestable" parent="GlobalTileParent" unique_id=2098830247 instance=ExtResource("8_ij6p1")]
+position = Vector2(-192, 64)
+
+[node name="WoodHarvestable2" parent="GlobalTileParent" unique_id=1814955936 instance=ExtResource("8_ij6p1")]
+position = Vector2(-64, 192)
+
+[node name="WoodHarvestable3" parent="GlobalTileParent" unique_id=639352381 instance=ExtResource("8_ij6p1")]
+position = Vector2(-64, 64)
+
+[node name="WoodHarvestable4" parent="GlobalTileParent" unique_id=418682943 instance=ExtResource("8_ij6p1")]
+position = Vector2(-192, -64)

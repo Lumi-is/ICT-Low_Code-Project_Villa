@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c85sw3nmty5fh"]
 
 [ext_resource type="Script" uid="uid://bm5ugyh5huo3n" path="res://Scripts/Harvestable.cs" id="1_kg47b"]
-[ext_resource type="Texture2D" uid="uid://blr10att2t2j3" path="res://Graphics/icon.svg" id="2_8q1yv"]
+[ext_resource type="Texture2D" uid="uid://ctiagdcds2dbx" path="res://Graphics/bunch_of_trees.png" id="2_kg47b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ab2ii"]
 radius = 64.0
@@ -12,7 +12,8 @@ graphics = NodePath("Sprite2D")
 amount = 20
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1896520029]
-texture = ExtResource("2_8q1yv")
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_kg47b")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=789540082]
 shape = SubResource("CircleShape2D_ab2ii")
