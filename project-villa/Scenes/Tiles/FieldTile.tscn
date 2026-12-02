@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cbe8lwofjvukb"]
 
-[ext_resource type="Texture2D" uid="uid://wavbu1xddf0x" path="res://Graphics/128 tiles/128 tiles/FieldTile.png" id="1_iof5j"]
+[ext_resource type="Texture2D" uid="uid://bvrhieub0kwhj" path="res://Graphics/Tiles/full_field_tile.png" id="1_nw04u"]
 [ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_r4md0"]
 [ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/tile_basic_border.png" id="3_nw04u"]
 
@@ -10,7 +10,7 @@ size = Vector2(126, 128)
 [node name="FieldTile" type="Node2D" unique_id=510889725]
 
 [node name="Graphics" type="Sprite2D" parent="." unique_id=1265410453]
-texture = ExtResource("1_iof5j")
+texture = ExtResource("1_nw04u")
 
 [node name="Area2D" type="Area2D" parent="Graphics" unique_id=850750638 node_paths=PackedStringArray("graphics")]
 script = ExtResource("2_r4md0")

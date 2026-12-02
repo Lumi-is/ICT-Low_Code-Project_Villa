@@ -1,9 +1,51 @@
 using System;
+using System.Collections.Generic;
+using Global;
 using Godot;
-public partial class Enemy : Node
+using ProjectVilla.Cards;
+public partial class Enemy : Node2D
 {
 	// When called from turnManager, needs to go through all AI actions and then pass onto next enemy.
+	/*
+	Enemy AI has three states:
 
+	1. Turn Start: Enemy gets resources and cards the same as a real player would.
+
+	2. Playing card(s): Enemy plays a random card from available card pool. Goes through list of possible cards (the ones the enemy has enough resources to play) and picks a randomized one.
+
+	3. Moving troop(s): Enemy moves troops according to a priority system:
+
+	Priority A: Player: If troops see player troops or buildings, try to destroy them (If troops are close enough)
+
+	Priority B: Resources: If enemy can see harvestables, it tries to get to them and harvest them
+
+	Priority C: Random: Random movement
+
+
+	Further troop movement calculation planning:
+
+	1. Get nearest objective
+
+	2. Get the direction the objective is in (positive or negative x and y?)
+
+	3. Save movement possibilities which align with the given direction to a list
+
+	4. Sort the list depending on distance to the objective
+
+	5. Go through list and move to first possible position
+
+	If priority is random, set a random objective
+
+	After completing every task, enemy marks their turn as done
+	*/
+
+	[Export] public int woodAmount;
+	[Export] public int stoneAmount;
+	[Export] public int magicAmount;
+	[Export] public int foodAmount;
+	List<Card> hand = new();
+	[Export] public int townCentreLevel = 1;
+	[Export] public int turnCardPlayAmount = 1;
 
 	// List of different enemy actions which the AI goes through during each turn
 	public string[] enemyActions = 
@@ -17,14 +59,73 @@ public partial class Enemy : Node
 	// Whether or not all actions are done
 	public bool isInPlay;
 
+    public override void _Ready()
+    {
+        TurnManager.enemyList.Add(this);
+    }
+
+	public void ResetAction()
+	{
+		currentAction = enemyActions[0];
+	}
 
 	// Does current action
 	public void DoCurrentAction()
 	{
+		Random r = new();
 		switch (currentAction)
 		{
+			// 1. Turn Start: Enemy gets resources and cards the same as a real player would.
 			case "startTurn":
 				isInPlay = true;
+				var cardPool = ShopMenu.instance.AvailableCardPool;
+			
+				for(int i = 0; i < townCentreLevel; i++)
+				{
+					GD.Print("Cards added to enemy hand.");
+					hand.Add(cardPool[r.Next(0,cardPool.Count)]);
+				}
+
+				IncrementCurrentAction();
+
+				StartTimer(DoCurrentAction, 2);
+				
+				break;
+
+			// 2. Playing card(s): Enemy plays a random card from available card pool. Goes through list of  
+			// possible cards (the ones the enemy has enough resources to play) and picks a randomized one.
+			case "playCards":
+
+				Vector2 playPos = Vector2.Zero;
+				var failedAmount = 0;
+				for(int i = 0; i < turnCardPlayAmount;)
+				{
+					GD.Print("Calculated random play pos.");
+					// Calculate randomized play pos
+					playPos = GlobalPosition + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
+					var cardToPlay = hand[r.Next(0, hand.Count)];
+
+					if(cardToPlay.TryPlay(CardPlayController.instance, playPos))
+					{
+						hand.Remove(cardToPlay);
+						i++;
+					}  else if(failedAmount > 100)
+					{
+						i++;
+					} else
+					{
+						failedAmount++;
+					}
+				}
+
+				IncrementCurrentAction();
+
+				StartTimer(DoCurrentAction, 2);
+
+				break;
+			case "moveTroops":
+				
+				TurnManager.instance.enemiesComplete++;
 				break;
 		}
 	}
@@ -45,16 +146,30 @@ public partial class Enemy : Node
 		if(nextActionIndex < enemyActions.Length)
 		{
 			currentAction = enemyActions[nextActionIndex];
-		} else
-		{
-			MarkAllActionsAsDone();
-		}
+		} 
 	}
 
-	// I wonder what this does
+	private bool isTimer;
 
-	public void MarkAllActionsAsDone()
+	// Summary:
+	// Boolean method which attempts to start a timer. Returns true if timer could be started, and false is it couldn't. 
+	// Only one timer can exist at a time.
+	private bool StartTimer(Action doAction, int secondAmount)
 	{
-		isInPlay = false;
+		if (isTimer)
+		{
+			return false;
+		}
+
+		isTimer = true;
+
+		SceneTreeTimer timer = GetTree().CreateTimer(secondAmount);
+		timer.Timeout += () =>
+		{
+			isTimer = false;
+			doAction();
+		};
+
+		return true;
 	}
 }

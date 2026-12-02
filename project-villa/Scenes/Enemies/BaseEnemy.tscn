@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://e3gp787ihftm"]
+
+[ext_resource type="Script" uid="uid://b5v8ugwphxohm" path="res://Scripts/Enemy.cs" id="1_dvkj7"]
+
+[node name="BaseEnemy" type="Node2D" unique_id=1768514008]
+z_index = 1
+script = ExtResource("1_dvkj7")

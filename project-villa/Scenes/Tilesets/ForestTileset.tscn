@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://5tl1tct1unss"]
+
+[ext_resource type="PackedScene" uid="uid://ybwho02bfq17" path="res://Scenes/Tiles/ForestTile.tscn" id="1_0j1bk"]
+
+[node name="ForestTileset" type="Node2D" unique_id=1786341760]
+
+[node name="ForestTile" parent="." unique_id=510889725 instance=ExtResource("1_0j1bk")]
+position = Vector2(-256, -256)
+
+[node name="ForestTile2" parent="." unique_id=1083358273 instance=ExtResource("1_0j1bk")]
+position = Vector2(-128, -256)
+
+[node name="ForestTile3" parent="." unique_id=63443084 instance=ExtResource("1_0j1bk")]
+position = Vector2(0, -256)
+
+[node name="ForestTile4" parent="." unique_id=661070667 instance=ExtResource("1_0j1bk")]
+position = Vector2(128, -256)
+
+[node name="ForestTile5" parent="." unique_id=619070296 instance=ExtResource("1_0j1bk")]
+position = Vector2(256, -256)
+
+[node name="ForestTile6" parent="." unique_id=1580654783 instance=ExtResource("1_0j1bk")]
+position = Vector2(-256, -128)
+
+[node name="ForestTile7" parent="." unique_id=109289422 instance=ExtResource("1_0j1bk")]
+position = Vector2(-128, -128)
+
+[node name="ForestTile8" parent="." unique_id=1803627532 instance=ExtResource("1_0j1bk")]
+position = Vector2(0, -128)
+
+[node name="ForestTile9" parent="." unique_id=1784521333 instance=ExtResource("1_0j1bk")]
+position = Vector2(128, -128)
+
+[node name="ForestTile10" parent="." unique_id=565007647 instance=ExtResource("1_0j1bk")]
+position = Vector2(256, -128)
+
+[node name="ForestTile11" parent="." unique_id=1519795470 instance=ExtResource("1_0j1bk")]
+position = Vector2(-256, 0)
+
+[node name="ForestTile12" parent="." unique_id=1593024887 instance=ExtResource("1_0j1bk")]
+position = Vector2(-128, 0)
+
+[node name="ForestTile13" parent="." unique_id=286339889 instance=ExtResource("1_0j1bk")]
+
+[node name="ForestTile14" parent="." unique_id=936416811 instance=ExtResource("1_0j1bk")]
+position = Vector2(128, 0)
+
+[node name="ForestTile15" parent="." unique_id=1356048610 instance=ExtResource("1_0j1bk")]
+position = Vector2(256, 0)
+
+[node name="ForestTile16" parent="." unique_id=653541655 instance=ExtResource("1_0j1bk")]
+position = Vector2(-256, 128)
+
+[node name="ForestTile17" parent="." unique_id=1024136187 instance=ExtResource("1_0j1bk")]
+position = Vector2(-128, 128)
+
+[node name="ForestTile18" parent="." unique_id=899912453 instance=ExtResource("1_0j1bk")]
+position = Vector2(0, 128)
+
+[node name="ForestTile19" parent="." unique_id=910411392 instance=ExtResource("1_0j1bk")]
+position = Vector2(128, 128)
+
+[node name="ForestTile20" parent="." unique_id=10577708 instance=ExtResource("1_0j1bk")]
+position = Vector2(256, 128)
+
+[node name="ForestTile21" parent="." unique_id=1064975015 instance=ExtResource("1_0j1bk")]
+position = Vector2(-256, 256)
+
+[node name="ForestTile22" parent="." unique_id=597684095 instance=ExtResource("1_0j1bk")]
+position = Vector2(-128, 256)
+
+[node name="ForestTile23" parent="." unique_id=140429273 instance=ExtResource("1_0j1bk")]
+position = Vector2(0, 256)
+
+[node name="ForestTile24" parent="." unique_id=2085677146 instance=ExtResource("1_0j1bk")]
+position = Vector2(128, 256)
+
+[node name="ForestTile25" parent="." unique_id=1229947510 instance=ExtResource("1_0j1bk")]
+position = Vector2(256, 256)

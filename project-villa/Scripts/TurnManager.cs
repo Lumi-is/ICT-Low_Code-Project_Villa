@@ -3,6 +3,7 @@ using Global;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
 public partial class TurnManager : Node
 {
@@ -30,7 +31,6 @@ public partial class TurnManager : Node
 
 	[Export] public Interactor Interactor;
 	[Export] public Hud HUD;
-	[Export] public int CardsPerTurn = 2;
 
 	public override void _Ready()
 	{
@@ -89,6 +89,7 @@ public partial class TurnManager : Node
 		}
 	}
 
+	public int enemiesComplete;
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
@@ -96,9 +97,10 @@ public partial class TurnManager : Node
 		switch(currentPhase)
 		{
 			case "playerStartPhase":
-				// What to do
+				// Time Of Day Display
 				Hud.instance.SetTimeOfDayLabel("Dusk");
 
+				// Goes through list of troops and resets their movement states
 				if(StartTimer(IncrementPhase, 3))
 				{
 					foreach(Troop troop in WorldManager.troopList)
@@ -106,8 +108,10 @@ public partial class TurnManager : Node
 						troop.hasMoved = false;
 					}
 
+					TownCentreBuilding townCentre = TownCentreBuilding.instance;
+
 					Hud hud = HUD != null ? HUD : Hud.instance;
-					hud?.GiveCardsForTurn(CardsPerTurn);
+					hud?.GiveCardsForTurn(townCentre.level);
 				}
 				canvasModulate.Color = canvasModulate.Color.Lerp(duskColor, (float)delta);
 				break;
@@ -129,10 +133,18 @@ public partial class TurnManager : Node
 				{
 					// Do stuff thats only done once = Aka. animations.
 				}
+
+				foreach(Enemy enemy in enemyList)
+				{
+					enemy.isInPlay = false;
+				}
+
 				canvasModulate.Color = canvasModulate.Color.Lerp(morningColor, (float)delta);
 				break;
 
 			case "enemyActionPhase":
+
+				if(enemiesComplete >= enemyList.Count) StartTimer(IncrementPhase, 2);
 				// What to do
 				Hud.instance.SetTimeOfDayLabel("Noon");
 
@@ -141,20 +153,11 @@ public partial class TurnManager : Node
 					for(int i = 0; i < enemyList.Count; i++)
 					{
 						Enemy enemy = enemyList[i];
-						enemy.isInPlay = true; 
 
-						while (enemy.isInPlay)
+						if(!enemy.isInPlay)
 						{
-							if(StartTimer(enemy.IncrementCurrentAction,1))
-							{
-								enemy.DoCurrentAction();
-							}
-						}
-
-						if(i == enemyList.Count - 1)
-						{
-							Hud.instance.ShowMessage("All enemy actions complete. Forwarding time...");
-							StartTimer(IncrementPhase,1);
+							enemy.ResetAction();
+							enemy.DoCurrentAction();
 						}
 					}
 				} else

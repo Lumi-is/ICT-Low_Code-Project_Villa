@@ -6,19 +6,22 @@
 [ext_resource type="Script" uid="uid://p2g1wquqbqwl" path="res://Scripts/TurnManager.cs" id="2_x8jca"]
 [ext_resource type="PackedScene" uid="uid://yq1nwpu76s2m" path="res://Scenes/Troops/TroopRook.tscn" id="7_i20cl"]
 [ext_resource type="PackedScene" uid="uid://lhit70dgmqg2" path="res://Scenes/Troops/TroopBishop.tscn" id="7_ij6p1"]
-[ext_resource type="PackedScene" uid="uid://da31eg5fxekkf" path="res://Scenes/Tilesets/FieldTileset.tscn" id="8_y1la5"]
+[ext_resource type="PackedScene" uid="uid://e3gp787ihftm" path="res://Scenes/Enemies/BaseEnemy.tscn" id="8_ij6p1"]
+[ext_resource type="PackedScene" uid="uid://fuqjfjfn0nlq" path="res://Scenes/Tilesets/MagicForestTileset.tscn" id="8_y1la5"]
+[ext_resource type="PackedScene" uid="uid://cyskdwfgsjutp" path="res://Scenes/Buildings/townCentre.tscn" id="9_y1la5"]
 
 [node name="Root" type="Node2D" unique_id=1171577489]
 
 [node name="SceneManager" type="Node" parent="." unique_id=1751859501]
 
-[node name="TurnManager" type="Node" parent="SceneManager" unique_id=408953221 node_paths=PackedStringArray("canvasModulate", "HUD")]
+[node name="TurnManager" type="Node" parent="SceneManager" unique_id=408953221 node_paths=PackedStringArray("canvasModulate", "Interactor", "HUD")]
 script = ExtResource("2_x8jca")
 canvasModulate = NodePath("CanvasModulate")
 duskColor = Color(0.28446978, 0.44396332, 0.55254793, 1)
 midNightColor = Color(0.399723, 0.42872024, 0.6419647, 1)
 morningColor = Color(0.8037247, 0.6265545, 0.38329536, 1)
 noonColor = Color(0.8829534, 0.85620284, 0.67716914, 1)
+Interactor = NodePath("../InteractionManager")
 HUD = NodePath("../../HUD")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="SceneManager/TurnManager" unique_id=470864027]
@@ -39,14 +42,20 @@ priority = 1
 
 [node name="GlobalTileParent" type="Node" parent="." unique_id=1235570267]
 
-[node name="FieldTileset" parent="GlobalTileParent" unique_id=1786341760 instance=ExtResource("8_y1la5")]
+[node name="ForestTileset" parent="GlobalTileParent" unique_id=1786341760 instance=ExtResource("8_y1la5")]
 position = Vector2(-320, -320)
 
-[node name="FieldTileset2" parent="GlobalTileParent" unique_id=914752866 instance=ExtResource("8_y1la5")]
+[node name="ForestTileset2" parent="GlobalTileParent" unique_id=173487681 instance=ExtResource("8_y1la5")]
 position = Vector2(320, -320)
 
-[node name="FieldTileset3" parent="GlobalTileParent" unique_id=1408248167 instance=ExtResource("8_y1la5")]
+[node name="ForestTileset3" parent="GlobalTileParent" unique_id=1809475642 instance=ExtResource("8_y1la5")]
 position = Vector2(-320, 320)
 
-[node name="FieldTileset4" parent="GlobalTileParent" unique_id=1217341691 instance=ExtResource("8_y1la5")]
+[node name="ForestTileset4" parent="GlobalTileParent" unique_id=288952154 instance=ExtResource("8_y1la5")]
 position = Vector2(320, 320)
+
+[node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("8_ij6p1")]
+position = Vector2(-64, -448)
+scale = Vector2(0.25, 0.25)
+
+[node name="TownCentre" parent="." unique_id=629746736 instance=ExtResource("9_y1la5")]

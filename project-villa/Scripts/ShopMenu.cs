@@ -4,6 +4,7 @@ using ProjectVilla.Cards;
 [GlobalClass]
 public partial class ShopMenu : CanvasLayer
 {
+	public static ShopMenu instance;
 	[ExportGroup("UI References")]
 	[Export] public Container CardContainer;
 	[Export] public Label ResourcesLabel;
@@ -23,6 +24,7 @@ public partial class ShopMenu : CanvasLayer
 
 	public override void _Ready()
 	{
+		instance = this; 
 		ProcessMode = ProcessModeEnum.Always;
 		_rng.Randomize();
 

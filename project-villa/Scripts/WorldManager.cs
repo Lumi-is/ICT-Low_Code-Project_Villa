@@ -1,4 +1,5 @@
 using System;
+using System.Calculations;
 using System.Collections.Generic;
 using System.IO;
 using Godot;
@@ -7,6 +8,7 @@ namespace Global
 {
 	static class WorldManager
 	{
+		public static float maxPlaceableDistance = 576;
 		public static float tileSize = 128;
 
 		public static Tile highlightedTile; 
@@ -126,11 +128,21 @@ namespace Global
 
 		public static bool InstantiateObject(Vector2 pos, string path, Tile targetTile)
 		{
+			// If object would be too far from an existing troop, it can't be instantiated
+			var t = GetNearestTroopOrNull(targetTile.GlobalPosition, troopList);
+			var b = GetNearestBuildingOrNull(targetTile.GlobalPosition, buildingList);
 
-			if (targetTile == null)
+			if(t != null)
 			{
-				return false;
+				if(Compute.Distance(targetTile.GlobalPosition, t.GlobalPosition) > maxPlaceableDistance) return false;
 			}
+			if(b != null)
+			{
+				if(Compute.Distance(targetTile.GlobalPosition, b.GlobalPosition) > maxPlaceableDistance) return false;
+			}
+			
+			if (targetTile == null)	return false;
+			
 
 			PackedScene scene = ResourceLoader.Load<PackedScene>(path);
 
@@ -189,12 +201,12 @@ namespace Global
 			if(building == null && troop == null && placeable is Building)
 			{
 				buildingDict[gridIndex] = (Building)placeable;
-				buildingList.Add(building);
+				//buildingList.Add(building);
 				return true;
 			} else if (building == null && troop == null && placeable is Troop)
 			{
 				troop = troopDict[gridIndex] = (Troop)placeable;
-				troopList.Add(troop);
+				//troopList.Add(troop);
 				
 				return true;
 			}
@@ -221,6 +233,59 @@ namespace Global
 			} else if(h != null)
 			{
 				return typeof(Harvestable);
+			} else
+			{
+				return null;
+			}
+		}
+
+		public static Troop GetNearestTroopOrNull(Vector2 pos, List<Troop> nodes)
+		{
+			for (int i = 0; i < nodes.Count - 1;)
+			{
+				Troop current = nodes[i];
+				Troop next = nodes[i + 1];
+
+				if (Compute.Distance(pos, next.GlobalPosition) < Compute.Distance(pos, current.GlobalPosition))
+				{
+					(nodes[i + 1], nodes[i]) = (nodes[i], nodes[i + 1]);
+				}
+				else
+				{
+					i++;
+				}
+			}
+
+			if(nodes.Count > 0)
+			{
+				return nodes[0];
+			} else
+			{
+				return null;
+			}
+		}
+
+		
+		public static Building GetNearestBuildingOrNull(Vector2 pos, List<Building> nodes)
+		{
+			for (int i = 0; i < nodes.Count - 1;)
+			{
+				Building current = nodes[i];
+				Building next = nodes[i + 1];
+
+				if (Compute.Distance(pos, next.GlobalPosition) < Compute.Distance(pos, current.GlobalPosition))
+				{
+					(nodes[i + 1], nodes[i]) = (nodes[i], nodes[i + 1]);
+				}
+				else
+				{
+					i++;
+				}
+			}
+
+			if(nodes.Count > 0)
+			{
+				return nodes[0];
 			} else
 			{
 				return null;
