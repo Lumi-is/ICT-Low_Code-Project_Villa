@@ -3,12 +3,18 @@ using System;
 
 public partial class MainCamera : Camera2D
 {
-
+	public static MainCamera instance;
 	[Export]
 	public float speed = 10.0f;
 
 	Vector2 mousePos = Vector2.Zero; 
 	Vector2 lastMousePos = Vector2.Zero;
+
+    public override void _Ready()
+    {
+        instance = this;
+    }
+
 
 	public override void _Process(double delta)
 	{

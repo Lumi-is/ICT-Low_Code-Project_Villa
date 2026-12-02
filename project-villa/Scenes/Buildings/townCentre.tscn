@@ -11,7 +11,7 @@ script = ExtResource("1_qcfsc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1184878306]
 z_index = 2
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_sequc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1491567587]

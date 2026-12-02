@@ -126,6 +126,7 @@ public partial class Enemy : Node2D
 			case "moveTroops":
 				
 				TurnManager.instance.enemiesComplete++;
+				isInPlay = false;
 				break;
 		}
 	}
@@ -146,7 +147,10 @@ public partial class Enemy : Node2D
 		if(nextActionIndex < enemyActions.Length)
 		{
 			currentAction = enemyActions[nextActionIndex];
-		} 
+		} else
+		{
+			currentAction = "";
+		}
 	}
 
 	private bool isTimer;

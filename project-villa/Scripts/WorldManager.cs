@@ -18,6 +18,7 @@ namespace Global
 
 		public static List<Building> buildingList = [];
 		public static List<Troop> troopList = [];
+		public static List<Harvestable> harvestableList = [];
 
 		public static Dictionary<Vector2I, Tile> tileDict = new();
 		public static Dictionary<Vector2I, Troop> troopDict = new();

@@ -20,6 +20,7 @@ public partial class Harvestable : Node2D, IClickable
 	
 	private void OnSpawn()
 	{
+		WorldManager.harvestableList.Add(this);
 		WorldManager.harvestableDict[WorldManager.GetNearestCell(GlobalPosition)] = this;
 	}
 

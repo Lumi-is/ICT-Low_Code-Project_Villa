@@ -59,3 +59,4 @@ position = Vector2(-64, -448)
 scale = Vector2(0.25, 0.25)
 
 [node name="TownCentre" parent="." unique_id=629746736 instance=ExtResource("9_y1la5")]
+position = Vector2(64, 64)
