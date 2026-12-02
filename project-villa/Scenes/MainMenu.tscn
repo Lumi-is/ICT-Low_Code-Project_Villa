@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://vee1a5w17b5n"]
 
 [ext_resource type="Script" uid="uid://cpo8oeja6mga6" path="res://Scripts/MainMenu.cs" id="1_853f1"]
-[ext_resource type="FontFile" uid="uid://di8bfppt6mo4w" path="res://Fonts/ambrosia1.ttf" id="2_vigx8"]
+[ext_resource type="FontFile" uid="uid://cl8qjxyd8c5cr" path="res://Fonts/AgravePro-VariableFont_wght.ttf" id="2_vigx8"]
 [ext_resource type="AudioStream" uid="uid://bhqq46dbi6hou" path="res://Sound_effects/menu_hover_over.wav" id="3_8saeu"]
 [ext_resource type="AudioStream" uid="uid://cdc2m4h6mxbnq" path="res://Sound_effects/menu_selection.ogg" id="4_ghw46"]
 [ext_resource type="Script" uid="uid://xbixrw6saxkf" path="res://Scripts/UiSound.cs" id="5_df05h"]

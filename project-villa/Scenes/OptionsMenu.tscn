@@ -27,7 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 0.25)
+color = Color(0.39215687, 0.39215687, 0.39215687, 1)
 
 [node name="Panel" type="Panel" parent="UI" unique_id=2096050172]
 z_index = 2
@@ -78,6 +78,34 @@ max_value = 1.0
 step = 0.01
 value = 1.0
 
+[node name="WindowModeRow" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=611264012]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WindowModeLabel" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/WindowModeRow" unique_id=484762397]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Window mode"
+
+[node name="WindowModeOption" type="OptionButton" parent="UI/Panel/MarginContainer/VBoxContainer/WindowModeRow" unique_id=1648111999]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 2
+
+[node name="ResolutionRow" type="HBoxContainer" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=457933575]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResolutionLabel" type="Label" parent="UI/Panel/MarginContainer/VBoxContainer/ResolutionRow" unique_id=325759016]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+text = "Resolution"
+
+[node name="ResolutionOption" type="OptionButton" parent="UI/Panel/MarginContainer/VBoxContainer/ResolutionRow" unique_id=738456459]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 32)
+layout_mode = 2
+
 [node name="CreditsButton" type="Button" parent="UI/Panel/MarginContainer/VBoxContainer" unique_id=220497702]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 40)
@@ -98,6 +126,10 @@ script = ExtResource("3_un4xt")
 stream = ExtResource("4_uw46w")
 script = ExtResource("3_un4xt")
 
+[connection signal="item_selected" from="UI/Panel/MarginContainer/VBoxContainer/WindowModeRow/WindowModeOption" to="UI/ClickSound" method="PlaySound"]
+[connection signal="mouse_entered" from="UI/Panel/MarginContainer/VBoxContainer/WindowModeRow/WindowModeOption" to="UI/HoverSound" method="PlaySound"]
+[connection signal="item_selected" from="UI/Panel/MarginContainer/VBoxContainer/ResolutionRow/ResolutionOption" to="UI/ClickSound" method="PlaySound"]
+[connection signal="mouse_entered" from="UI/Panel/MarginContainer/VBoxContainer/ResolutionRow/ResolutionOption" to="UI/HoverSound" method="PlaySound"]
 [connection signal="mouse_entered" from="UI/Panel/MarginContainer/VBoxContainer/CreditsButton" to="UI/HoverSound" method="PlaySound"]
 [connection signal="pressed" from="UI/Panel/MarginContainer/VBoxContainer/CreditsButton" to="UI/ClickSound" method="PlaySound"]
 [connection signal="mouse_entered" from="UI/Panel/MarginContainer/VBoxContainer/BackButton" to="UI/HoverSound" method="PlaySound"]
