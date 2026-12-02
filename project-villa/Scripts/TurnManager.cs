@@ -1,7 +1,8 @@
 using Godot;
+using Global;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
+using System.Linq;
 
 public partial class TurnManager : Node
 {
@@ -25,11 +26,11 @@ public partial class TurnManager : Node
 
 
 	public static List<Enemy> enemyList = new();
-	public static List<Troop> troopList = new();
 
 
 	[Export] public Interactor Interactor;
-	[Export] public Node HUD;
+	[Export] public Hud HUD;
+	[Export] public int CardsPerTurn = 2;
 
 	public override void _Ready()
 	{
@@ -38,8 +39,8 @@ public partial class TurnManager : Node
 
 
 	public string[] turnPhases =
-    [
-        "playerStartPhase","playerActionPhase","enemyStartPhase","enemyActionPhase"
+	[
+		"playerStartPhase","playerActionPhase","enemyStartPhase","enemyActionPhase"
 	];
 
 	public string currentPhase = "playerStartPhase";
@@ -51,10 +52,20 @@ public partial class TurnManager : Node
 	// Only one timer can exist at a time.
 	private bool StartTimer(Action doAction, int secondAmount)
 	{
-		if(isTimer) return false;
+		if (isTimer)
+		{
+			return false;
+		}
 
 		isTimer = true;
-		Task.Delay(TimeSpan.FromSeconds(secondAmount)).ContinueWith(_ => {isTimer = false; doAction();});
+
+		SceneTreeTimer timer = GetTree().CreateTimer(secondAmount);
+		timer.Timeout += () =>
+		{
+			isTimer = false;
+			doAction();
+		};
+
 		return true;
 	}
 
@@ -83,27 +94,29 @@ public partial class TurnManager : Node
 	public override void _Process(double delta)
 	{
 		switch(currentPhase)
-        {
-            case "playerStartPhase":
+		{
+			case "playerStartPhase":
 				// What to do
 				Hud.instance.SetTimeOfDayLabel("Dusk");
 
 				if(StartTimer(IncrementPhase, 3))
 				{
-					foreach(Troop troop in troopList)
+					foreach(Troop troop in WorldManager.troopList)
 					{
 						troop.hasMoved = false;
 					}
-					// Do stuff thats only done once = Aka. give cards to player etc.
+
+					Hud hud = HUD != null ? HUD : Hud.instance;
+					hud?.GiveCardsForTurn(CardsPerTurn);
 				}
-				canvasModulate.Color = canvasModulate.Color.Lerp(duskColor, 0.01f);
+				canvasModulate.Color = canvasModulate.Color.Lerp(duskColor, (float)delta);
 				break;
 
 			case "playerActionPhase":
 				// What to do
 				Hud.instance.SetTimeOfDayLabel("Midnight");
 
-				canvasModulate.Color = canvasModulate.Color.Lerp(midNightColor, 0.01f);
+				canvasModulate.Color = canvasModulate.Color.Lerp(midNightColor, (float)delta);
 
 				// Increments phase when player presses "pass turn" 
 				break;
@@ -116,7 +129,7 @@ public partial class TurnManager : Node
 				{
 					// Do stuff thats only done once = Aka. animations.
 				}
-				canvasModulate.Color = canvasModulate.Color.Lerp(morningColor, 0.01f);
+				canvasModulate.Color = canvasModulate.Color.Lerp(morningColor, (float)delta);
 				break;
 
 			case "enemyActionPhase":
@@ -156,7 +169,7 @@ public partial class TurnManager : Node
 
 				// Go through every enemy, do their actions one by one and move to the next. When all enemies have done their actions, this phase ends. 
 				
-				canvasModulate.Color = canvasModulate.Color.Lerp(noonColor, 0.01f);
+				canvasModulate.Color = canvasModulate.Color.Lerp(noonColor, (float)delta);
 
 				
 				break;

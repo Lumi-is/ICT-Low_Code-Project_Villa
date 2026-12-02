@@ -1,6 +1,8 @@
+using System;
 using System.Collections.Generic;
 using Godot;
 using Godot.Collections;
+using Global;
 using ProjectVilla.Cards;
 
 public partial class Interactor : Node2D
@@ -13,14 +15,31 @@ public partial class Interactor : Node2D
 	private Array<Dictionary> results;
 	private List<GodotObject> colliders = new();
 
+	[Export]
+	public int DraggablePriority = 4096;
+
+	[Export]
+	public int TroopPriority = 6;
+
+	[Export]
+	public int BuildingPriority = 4;
+
+	[Export]
+	public int HarvestablePriority = 2;
+	
+	[Export]
+	public int TilePriority = 0;
+
 	private IDraggable cDraggable;
 	private IClickable cClickable;
 	private CardView _draggedCard;
 	private Vector2 _dragOffset;
+	private Tile _dragHighlightedTile;
 
 	public override void _Ready()
 	{
 		Instance = this;
+		WorldManager.Reset();
 	}
 
 	public override void _ExitTree()
@@ -75,6 +94,7 @@ public partial class Interactor : Node2D
 
 		if (_draggedCard != null)
 		{
+			UpdateCardDragHighlight();
 			return;
 		}
 
@@ -82,18 +102,19 @@ public partial class Interactor : Node2D
 
 		if (cClickable != null && cDraggable == null)
 		{
-			ResetCanvasPriority(cClickable, cClickable.GetGraphics());
+			CheckTypeAndSetPrio(cClickable, 0);
 		}
 
 		if (colliders.Count == 0)
 		{
+			WorldManager.highlightedTile = null;
 			return;
 		}
 
 		if (Input.IsActionJustPressed("Mouse1") && colliders[0] is IDraggable draggable)
 		{
 			cDraggable = draggable;
-			SetCanvasPriority(draggable, draggable.GetGraphics(), 2);
+			SetCanvasPriority(draggable, draggable.GetGraphics(), DraggablePriority);
 		}
 
 		if (Input.IsActionPressed("Mouse1") && cDraggable != null)
@@ -104,20 +125,64 @@ public partial class Interactor : Node2D
 		if (Input.IsActionJustReleased("Mouse1") && cDraggable != null)
 		{
 			cDraggable.Release();
-			ResetCanvasPriority(cDraggable, cDraggable.GetGraphics());
+			CheckTypeAndSetPrio(cDraggable, 1);
 			cDraggable = null;
 		}
 
 		if (colliders.Count == 1 && colliders[0] is IClickable clickable && cDraggable == null)
 		{
 			cClickable = clickable;
-			SetCanvasPriority(clickable, clickable.GetGraphics(), 1);
+
+			CheckTypeAndSetPrio(clickable, 1);
+			
 			clickable.Highlight();
 
 			if (Input.IsActionJustPressed("Mouse2"))
 			{
 				clickable.OnClickEvent();
 			}
+		}
+	}
+
+	private void CheckTypeAndSetPrio(IClickable clickable, int i)
+	{
+		if(clickable is Troop)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), TroopPriority + i);
+			// Move this to
+			
+		} else if(clickable is Building)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), BuildingPriority + i);
+		
+		} else if(clickable is Harvestable)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), HarvestablePriority + i);
+		}
+		else if(clickable is Tile)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), TilePriority + i);
+		}
+	}
+
+	private void CheckTypeAndSetPrio(IDraggable clickable, int i)
+	{
+		if(clickable is Troop)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), TroopPriority);
+			// Move this to
+			
+		} else if(clickable is Building)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), BuildingPriority);
+		
+		} else if(clickable is Harvestable)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), HarvestablePriority);
+		}
+		else if(clickable is Tile)
+		{
+			SetCanvasPriority(clickable, clickable.GetGraphics(), TilePriority);
 		}
 	}
 
@@ -154,6 +219,7 @@ public partial class Interactor : Node2D
 		_draggedCard = null;
 
 		Vector2 dropPosition = GetGlobalMousePosition();
+		ClearCardDragHighlight();
 		view.EndDrag();
 		view.Hand?.PlayCard(view, dropPosition);
 	}
@@ -167,6 +233,40 @@ public partial class Interactor : Node2D
 
 		_draggedCard.EndDrag();
 		_draggedCard = null;
+		ClearCardDragHighlight();
+	}
+
+	private void UpdateCardDragHighlight()
+	{
+		Tile tile = WorldManager.GetTileAtWorldPosition(mousePos);
+
+		if (tile == _dragHighlightedTile)
+		{
+			return;
+		}
+
+		_dragHighlightedTile?.Reset();
+		_dragHighlightedTile = tile;
+
+		if (tile != null)
+		{
+			tile.Highlight();
+		}
+		else
+		{
+			WorldManager.highlightedTile = null;
+		}
+	}
+
+	private void ClearCardDragHighlight()
+	{
+		if (_dragHighlightedTile != null)
+		{
+			_dragHighlightedTile.Reset();
+			_dragHighlightedTile = null;
+		}
+
+		WorldManager.highlightedTile = null;
 	}
 
 	private static void ResetCanvasPriority(object item, Sprite2D graphics)
