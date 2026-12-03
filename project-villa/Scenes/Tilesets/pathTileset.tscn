@@ -1,0 +1,133 @@
+[gd_scene format=3 uid="uid://k0lj2ki7ofgs"]
+
+[ext_resource type="PackedScene" uid="uid://cbe8lwofjvukb" path="res://Scenes/Tiles/FieldTile.tscn" id="1_bebyv"]
+
+[node name="PathTileset" type="Node2D" unique_id=4251128]
+
+[node name="FieldTile20" parent="." unique_id=510889725 instance=ExtResource("1_bebyv")]
+position = Vector2(0, 256)
+
+[node name="FieldTile19" parent="." unique_id=1130722993 instance=ExtResource("1_bebyv")]
+position = Vector2(128, 0)
+
+[node name="FieldTile" parent="." unique_id=100512798 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -384)
+
+[node name="FieldTile2" parent="." unique_id=947234498 instance=ExtResource("1_bebyv")]
+position = Vector2(0, -384)
+
+[node name="FieldTile3" parent="." unique_id=958632670 instance=ExtResource("1_bebyv")]
+position = Vector2(0, -256)
+
+[node name="FieldTile4" parent="." unique_id=770699239 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -256)
+
+[node name="FieldTile5" parent="." unique_id=1700946456 instance=ExtResource("1_bebyv")]
+position = Vector2(0, -512)
+
+[node name="FieldTile6" parent="." unique_id=1794015101 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -512)
+
+[node name="FieldTile7" parent="." unique_id=1116236600 instance=ExtResource("1_bebyv")]
+position = Vector2(0, -640)
+
+[node name="FieldTile8" parent="." unique_id=2085287724 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -640)
+
+[node name="FieldTile9" parent="." unique_id=193777831 instance=ExtResource("1_bebyv")]
+position = Vector2(0, -128)
+
+[node name="FieldTile10" parent="." unique_id=797230848 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -128)
+
+[node name="FieldTile11" parent="." unique_id=227928218 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -768)
+
+[node name="FieldTile12" parent="." unique_id=353739076 instance=ExtResource("1_bebyv")]
+position = Vector2(256, -768)
+
+[node name="FieldTile13" parent="." unique_id=2843682 instance=ExtResource("1_bebyv")]
+
+[node name="FieldTile14" parent="." unique_id=160761494 instance=ExtResource("1_bebyv")]
+position = Vector2(-128, 0)
+
+[node name="FieldTile15" parent="." unique_id=2048938294 instance=ExtResource("1_bebyv")]
+position = Vector2(0, 128)
+
+[node name="FieldTile16" parent="." unique_id=1395885621 instance=ExtResource("1_bebyv")]
+position = Vector2(-128, 128)
+
+[node name="FieldTile17" parent="." unique_id=235768055 instance=ExtResource("1_bebyv")]
+position = Vector2(-128, 384)
+
+[node name="FieldTile18" parent="." unique_id=1026210677 instance=ExtResource("1_bebyv")]
+position = Vector2(-128, 256)
+
+[node name="FieldTile21" parent="." unique_id=71846123 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -896)
+
+[node name="FieldTile22" parent="." unique_id=1018378157 instance=ExtResource("1_bebyv")]
+position = Vector2(256, -896)
+
+[node name="FieldTile23" parent="." unique_id=694078645 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -1024)
+
+[node name="FieldTile24" parent="." unique_id=1149462654 instance=ExtResource("1_bebyv")]
+position = Vector2(256, -1024)
+
+[node name="FieldTile25" parent="." unique_id=43888736 instance=ExtResource("1_bebyv")]
+position = Vector2(256, -640)
+
+[node name="FieldTile26" parent="." unique_id=1766602762 instance=ExtResource("1_bebyv")]
+position = Vector2(256, -512)
+
+[node name="FieldTile27" parent="." unique_id=459625728 instance=ExtResource("1_bebyv")]
+position = Vector2(0, 384)
+
+[node name="FieldTile28" parent="." unique_id=1205337072 instance=ExtResource("1_bebyv")]
+position = Vector2(128, 512)
+
+[node name="FieldTile22" parent="FieldTile28" unique_id=1063496446 instance=ExtResource("1_bebyv")]
+position = Vector2(0, 128)
+
+[node name="FieldTile29" parent="." unique_id=1363972564 instance=ExtResource("1_bebyv")]
+position = Vector2(0, 512)
+
+[node name="FieldTile30" parent="." unique_id=303811138 instance=ExtResource("1_bebyv")]
+position = Vector2(128, 384)
+
+[node name="FieldTile31" parent="." unique_id=2002833486 instance=ExtResource("1_bebyv")]
+position = Vector2(0, 640)
+
+[node name="FieldTile32" parent="." unique_id=1255637099 instance=ExtResource("1_bebyv")]
+position = Vector2(256, 768)
+
+[node name="FieldTile33" parent="." unique_id=1190544388 instance=ExtResource("1_bebyv")]
+position = Vector2(256, 640)
+
+[node name="FieldTile34" parent="." unique_id=663104269 instance=ExtResource("1_bebyv")]
+position = Vector2(128, 768)
+
+[node name="FieldTile35" parent="." unique_id=320589830 instance=ExtResource("1_bebyv")]
+position = Vector2(256, 896)
+
+[node name="FieldTile36" parent="." unique_id=771959775 instance=ExtResource("1_bebyv")]
+position = Vector2(128, 896)
+
+[node name="FieldTile37" parent="." unique_id=1572827467 instance=ExtResource("1_bebyv")]
+position = Vector2(256, 1024)
+
+[node name="FieldTile38" parent="." unique_id=821050731 instance=ExtResource("1_bebyv")]
+position = Vector2(128, 1024)
+
+[node name="FieldTile39" parent="." unique_id=1614950984 instance=ExtResource("1_bebyv")]
+position = Vector2(256, 512)
+
+[node name="FieldTile40" parent="." unique_id=1459519011 instance=ExtResource("1_bebyv")]
+position = Vector2(256, 768)
+
+[node name="FieldTile41" parent="." unique_id=1041902057 instance=ExtResource("1_bebyv")]
+position = Vector2(128, -1152)
+
+[node name="FieldTile42" parent="." unique_id=1796243648 instance=ExtResource("1_bebyv")]
+position = Vector2(256, -1152)

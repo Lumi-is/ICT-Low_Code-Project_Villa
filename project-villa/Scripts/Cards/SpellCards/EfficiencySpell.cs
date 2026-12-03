@@ -10,7 +10,11 @@ public partial class EfficiencySpell : Card
     {
         if(WorldManager.GetCellContentsType(playPos) == typeof(Building))
         {
-            
+            return true;
+        }
+        else
+        {
+            return false;
         }
     }
 
