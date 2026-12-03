@@ -1,9 +1,11 @@
 using System;
 using System.Calculations;
 using System.Collections.Generic;
+using System.Threading.Tasks.Dataflow;
 using Global;
 using Godot;
 using ProjectVilla.Cards;
+
 public partial class Enemy : Node2D
 {
 	// When called from turnManager, needs to go through all AI actions and then pass onto next enemy.
@@ -105,15 +107,25 @@ public partial class Enemy : Node2D
 
 				Vector2 playPos = Vector2.Zero;
 				var failedAmount = 0;
+
 				for(int i = 0; i < turnCardPlayAmount;)
 				{
-					GD.Print("Calculated random play pos.");
+					//GD.Print(hand.Count); // 1
 					// Calculate randomized play pos
 					playPos = GlobalPosition + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
-					var cardToPlay = hand[r.Next(0, hand.Count)];
+					Card cardToPlay = hand[r.Next(0, hand.Count)];
+					//GD.Print(r.Next(0, hand.Count)); // 0
+					//GD.Print(cardToPlay.DisplayName);
+
+					if(cardToPlay == null)
+					{
+						GD.Print("No cards in enemy hand. Skipping turn.");
+						return;
+					}
 
 					if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
 					{
+						GD.Print("Enemy played card.");
 						hand.Remove(cardToPlay);
 						i++;
 					}  else if(failedAmount > 100)
@@ -139,23 +151,39 @@ public partial class Enemy : Node2D
 
 					if(troop.owner == this)
 					{
+						GD.Print("Enemy troop recognized.");
 						var objective = troop.GetObjective(this);
+						GD.Print("Enemy troop objective set to: "+objective.Name);
 						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition);
+						GD.Print("Direction Vector From Enemy Troop Towards objective is: "+direction);
+						
+						if(troop.dragStartLocation == Vector2.Zero)
+						{
+							troop.dragStartLocation = troop.GlobalPosition;
+						}
 
 						if(StartTimer(null, i + 1))
 						{
-							if(troop.hasMoved) return;
+							if(troop.hasMoved) break;
 
 							// If troop can move precisely to the objective, return
-							if(troop.TryMoveTo(objective.GlobalPosition, troop.GlobalPosition, "Lerp")) return;
+							if(troop.TryMoveTo(objective.GlobalPosition, troop.GlobalPosition, "instant")) 
+							{
+								GD.Print("Succesfully moved and destroyed objective.");
+								break;
+							}
 						}
 
+						GD.Print("Couldn't reach objective. Trying to traverse towards it...");
+						GD.Print("Amount of viable locations to move to: "+troop.viableIndexes.Count);
 						// If troop can't move precisely to the objective, move the troop towards it
 						foreach(Vector2I v in troop.viableIndexes)
 						{
 							if(Math.Sign(v.X) == direction.X && Math.Sign(v.X) == direction.X)
 							{
-								troop.TryMoveTo(troop.GlobalPosition + new Vector2(v.X, v.Y), troop.GlobalPosition, "lerp");
+								// Executes this 8 times. Why?
+								GD.Print("Matched direction of the objective with the viable locations. Attempting move...");
+								troop.TryMoveTo(troop.GlobalPosition + new Vector2(v.X, v.Y) * WorldManager.tileSize, troop.GlobalPosition, "instant");
 							}
 						}					
 					}
@@ -207,7 +235,7 @@ public partial class Enemy : Node2D
 		timer.Timeout += () =>
 		{
 			isTimer = false;
-			doAction();
+			if(doAction != null) doAction();
 		};
 
 		return true;

@@ -1,9 +1,13 @@
 using Godot;
 using Global;
-using System;
 
 public partial class Building : Node2D
 {
+	public Node2D owner;
+	public override void _Ready()
+	{
+		OnBuild();
+	}
 	public virtual void OnBuild()
 	{
 		var nearestCell = WorldManager.GetNearestCell(GlobalPosition);
@@ -15,7 +19,7 @@ public partial class Building : Node2D
 		GD.Print(building.Name + " was built to position "+nearestCell);
 	}
 
-	public void Destruct()
+	public virtual void Destruct()
 	{
 		OnDestroy();
 		QueueFree();
@@ -24,6 +28,7 @@ public partial class Building : Node2D
 	public virtual void OnDestroy()
 	{
 		WorldManager.buildingList.Remove(this);
+		WorldManager.buildingDict[WorldManager.GetNearestCell(GlobalPosition)] = null;
 	}
 
 	public virtual void OnTurnStart()

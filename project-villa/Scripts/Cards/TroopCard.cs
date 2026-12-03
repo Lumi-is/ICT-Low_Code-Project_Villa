@@ -23,6 +23,6 @@ public partial class TroopCard : Card
 			return false;
 		}
 
-		return WorldManager.InstantiateObject(playPos, path, target);
+		return WorldManager.InstantiateObject(owner, playPos, path, target);
 	}
 }

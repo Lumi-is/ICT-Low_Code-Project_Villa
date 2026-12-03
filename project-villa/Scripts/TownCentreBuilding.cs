@@ -24,7 +24,7 @@ public partial class TownCentreBuilding : Building
     public override void _Ready()
     {
 		instance = this;
-		WorldManager.buildingList.Add(this);
+		OnBuild();
     }
 
 	public override void _Process(double delta)
@@ -40,15 +40,23 @@ public partial class TownCentreBuilding : Building
 
 			if (amountOfHousing >= level2Requirement)
 			{
-				
+				level = 2;
 			}
 
 			if (amountOfHousing >= level3Requirement)
 			{
-				
+				level = 3;
 			}
 		}
 	}
+
+    public override void Destruct()
+    {
+		// End Game
+		// After that queue free
+        base.Destruct();
+    }
+
 
 
 

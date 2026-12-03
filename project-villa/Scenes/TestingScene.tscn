@@ -1,14 +1,20 @@
-[gd_scene format=3 uid="uid://cqya0mlgejjau"]
+[gd_scene format=3 uid="uid://i46oyurq86bo"]
 
 [ext_resource type="PackedScene" uid="uid://b2petoaoug7vr" path="res://Scenes/MainCamera.tscn" id="1_camera"]
 [ext_resource type="PackedScene" uid="uid://dx26brdgyprqv" path="res://Scenes/InteractionManager.tscn" id="1_x8jca"]
 [ext_resource type="PackedScene" uid="uid://kt10cktyfc0o" path="res://Scenes/hud.tscn" id="2_hud"]
 [ext_resource type="Script" uid="uid://p2g1wquqbqwl" path="res://Scripts/TurnManager.cs" id="2_x8jca"]
-[ext_resource type="PackedScene" uid="uid://yq1nwpu76s2m" path="res://Scenes/Troops/TroopRook.tscn" id="7_i20cl"]
-[ext_resource type="PackedScene" uid="uid://lhit70dgmqg2" path="res://Scenes/Troops/TroopBishop.tscn" id="7_ij6p1"]
+[ext_resource type="Script" uid="uid://c4csssh6ee8g" path="res://CardSystem/Card.cs" id="8_0cmuq"]
 [ext_resource type="PackedScene" uid="uid://e3gp787ihftm" path="res://Scenes/Enemies/BaseEnemy.tscn" id="8_ij6p1"]
 [ext_resource type="PackedScene" uid="uid://fuqjfjfn0nlq" path="res://Scenes/Tilesets/MagicForestTileset.tscn" id="8_y1la5"]
+[ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="9_ajpt7"]
 [ext_resource type="PackedScene" uid="uid://cyskdwfgsjutp" path="res://Scenes/Buildings/townCentre.tscn" id="9_y1la5"]
+
+[sub_resource type="Resource" id="Resource_5kk2g"]
+script = ExtResource("9_ajpt7")
+path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
+DisplayName = "Enemy Rook"
+metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
 [node name="Root" type="Node2D" unique_id=1171577489]
 
@@ -33,13 +39,6 @@ position_smoothing_enabled = true
 
 [node name="HUD" parent="." unique_id=1748293055 instance=ExtResource("2_hud")]
 
-[node name="TroopBishop" parent="." unique_id=1716316270 instance=ExtResource("7_ij6p1")]
-position = Vector2(-64, -64)
-
-[node name="TroopRook" parent="." unique_id=364071834 instance=ExtResource("7_i20cl")]
-position = Vector2(64, -64)
-priority = 1
-
 [node name="GlobalTileParent" type="Node" parent="." unique_id=1235570267]
 
 [node name="ForestTileset" parent="GlobalTileParent" unique_id=1786341760 instance=ExtResource("8_y1la5")]
@@ -54,9 +53,9 @@ position = Vector2(-320, 320)
 [node name="ForestTileset4" parent="GlobalTileParent" unique_id=288952154 instance=ExtResource("8_y1la5")]
 position = Vector2(320, 320)
 
-[node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("8_ij6p1")]
-position = Vector2(-64, -448)
-scale = Vector2(0.25, 0.25)
-
 [node name="TownCentre" parent="." unique_id=629746736 instance=ExtResource("9_y1la5")]
 position = Vector2(64, 64)
+
+[node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("8_ij6p1")]
+position = Vector2(64, -448)
+cardPool = Array[ExtResource("8_0cmuq")]([SubResource("Resource_5kk2g")])

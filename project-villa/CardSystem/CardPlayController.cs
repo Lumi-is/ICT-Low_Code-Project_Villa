@@ -19,7 +19,7 @@ public partial class CardPlayController : Node2D
 		Hand = GetNodeOrNull<CardHand>(HandPath);
 	}
 
-	public bool TryPlay(Card card, Vector2 playPos)
+	public bool TryPlay(Node2D owner, Card card, Vector2 playPos)
 	{
 		if (card == null)
 		{
@@ -34,7 +34,7 @@ public partial class CardPlayController : Node2D
 
 		int messageVersion = Hud?.MessageVersion ?? 0;
 
-		if (!card.TryPlay(TownCentreBuilding.instance, instance, playPos))
+		if (!card.TryPlay(owner, instance, playPos))
 		{
 			if (Hud != null && Hud.MessageVersion == messageVersion)
 			{

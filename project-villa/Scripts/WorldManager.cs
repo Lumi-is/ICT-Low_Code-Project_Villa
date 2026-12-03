@@ -127,7 +127,7 @@ namespace Global
 		}
 
 
-		public static bool InstantiateObject(Vector2 pos, string path, Tile targetTile)
+		public static bool InstantiateObject(Node2D owner, Vector2 pos, string path, Tile targetTile)
 		{
 			// If object would be too far from an existing troop, it can't be instantiated
 			var t = GetNearestTroopOrNull(targetTile.GlobalPosition, troopList);
@@ -162,7 +162,7 @@ namespace Global
 					
 					instantiable.GlobalPosition = targetTile.GlobalPosition;
 
-					structure.OnBuild();
+					structure.owner = owner;
 					
 					return true;
 				} else
@@ -180,6 +180,7 @@ namespace Global
 					targetTile.AddChild(instantiable);
 
 					instantiable.GlobalPosition = targetTile.GlobalPosition;
+					troop.owner = owner;
 
 					return true;
 				} else

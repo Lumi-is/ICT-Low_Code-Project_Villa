@@ -13,16 +13,16 @@ public partial class BuildCard : Card
 
 		if (target == null)
 		{
-			game.Hud?.ShowMessage("Drop the card on a tile.");
+			if(owner == TownCentreBuilding.instance)game.Hud?.ShowMessage("Drop the card on a tile.");
 			return false;
 		}
 
 		if (!WorldManager.IsTileFree(target))
 		{
-			game.Hud?.ShowMessage("That tile is occupied.");
+			if(owner == TownCentreBuilding.instance)game.Hud?.ShowMessage("That tile is occupied.");
 			return false;
 		}
 
-		return WorldManager.InstantiateObject(playPos, path, target);
+		return WorldManager.InstantiateObject(owner, playPos, path, target);
 	}
 }

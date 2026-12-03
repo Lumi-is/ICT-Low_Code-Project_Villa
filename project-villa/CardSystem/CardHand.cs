@@ -156,7 +156,7 @@ public partial class CardHand : Control
 			return;
 		}
 
-		if (Controller == null || !Controller.TryPlay(view.Card, playPos))
+		if (Controller == null || !Controller.TryPlay(TownCentreBuilding.instance, view.Card, playPos))
 		{
 			view.ZIndex = 0;
 			return;

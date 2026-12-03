@@ -1,8 +1,8 @@
 using System;
 using Godot;
 using Global;
-using System.Calculations;
 using System.Collections.Generic;
+using System.Calculations;
 
 public partial class Troop : Node2D, IClickable, IDraggable
 {
@@ -11,7 +11,7 @@ public partial class Troop : Node2D, IClickable, IDraggable
 	[Export] public Sprite2D graphics;
 
 	public bool[][] viableLocations = new bool[5][];
-	private Vector2? dragStartLocation = null;
+	public Vector2 dragStartLocation = Vector2.Zero;
 	const bool startPos = false;
 
 	public bool hasMoved;
@@ -30,6 +30,7 @@ public partial class Troop : Node2D, IClickable, IDraggable
 	private void OnDestroy()
 	{
 		WorldManager.troopList.Remove(this);
+		WorldManager.troopDict[WorldManager.GetNearestCell(GlobalPosition)] = null;
 	}
 
 	public void OnClickEvent()
@@ -106,7 +107,7 @@ public partial class Troop : Node2D, IClickable, IDraggable
 	{
 		if(owner != TownCentreBuilding.instance) return;
 
-		if(dragStartLocation == null)
+		if(dragStartLocation == Vector2.Zero)
 		{
 			dragStartLocation = GlobalPosition;
 		}
@@ -128,13 +129,32 @@ public partial class Troop : Node2D, IClickable, IDraggable
 
 		TryMoveTo(GetGlobalMousePosition(), (Vector2)dragStartLocation, "instant");
 		
-		dragStartLocation = null;
+		dragStartLocation = Vector2.Zero;
 	}
 
 	public Node2D GetObjective(Enemy enemy)
 	{
 		Node2D objective = new();
 		Random r = new();
+
+		List<Troop> playerTroopList = new();
+		foreach(Troop t in WorldManager.troopList)
+		{
+			if(t.owner == TownCentreBuilding.instance)
+			{
+				playerTroopList.Add(t);
+			}
+		}
+
+		List<Building> playerBuildingList = new();
+		foreach(Building b in WorldManager.buildingList)
+		{
+			if(b.owner == TownCentreBuilding.instance)
+			{
+				playerBuildingList.Add(b);
+			}
+		}
+
 		var nearestTroop = Compute.SortList(GlobalPosition, WorldManager.troopList)[0];
 		var nearestBuilding = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
 		var nearestHarvestable = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
@@ -170,7 +190,7 @@ public partial class Troop : Node2D, IClickable, IDraggable
 
 			if(MovementType == "lerp")
 			{
-				GlobalPosition = GlobalPosition.Lerp(releasePos, 1);
+				GlobalPosition = GlobalPosition.Lerp(releasePos, 0.5f);
 				if(currentTile.Position == GlobalPosition) MarkMovementAsDone();
 			}
 
@@ -217,7 +237,21 @@ public partial class Troop : Node2D, IClickable, IDraggable
 				return false;
 			}
 			
-		} else if (WorldManager.GetCellContentsType(releasePos) == typeof(Harvestable))
+		} else if (WorldManager.GetCellContentsType(releasePos) == typeof(Building))
+		{
+			WorldManager.buildingDict.TryGetValue(nearestCellToRelease, out Building structure);
+			if(structure.owner != owner)
+			{
+				//Hud.instance.ShowMessage("Enemy building was destroyed.");
+				structure.Destruct(); 
+				return true;
+			} else
+			{
+				//Hud.instance.ShowMessage("Unable to destroy own building.");
+				return false;
+			}
+		}
+		else if (WorldManager.GetCellContentsType(releasePos) == typeof(Harvestable))
 		{
 			WorldManager.harvestableDict.TryGetValue(nearestCellToRelease, out Harvestable harvestable);
 			
@@ -225,7 +259,7 @@ public partial class Troop : Node2D, IClickable, IDraggable
 			Hud.instance.ShowMessage("Resources harvested.");
 			
 			return true;
-		}
+		} 
 		else 
 		{
 			return false;
@@ -234,6 +268,7 @@ public partial class Troop : Node2D, IClickable, IDraggable
 
 	public void MarkMovementAsDone()
 	{
+		dragStartLocation = Vector2.Zero;
 		hasMoved = true;
 	}
 }
