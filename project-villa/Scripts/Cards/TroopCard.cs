@@ -7,7 +7,7 @@ public partial class TroopCard : Card
 {
 	[Export] public string path = "res://Scenes/Troops/TroopRook.tscn";
 
-	public override bool TryPlay(CardPlayController game, Vector2 playPos)
+	public override bool TryPlay(Node2D owner, CardPlayController game, Vector2 playPos)
 	{
 		Tile target = WorldManager.GetTileAtWorldPosition(playPos);
 

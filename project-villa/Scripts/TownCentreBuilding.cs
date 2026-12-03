@@ -1,6 +1,5 @@
 using Godot;
 using Global;
-using System;
 
 [GlobalClass]
 
@@ -77,4 +76,9 @@ public partial class TownCentreBuilding : Building
     {
         return null;
     }
+	
+	public static Node2D GetInstance()
+	{
+		return instance;
+	}
 }

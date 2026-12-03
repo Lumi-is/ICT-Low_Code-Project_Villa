@@ -1,4 +1,5 @@
 using System;
+using System.Calculations;
 using System.Collections.Generic;
 using Global;
 using Godot;
@@ -47,6 +48,8 @@ public partial class Enemy : Node2D
 	[Export] public int townCentreLevel = 1;
 	[Export] public int turnCardPlayAmount = 1;
 
+	[Export] public Godot.Collections.Array<Card> cardPool = new();
+
 	// List of different enemy actions which the AI goes through during each turn
 	public string[] enemyActions = 
 	{
@@ -58,6 +61,11 @@ public partial class Enemy : Node2D
 
 	// Whether or not all actions are done
 	public bool isInPlay;
+
+	[Export] public Vector2I troopSearchRange; 
+	[Export] public Vector2I townCentreSearchRange; 
+	[Export] public Vector2I buildingSearchRange; 
+	[Export] public Vector2I harvestableSearchRange;
 
     public override void _Ready()
     {
@@ -78,7 +86,6 @@ public partial class Enemy : Node2D
 			// 1. Turn Start: Enemy gets resources and cards the same as a real player would.
 			case "startTurn":
 				isInPlay = true;
-				var cardPool = ShopMenu.instance.AvailableCardPool;
 			
 				for(int i = 0; i < townCentreLevel; i++)
 				{
@@ -105,7 +112,7 @@ public partial class Enemy : Node2D
 					playPos = GlobalPosition + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
 					var cardToPlay = hand[r.Next(0, hand.Count)];
 
-					if(cardToPlay.TryPlay(CardPlayController.instance, playPos))
+					if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
 					{
 						hand.Remove(cardToPlay);
 						i++;
@@ -124,7 +131,36 @@ public partial class Enemy : Node2D
 
 				break;
 			case "moveTroops":
-				
+
+				// Do only once
+				for(int i = 0; i < WorldManager.troopList.Count; i++)
+				{
+					Troop troop = WorldManager.troopList[i];
+
+					if(troop.owner == this)
+					{
+						var objective = troop.GetObjective(this);
+						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition);
+
+						if(StartTimer(null, i + 1))
+						{
+							if(troop.hasMoved) return;
+
+							// If troop can move precisely to the objective, return
+							if(troop.TryMoveTo(objective.GlobalPosition, troop.GlobalPosition, "Lerp")) return;
+						}
+
+						// If troop can't move precisely to the objective, move the troop towards it
+						foreach(Vector2I v in troop.viableIndexes)
+						{
+							if(Math.Sign(v.X) == direction.X && Math.Sign(v.X) == direction.X)
+							{
+								troop.TryMoveTo(troop.GlobalPosition + new Vector2(v.X, v.Y), troop.GlobalPosition, "lerp");
+							}
+						}					
+					}
+				}
+
 				TurnManager.instance.enemiesComplete++;
 				isInPlay = false;
 				break;

@@ -34,7 +34,7 @@ public partial class CardPlayController : Node2D
 
 		int messageVersion = Hud?.MessageVersion ?? 0;
 
-		if (!card.TryPlay(this, playPos))
+		if (!card.TryPlay(TownCentreBuilding.instance, instance, playPos))
 		{
 			if (Hud != null && Hud.MessageVersion == messageVersion)
 			{

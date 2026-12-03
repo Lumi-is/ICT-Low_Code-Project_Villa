@@ -1,10 +1,12 @@
 using System;
 using Godot;
 using Global;
+using System.Calculations;
+using System.Collections.Generic;
 
 public partial class Troop : Node2D, IClickable, IDraggable
 {
-	[Export] public bool isPlayerControlled = true;
+	[Export] public Node2D owner;
 	[Export] public string troopType;
 	[Export] public Sprite2D graphics;
 
@@ -80,11 +82,29 @@ public partial class Troop : Node2D, IClickable, IDraggable
 			viableLocations[3] = row3;
 			viableLocations[4] = row4;
 		}
+
+		CalculateViablePositions();
+	}
+
+	public List<Vector2I> viableIndexes = new();
+
+	public void CalculateViablePositions()
+	{
+		for(int y = 0; y < viableLocations.Length; y++)
+		{
+			for(int x = 0; x < viableLocations[y].Length; x++)
+			{
+				if(viableLocations[y][x])
+				{
+					viableIndexes.Add(new Vector2I(x, y));
+				}
+			} 
+		}
 	}
 
 	public void Drag(Vector2 mousePos)
 	{
-		if(!isPlayerControlled) return;
+		if(owner != TownCentreBuilding.instance) return;
 
 		if(dragStartLocation == null)
 		{
@@ -104,23 +124,58 @@ public partial class Troop : Node2D, IClickable, IDraggable
 	// Should be able to move only X amount of tiles. How to do?
 	public void Release()
 	{
-		if(!isPlayerControlled) return;
+		if(owner != TownCentreBuilding.instance) return;
 
-		if(CheckForCell(GetGlobalMousePosition(), (Vector2)dragStartLocation) && !hasMoved)
+		TryMoveTo(GetGlobalMousePosition(), (Vector2)dragStartLocation, "instant");
+		
+		dragStartLocation = null;
+	}
+
+	public Node2D GetObjective(Enemy enemy)
+	{
+		Node2D objective = new();
+		Random r = new();
+		var nearestTroop = Compute.SortList(GlobalPosition, WorldManager.troopList)[0];
+		var nearestBuilding = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
+		var nearestHarvestable = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
+
+		if(WorldManager.GetNearestCell(TownCentreBuilding.instance.GlobalPosition) - WorldManager.GetNearestCell(GlobalPosition) < enemy.townCentreSearchRange) objective = TownCentreBuilding.instance;
+		else if(WorldManager.GetNearestCell(nearestTroop.Position)-WorldManager.GetNearestCell(GlobalPosition) < enemy.troopSearchRange) objective = nearestTroop;
+		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < enemy.buildingSearchRange) objective = nearestBuilding;
+		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < enemy.harvestableSearchRange) objective = nearestHarvestable;
+		else objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(-1, 2)*3);
+
+		return objective;
+	}
+
+	// Movement types: "instant", "lerp"
+	public bool TryMoveTo(Vector2 releasePos, Vector2 startPos, string MovementType)
+	{
+		if(CheckForCell(releasePos, startPos) && !hasMoved)
 		{
 			// Make cards for creating troops, make troops add themselves to grid 
-			var startPos = (Vector2)dragStartLocation;
 			var nearestCellToStart = WorldManager.GetNearestCell(startPos);
-			var releasePos = GetGlobalMousePosition();
 			var nearestCellToRelease = WorldManager.GetNearestCell(releasePos);
 
 			WorldManager.troopDict[nearestCellToStart] = null;
 			WorldManager.troopDict[nearestCellToRelease] = this;
 			Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
 			Reparent(currentTile);
-			GlobalPosition = currentTile.GlobalPosition; 
 
-			hasMoved = true;
+			if(MovementType == "instant")
+			{
+				GlobalPosition = currentTile.GlobalPosition; 
+				MarkMovementAsDone();
+			} 
+
+			if(MovementType == "lerp")
+			{
+				GlobalPosition = GlobalPosition.Lerp(releasePos, 1);
+				if(currentTile.Position == GlobalPosition) MarkMovementAsDone();
+			}
+
+			
+			return true;
 		} else 
 		{
 			if(hasMoved)
@@ -131,12 +186,11 @@ public partial class Troop : Node2D, IClickable, IDraggable
 				Hud.instance.ShowMessage("Unable to move this troop to that position.");
 			}
 			GlobalPosition = (Vector2)dragStartLocation;
+			return false;
 		}
-		
-		dragStartLocation = null;
 	}
 
-	private bool CheckForCell(Vector2 releasePos, Vector2 startPos)
+	public bool CheckForCell(Vector2 releasePos, Vector2 startPos)
 	{
 		var nearestCellToRelease = WorldManager.GetNearestCell(releasePos);
 		var nearestCellToStart = WorldManager.GetNearestCell(startPos);
@@ -153,9 +207,9 @@ public partial class Troop : Node2D, IClickable, IDraggable
 		} else if(WorldManager.GetCellContentsType(releasePos) == typeof(Troop))
 		{ 
 			WorldManager.troopDict.TryGetValue(nearestCellToRelease, out Troop troop);
-			if(!troop.isPlayerControlled)
+			if(troop.owner != owner)
 			{
-				Hud.instance.ShowMessage("Enemy troop was destroyed.");
+				//Hud.instance.ShowMessage("Enemy troop was destroyed.");
 				troop.Destruct(); 
 				return true;
 			} else
@@ -176,6 +230,11 @@ public partial class Troop : Node2D, IClickable, IDraggable
 		{
 			return false;
 		}
+	}
+
+	public void MarkMovementAsDone()
+	{
+		hasMoved = true;
 	}
 }
 

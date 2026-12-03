@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Runtime.InteropServices;
 using Global;
 using Godot;
 
@@ -12,7 +13,12 @@ namespace System.Calculations
 			return (float)Math.Sqrt(Math.Pow(third.X,2) + Math.Pow(third.Y,2));
 		}
 
-		public static List<Troop> GetNearest(Vector2 pos, List<Troop> troopList)
+		public static Vector2I GetDirectionVector2I(Vector2 startPos, Vector2 endPos)
+		{
+			return new Vector2I(Math.Sign(endPos.X - startPos.X),Math.Sign(endPos.Y - startPos.Y));
+		}
+
+		public static List<Troop> SortList(Vector2 pos, List<Troop> troopList)
 		{
 			for (int i = 0; i < troopList.Count - 1;)
 			{
@@ -32,7 +38,7 @@ namespace System.Calculations
 			return troopList;
 		}
 
-		public static List<Building> GetNearest(Vector2 pos, List<Building> buildingList)
+		public static List<Building> SortList(Vector2 pos, List<Building> buildingList)
 		{
 			for (int i = 0; i < buildingList.Count - 1;)
 			{
@@ -52,7 +58,7 @@ namespace System.Calculations
 			return buildingList;
 		}
 
-		public static List<Harvestable> GetNearest(Vector2 pos, List<Harvestable> harvestableList)
+		public static List<Harvestable> SortList(Vector2 pos, List<Harvestable> harvestableList)
 		{
 			for (int i = 0; i < harvestableList.Count - 1;)
 			{

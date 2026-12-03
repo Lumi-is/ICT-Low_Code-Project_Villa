@@ -8,7 +8,7 @@ public partial class GainResourceCard : Card
 {
 	[Export] public int Amount = 1;
 
-	public override bool TryPlay(CardPlayController game, Vector2 vector2)
+	public override bool TryPlay(Node2D owner, CardPlayController game, Vector2 vector2)
 	{
 		if(Amount > 0 && game.Hud != null)
 		{

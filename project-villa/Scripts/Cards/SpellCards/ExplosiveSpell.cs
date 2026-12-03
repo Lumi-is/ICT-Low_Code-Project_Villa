@@ -7,7 +7,7 @@ using Global;
 public partial class ExplosiveSpell : Card
 {
     [Export] int explosionRadius;
-    public override bool TryPlay(CardPlayController game, Vector2 playPos)
+    public override bool TryPlay(Node2D owner, CardPlayController game, Vector2 playPos)
     {
         // Play animation 
 
