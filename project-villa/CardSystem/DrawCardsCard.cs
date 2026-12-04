@@ -7,7 +7,7 @@ public partial class DrawCardsCard : Card
 {
 	[Export] public int Count = 2;
 
-	public override bool TryPlay(CardPlayController game, Vector2 playPos)
+	public override bool TryPlay(Node2D owner, CardPlayController game, Vector2 playPos)
 	{
 		if (Count <= 0 || game == null)
 		{

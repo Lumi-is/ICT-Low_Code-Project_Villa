@@ -2,7 +2,7 @@ using Global;
 using Godot;
 
 [GlobalClass]
-public partial class Harvestable : Node2D, IClickable
+public partial class Harvestable : Placeable, IClickable
 {
 	[Export] Sprite2D graphics;
 	[Export] public ResourceManager.ResourceType type;
@@ -20,19 +20,14 @@ public partial class Harvestable : Node2D, IClickable
 	
 	private void OnSpawn()
 	{
-		WorldManager.harvestableDict[WorldManager.GetNearestCell(GlobalPosition)] = this;
+		WorldManager.harvestableList.Add(this);
+		WorldManager.placeableDict[WorldManager.GetNearestCell(GlobalPosition)] = this;
 	}
 
-	public void Destruct()
+	public override void OnDestroy()
 	{
-		OnDestroy();
-		QueueFree();
-	}
-
-	private void OnDestroy()
-	{
-		WorldManager.harvestableDict.Remove(WorldManager.GetNearestCell(GlobalPosition));
 		ResourceManager.Add(type, amount);
+		base.OnDestroy();
 	}
 
 	public Sprite2D GetGraphics()

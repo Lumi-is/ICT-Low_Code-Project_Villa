@@ -7,7 +7,7 @@ using Global;
 public partial class ExplosiveSpell : Card
 {
     [Export] int explosionRadius;
-    public override bool TryPlay(CardPlayController game, Vector2 playPos)
+    public override bool TryPlay(Node2D owner, CardPlayController game, Vector2 playPos)
     {
         // Play animation 
 
@@ -16,18 +16,20 @@ public partial class ExplosiveSpell : Card
 
         if(WorldManager.GetCellContentsType(playPos) == typeof(Building))
         {
-            Building building = WorldManager.buildingDict[nearestCell];
+            Node node = WorldManager.placeableDict[nearestCell];
+            Building building = (Building)node;
 
-            WorldManager.buildingDict[nearestCell] = null;
+            WorldManager.placeableDict[nearestCell] = null;
 
             building.Destruct();
             return true;
         } 
         else if(WorldManager.GetCellContentsType(playPos) == typeof(Troop))
         {
-            Troop troop = WorldManager.troopDict[nearestCell];
+            Node node = WorldManager.placeableDict[nearestCell];
+            Troop troop = (Troop)node;
 
-            WorldManager.troopDict[nearestCell] = null;
+            WorldManager.placeableDict[nearestCell] = null;
 
             troop.Destruct();
             return true;
