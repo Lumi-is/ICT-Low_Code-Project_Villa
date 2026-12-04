@@ -97,7 +97,7 @@ public partial class Enemy : Node2D
 
 				IncrementCurrentAction();
 
-				StartTimer(DoCurrentAction, 2);
+				Compute.TryStartTimedSingletonAction(DoCurrentAction, 2);
 				
 				break;
 
@@ -139,7 +139,7 @@ public partial class Enemy : Node2D
 
 				IncrementCurrentAction();
 
-				StartTimer(DoCurrentAction, 2);
+				Compute.TryStartTimedSingletonAction(DoCurrentAction, 2);
 
 				break;
 			case "moveTroops":
@@ -149,50 +149,74 @@ public partial class Enemy : Node2D
 				{
 					Troop troop = WorldManager.troopList[i];
 
+					if(troop.hasMoved) break;
+
 					if(troop.owner == this)
 					{
-						GD.Print("Enemy troop recognized.");
-						var objective = troop.GetObjective(this);
-						GD.Print("Enemy troop objective set to: "+objective.Name);
-						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition);
-						GD.Print("Direction Vector From Enemy Troop Towards objective is: "+direction);
+						var objective = troop.GetObjective(this); // Works
+						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition); // Works
 						
-						if(troop.dragStartLocation == Vector2.Zero)
+						// Set move start position at the beginning of the movement
+						if(troop.moveStartPos == Vector2.Zero)
 						{
-							troop.dragStartLocation = troop.GlobalPosition;
+							troop.moveStartPos = troop.GlobalPosition;
 						}
 
-						if(StartTimer(null, i + 1))
+						// Should work??
+						if(troop.CheckForCell(objective.GlobalPosition, troop.GlobalPosition))
 						{
-							if(troop.hasMoved) break;
+							Compute.TimeAction(troop.TryMoveTo, i + 1, objective.GlobalPosition, troop.GlobalPosition);
+							Compute.TimeAction(MarkAsDone, 1);
+						}
+						
 
+						/*
+						// Does not work
+						if(Compute.TryStartTimedSingletonAction(null, i + 1))
+						{
 							// If troop can move precisely to the objective, return
 							if(troop.TryMoveTo(objective.GlobalPosition, troop.GlobalPosition, "instant")) 
 							{
-								GD.Print("Succesfully moved and destroyed objective.");
+								TurnManager.instance.enemiesComplete++;
+								isInPlay = false;
 								break;
 							}
-						}
+						}*/
 
-						GD.Print("Couldn't reach objective. Trying to traverse towards it...");
-						GD.Print("Amount of viable locations to move to: "+troop.viableIndexes.Count);
 						// If troop can't move precisely to the objective, move the troop towards it
+
+						/*
+						// Does not work
 						foreach(Vector2I v in troop.viableIndexes)
 						{
-							if(Math.Sign(v.X) == direction.X && Math.Sign(v.X) == direction.X)
+							if(!troop.hasMoved)
 							{
-								// Executes this 8 times. Why?
-								GD.Print("Matched direction of the objective with the viable locations. Attempting move...");
-								troop.TryMoveTo(troop.GlobalPosition + new Vector2(v.X, v.Y) * WorldManager.tileSize, troop.GlobalPosition, "instant");
+								if(Math.Sign(v.X) == direction.X && Math.Sign(v.X) == direction.X)
+								{
+									// Executes this 8 times. Why?
+									//GD.Print("Matched direction of the objective with the viable locations. Attempting move...");
+									if(troop.TryMoveTo(troop.GlobalPosition + new Vector2(v.X, v.Y) * WorldManager.tileSize, troop.GlobalPosition, "instant"))
+									{
+										TurnManager.instance.enemiesComplete++;
+										isInPlay = false;
+										break;
+									}
+								}
 							}
-						}					
+						}
+						*/			
 					}
 				}
 
-				TurnManager.instance.enemiesComplete++;
-				isInPlay = false;
 				break;
 		}
+	}
+
+	public void MarkAsDone()
+	{
+		GD.Print("Marked as done.");
+		TurnManager.instance.enemiesComplete++;
+		isInPlay = false;
 	}
 
 	// Tests for Array.FindIndex
@@ -222,22 +246,4 @@ public partial class Enemy : Node2D
 	// Summary:
 	// Boolean method which attempts to start a timer. Returns true if timer could be started, and false is it couldn't. 
 	// Only one timer can exist at a time.
-	private bool StartTimer(Action doAction, int secondAmount)
-	{
-		if (isTimer)
-		{
-			return false;
-		}
-
-		isTimer = true;
-
-		SceneTreeTimer timer = GetTree().CreateTimer(secondAmount);
-		timer.Timeout += () =>
-		{
-			isTimer = false;
-			if(doAction != null) doAction();
-		};
-
-		return true;
-	}
 }

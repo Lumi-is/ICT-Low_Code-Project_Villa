@@ -7,6 +7,7 @@ namespace System.Calculations
 {
 	public static class Compute
 	{
+		private static bool isTimer;
 		public static float Distance(Vector2 first, Vector2 second)
 		{
 			Vector2 third = second - first;
@@ -77,6 +78,48 @@ namespace System.Calculations
 
 			return harvestableList;
 		}
+
+		public static bool TryStartTimedSingletonAction(Action doAction, int secondAmount)
+		{
+			if (isTimer)
+			{
+				return false;
+			}
+
+			isTimer = true;
+
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(secondAmount);
+			timer.Timeout += () =>
+			{
+				isTimer = false;
+				if(doAction != null) doAction();
+			};
+
+			return true;
+		}
+
+		public static void TimeAction(Action doAction, int secondAmount)
+		{
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(secondAmount);
+			timer.Timeout += () =>
+			{
+				GD.Print("Timed Action Done.");
+                doAction();
+            };
+		}
+
+		public static bool lastTimedActionSuccess = false;
+
+		public static void TimeAction(Func<Vector2, Vector2, bool> doAction, int secondAmount, Vector2 a, Vector2 b)
+		{
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(secondAmount);
+			timer.Timeout += () =>
+			{
+                doAction(a, b);
+            };
+		}
 	}
 }
+
+
 

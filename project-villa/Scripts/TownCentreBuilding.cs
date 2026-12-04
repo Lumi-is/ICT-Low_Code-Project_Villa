@@ -53,8 +53,8 @@ public partial class TownCentreBuilding : Building
     public override void Destruct()
     {
 		// End Game
-		// After that queue free
-        base.Destruct();
+		// After that queue
+		Hide();
     }
 
 
