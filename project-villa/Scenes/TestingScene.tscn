@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://da31eg5fxekkf" path="res://Scenes/Tilesets/FieldTileset.tscn" id="12_imgje"]
 [ext_resource type="PackedScene" uid="uid://scybstr08jcj" path="res://Scenes/Tilesets/FieldToForestCorner.tscn" id="13_05r3a"]
 [ext_resource type="PackedScene" uid="uid://k0lj2ki7ofgs" path="res://Scenes/Tilesets/pathTileset.tscn" id="14_53aqy"]
+[ext_resource type="PackedScene" uid="uid://c2qbt43udfy8o" path="res://Scenes/Tilesets/ForestEntrance.tscn" id="14_gvi8k"]
 
 [node name="Root" type="Node2D" unique_id=1171577489]
 position = Vector2(-64, -64)
@@ -138,12 +139,6 @@ position = Vector2(-1664, -1664)
 [node name="ForestTileset22" parent="GlobalTileParent" unique_id=1631155796 instance=ExtResource("10_0cmuq")]
 position = Vector2(-1024, -1664)
 
-[node name="ForestTileset23" parent="GlobalTileParent" unique_id=175233201 instance=ExtResource("10_0cmuq")]
-position = Vector2(-384, -1664)
-
-[node name="ForestTileset24" parent="GlobalTileParent" unique_id=154363024 instance=ExtResource("10_0cmuq")]
-position = Vector2(256, -1664)
-
 [node name="ForestTileset25" parent="GlobalTileParent" unique_id=1339419772 instance=ExtResource("10_0cmuq")]
 position = Vector2(896, -1664)
 
@@ -225,12 +220,6 @@ rotation = -3.1415925
 [node name="ForestTileset33" parent="GlobalTileParent" unique_id=2096657625 instance=ExtResource("10_0cmuq")]
 position = Vector2(-1024, -4608)
 
-[node name="ForestTileset34" parent="GlobalTileParent" unique_id=401808200 instance=ExtResource("10_0cmuq")]
-position = Vector2(-384, -4608)
-
-[node name="ForestTileset35" parent="GlobalTileParent" unique_id=157055280 instance=ExtResource("10_0cmuq")]
-position = Vector2(256, -4608)
-
 [node name="ForestTileset36" parent="GlobalTileParent" unique_id=146389975 instance=ExtResource("10_0cmuq")]
 position = Vector2(896, -4608)
 
@@ -288,5 +277,11 @@ position = Vector2(-1664, -4608)
 [node name="ForestTileset12" parent="GlobalTileParent" unique_id=171098234 instance=ExtResource("8_y1la5")]
 position = Vector2(256, -1024)
 
+[node name="ForestEntrance" parent="GlobalTileParent" unique_id=928042644 instance=ExtResource("14_gvi8k")]
+position = Vector2(-384, -1664)
+
 [node name="PathTileset" parent="." unique_id=4251128 instance=ExtResource("14_53aqy")]
 position = Vector2(-192, -3008)
+
+[node name="ForestEntrance" parent="." unique_id=1142251717 instance=ExtResource("14_gvi8k")]
+position = Vector2(-320, -4544)
