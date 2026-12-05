@@ -16,7 +16,17 @@ namespace System.Calculations
 
 		public static Vector2I GetDirectionVector2I(Vector2 startPos, Vector2 endPos)
 		{
-			return new Vector2I(Math.Sign(endPos.X - startPos.X),Math.Sign(endPos.Y - startPos.Y));
+			float xPos = 0;
+			float yPos = 0;
+			if(Math.Abs(endPos.X - startPos.X) > 1)
+			{
+				xPos = endPos.X - startPos.X;
+			} 
+			if(Math.Abs(endPos.Y - startPos.Y) > 1)
+			{
+				yPos = endPos.Y - startPos.Y;
+			}
+			return new Vector2I(Math.Sign(xPos),Math.Sign(yPos));
 		}
 
 		public static List<Troop> SortList(Vector2 pos, List<Troop> troopList)
@@ -79,7 +89,7 @@ namespace System.Calculations
 			return harvestableList;
 		}
 
-		public static bool TryStartTimedSingletonAction(Action doAction, int secondAmount)
+		public static bool TryStartTimedSingletonAction(Action act, float delay)
 		{
 			if (isTimer)
 			{
@@ -88,34 +98,46 @@ namespace System.Calculations
 
 			isTimer = true;
 
-			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(secondAmount);
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
 			timer.Timeout += () =>
 			{
 				isTimer = false;
-				if(doAction != null) doAction();
+				if(act != null) act();
 			};
 
 			return true;
 		}
 
-		public static void TimeAction(Action doAction, int secondAmount)
+		public static void TimeAction(Action act, float delay)
 		{
-			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(secondAmount);
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
 			timer.Timeout += () =>
 			{
-				GD.Print("Timed Action Done.");
-                doAction();
+                act();
             };
 		}
 
 		public static bool lastTimedActionSuccess = false;
 
-		public static void TimeAction(Func<Vector2, Vector2, bool> doAction, int secondAmount, Vector2 a, Vector2 b)
+		public static void TimeAction(Func<Vector2, Vector2, bool> act, float delay, Vector2 a, Vector2 b)
 		{
-			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(secondAmount);
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
 			timer.Timeout += () =>
 			{
-                doAction(a, b);
+                act(a, b);
+            };
+		}
+
+		public static void WaitUntilAction(Action act, Func<bool> check, float checkInterval)
+		{
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(checkInterval);
+			timer.Timeout += () =>
+			{
+				if(check()) act();
+				else
+				{
+					WaitUntilAction(act, check, checkInterval);
+				}
             };
 		}
 	}

@@ -18,7 +18,7 @@ path = "res://Scenes/Buildings/EnemyBuildings/EnemyHousing.tscn"
 DisplayName = "Enemy Housing"
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
-[sub_resource type="Resource" id="Resource_5kk2g"]
+[sub_resource type="Resource" id="Resource_imgje"]
 script = ExtResource("9_ajpt7")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
 DisplayName = "Enemy Rook"
@@ -62,7 +62,7 @@ position = Vector2(-320, 320)
 position = Vector2(320, 320)
 
 [node name="TroopRook" parent="." unique_id=1716316270 node_paths=PackedStringArray("owner") instance=ExtResource("6_ajpt7")]
-position = Vector2(64, -192)
+position = Vector2(-320, -448)
 owner = NodePath("../BaseEnemy")
 
 [node name="TownCentre" parent="." unique_id=629746736 instance=ExtResource("9_y1la5")]
@@ -70,8 +70,8 @@ position = Vector2(64, 64)
 
 [node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("8_ij6p1")]
 position = Vector2(64, -448)
-cardPool = Array[ExtResource("8_0cmuq")]([SubResource("Resource_ajpt7"), SubResource("Resource_5kk2g")])
-troopSearchRange = Vector2i(2, 2)
-townCentreSearchRange = Vector2i(2, 2)
-buildingSearchRange = Vector2i(2, 2)
-harvestableSearchRange = Vector2i(2, 2)
+cardPool = Array[ExtResource("8_0cmuq")]([SubResource("Resource_ajpt7"), SubResource("Resource_imgje")])
+troopSearchRange = Vector2i(10, 10)
+townCentreSearchRange = Vector2i(10, 10)
+buildingSearchRange = Vector2i(10, 10)
+harvestableSearchRange = Vector2i(10, 10)
