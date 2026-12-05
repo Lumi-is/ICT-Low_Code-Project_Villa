@@ -16,7 +16,7 @@ public partial class Card : Resource
 	[Export] public int FoodCost = 0;
 	[Export] public int ShopPrice = 10;
 
-	public virtual bool TryPlay(CardPlayController game, Vector2 playPos)
+	public virtual bool TryPlay(Node2D owner, CardPlayController game, Vector2 playPos)
 	{
 		return true;
 	}

@@ -156,7 +156,7 @@ public partial class CardHand : Control
 			return;
 		}
 
-		if (Controller == null || !Controller.TryPlay(view.Card, playPos))
+		if (Controller == null || !Controller.TryPlay(TownCentreBuilding.instance, view.Card, playPos))
 		{
 			view.ZIndex = 0;
 			return;
@@ -206,8 +206,8 @@ public partial class CardHand : Control
 
 		float width = Size.X > 1f ? Size.X : 600f;
 		float height = Size.Y > 1f ? Size.Y : 200f;
-		float cardWidth = _hand[0].Size.X > 1f ? _hand[0].Size.X : 132f;
-		float cardHeight = _hand[0].Size.Y > 1f ? _hand[0].Size.Y : 184f;
+		float cardWidth = _hand[0].Size.X > 1f ? _hand[0].Size.X : 200f;
+		float cardHeight = _hand[0].Size.Y > 1f ? _hand[0].Size.Y : 280f;
 		float spacing = count > 1
 			? Mathf.Min(cardWidth * 0.75f, (width - cardWidth - 16f) / (count - 1))
 			: 0f;

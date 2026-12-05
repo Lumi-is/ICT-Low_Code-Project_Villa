@@ -1,7 +1,31 @@
 [gd_scene format=3 uid="uid://e3gp787ihftm"]
 
 [ext_resource type="Script" uid="uid://b5v8ugwphxohm" path="res://Scripts/Enemy.cs" id="1_dvkj7"]
+[ext_resource type="Script" uid="uid://c4csssh6ee8g" path="res://CardSystem/Card.cs" id="2_w42t2"]
+[ext_resource type="Script" uid="uid://d0ae25o8vdvxw" path="res://Scripts/Cards/BuildCard.cs" id="3_3kqih"]
+[ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="4_3kqih"]
+
+[sub_resource type="Resource" id="Resource_05r3a"]
+script = ExtResource("3_3kqih")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyHousing.tscn"
+DisplayName = "Enemy Housing"
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
+
+[sub_resource type="Resource" id="Resource_5kk2g"]
+script = ExtResource("4_3kqih")
+path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
+DisplayName = "Enemy Rook"
+metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
 [node name="BaseEnemy" type="Node2D" unique_id=1768514008]
 z_index = 1
 script = ExtResource("1_dvkj7")
+woodAmount = 1000000000
+stoneAmount = 1000000000
+magicAmount = 1000000000
+foodAmount = 1000000000
+cardPool = Array[ExtResource("2_w42t2")]([SubResource("Resource_05r3a"), SubResource("Resource_5kk2g")])
+troopSearchRange = Vector2i(5, 5)
+townCentreSearchRange = Vector2i(5, 5)
+buildingSearchRange = Vector2i(5, 5)
+harvestableSearchRange = Vector2i(5, 5)

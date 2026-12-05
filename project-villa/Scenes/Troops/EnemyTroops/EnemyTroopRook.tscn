@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d31cbfoq4bo2"]
+
+[ext_resource type="Script" uid="uid://b7w5vcjlwkkwk" path="res://Scripts/Troop.cs" id="1_af8di"]
+[ext_resource type="Texture2D" uid="uid://d3j1l2irj7lq2" path="res://Graphics/Temporary/chess_piece_rook.png" id="2_5kk2g"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bivv0"]
+radius = 256.0
+
+[node name="TroopRook" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
+scale = Vector2(0.25, 0.25)
+priority = 4
+script = ExtResource("1_af8di")
+troopType = "rook"
+graphics = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
+z_index = 4
+texture = ExtResource("2_5kk2g")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
+shape = SubResource("CircleShape2D_bivv0")

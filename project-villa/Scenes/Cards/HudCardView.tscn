@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://dn22ulgutge6o"]
 
 [ext_resource type="Script" uid="uid://d4bqy6734uldc" path="res://CardSystem/CardView.cs" id="1_cardview"]
-[ext_resource type="Texture2D" uid="uid://d3rwg5e6uwbhf" path="res://Graphics/wood_icon.png" id="2_1li2r"]
+[ext_resource type="Texture2D" uid="uid://d3rwg5e6uwbhf" path="res://Graphics/wood_icon.png" id="2_d4f88"]
 [ext_resource type="Texture2D" uid="uid://0it2ddagi1rp" path="res://Graphics/magic_icon.png" id="2_ttwb0"]
-[ext_resource type="Texture2D" uid="uid://cn82bueanefiv" path="res://Graphics/stone_icon.png" id="3_2h2dc"]
+[ext_resource type="Texture2D" uid="uid://cn82bueanefiv" path="res://Graphics/stone_icon.png" id="3_mdvbv"]
 [ext_resource type="Texture2D" uid="uid://ddyyocdpkv2ir" path="res://Graphics/food_icon.png" id="4_2h2dc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
@@ -19,6 +19,8 @@ corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
 corner_detail = 12
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rounded"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_circle"]
 bg_color = Color(0.8784314, 0.7215686, 0.3529412, 1)
 border_width_left = 2
@@ -26,10 +28,10 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0.0784314, 0.1058824, 0.1490196, 1)
-corner_radius_top_left = 12
-corner_radius_top_right = 12
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
 corner_detail = 12
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cost"]
@@ -44,21 +46,21 @@ corner_radius_bottom_left = 4
 bg_color = Color(0.0784314, 0.1058824, 0.1490196, 1)
 border_width_top = 2
 border_color = Color(0.8784314, 0.7215686, 0.3529412, 1)
-corner_radius_top_left = 40
-corner_radius_top_right = 40
-corner_radius_bottom_right = 12
-corner_radius_bottom_left = 12
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 corner_detail = 12
 
-[node name="CardView" type="Control" unique_id=2072732565]
-custom_minimum_size = Vector2(132, 184)
+[node name="CardView" type="Control" unique_id=697774816]
+custom_minimum_size = Vector2(200, 280)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 151.0
-offset_bottom = 215.0
+offset_right = 200.0
+offset_bottom = 280.0
 script = ExtResource("1_cardview")
 
-[node name="Panel" type="PanelContainer" parent="." unique_id=1193356666]
+[node name="Panel" type="PanelContainer" parent="." unique_id=2147138453]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -69,11 +71,11 @@ grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_card")
 
-[node name="Canvas" type="Control" parent="Panel" unique_id=2127865188]
+[node name="Canvas" type="Control" parent="Panel" unique_id=111238849]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="IconPanel" type="ColorRect" parent="Panel/Canvas" unique_id=923322862]
+[node name="IconPanel" type="ColorRect" parent="Panel/Canvas" unique_id=1667563553]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -88,8 +90,9 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.0784314, 0.1058824, 0.1490196, 1)
 
-[node name="Artwork" type="TextureRect" parent="Panel/Canvas/IconPanel" unique_id=58485606]
+[node name="Artwork" type="TextureRect" parent="Panel/Canvas/IconPanel" unique_id=1608424307]
 unique_name_in_owner = true
+material = SubResource("ShaderMaterial_rounded")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -98,52 +101,52 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 5
 
-[node name="TypeIcon" type="Panel" parent="Panel/Canvas" unique_id=2007675619]
-custom_minimum_size = Vector2(24, 24)
+[node name="TypeIcon" type="Panel" parent="Panel/Canvas" unique_id=1617185178]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 32.0
-offset_bottom = 32.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 42.0
+offset_bottom = 42.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_circle")
 
-[node name="Title" type="Label" parent="Panel/Canvas" unique_id=92492420]
+[node name="Title" type="Label" parent="Panel/Canvas" unique_id=946712955]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 38.0
-offset_top = 8.0
-offset_right = 124.0
-offset_bottom = 30.0
+offset_left = 52.0
+offset_top = 10.0
+offset_right = 190.0
+offset_bottom = 44.0
 theme_override_colors/font_color = Color(0.949, 0.933, 0.847, 1)
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 16
 text = "Card"
 vertical_alignment = 1
 clip_text = true
 
-[node name="CostColumn" type="VBoxContainer" parent="Panel/Canvas" unique_id=1514233451]
-layout_mode = 0
-offset_left = 8.0
-offset_top = 36.0
-offset_right = 120.0
-offset_bottom = 130.0
+[node name="CostColumn" type="VBoxContainer" parent="Panel/Canvas" unique_id=204161447]
+layout_mode = 1
+offset_left = 10.0
+offset_top = 42.0
+offset_right = 170.0
+offset_bottom = 192.0
 mouse_filter = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 6
+alignment = 1
 
-[node name="CostWood" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=1515655512]
+[node name="CostWood" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=1308209908]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 
-[node name="WoodIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostWood" unique_id=130602584]
-custom_minimum_size = Vector2(20, 20)
+[node name="WoodIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostWood" unique_id=1452633353]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cost")
 
-[node name="WoodIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostWood/WoodIconBox" unique_id=1623115296]
+[node name="WoodIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostWood/WoodIconBox" unique_id=1304561484]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -151,30 +154,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("2_1li2r")
+texture = ExtResource("2_d4f88")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Cost" type="Label" parent="Panel/Canvas/CostColumn/CostWood" unique_id=1700580767]
+[node name="Cost" type="Label" parent="Panel/Canvas/CostColumn/CostWood" unique_id=1983786107]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(18, 20)
+custom_minimum_size = Vector2(20, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 14
 text = "-"
 vertical_alignment = 1
 
-[node name="CostStone" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=780491017]
+[node name="CostStone" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=36280471]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 
-[node name="StoneIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostStone" unique_id=380269647]
-custom_minimum_size = Vector2(20, 20)
+[node name="StoneIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostStone" unique_id=1244816958]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cost")
 
-[node name="StoneIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostStone/StoneIconBox" unique_id=473118500]
+[node name="StoneIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostStone/StoneIconBox" unique_id=505140589]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -182,30 +185,30 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = ExtResource("3_2h2dc")
+texture = ExtResource("3_mdvbv")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="StoneNumber" type="Label" parent="Panel/Canvas/CostColumn/CostStone" unique_id=353242000]
+[node name="StoneNumber" type="Label" parent="Panel/Canvas/CostColumn/CostStone" unique_id=819109772]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(18, 20)
+custom_minimum_size = Vector2(20, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 14
 text = "-"
 vertical_alignment = 1
 
-[node name="CostMagic" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=1722204895]
+[node name="CostMagic" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=1763206160]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 
-[node name="MagicIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostMagic" unique_id=1723705481]
-custom_minimum_size = Vector2(20, 20)
+[node name="MagicIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostMagic" unique_id=1966577628]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cost")
 
-[node name="MagicIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostMagic/MagicIconBox" unique_id=314859345]
+[node name="MagicIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostMagic/MagicIconBox" unique_id=2137865358]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -217,26 +220,26 @@ texture = ExtResource("2_ttwb0")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="MagicNumber" type="Label" parent="Panel/Canvas/CostColumn/CostMagic" unique_id=1618518816]
+[node name="MagicNumber" type="Label" parent="Panel/Canvas/CostColumn/CostMagic" unique_id=1108207518]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(18, 20)
+custom_minimum_size = Vector2(20, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 14
 text = "-"
 vertical_alignment = 1
 
-[node name="CostFood" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=709422203]
+[node name="CostFood" type="HBoxContainer" parent="Panel/Canvas/CostColumn" unique_id=167579988]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 6
 
-[node name="FoodIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostFood" unique_id=1250148542]
-custom_minimum_size = Vector2(20, 20)
+[node name="FoodIconBox" type="Panel" parent="Panel/Canvas/CostColumn/CostFood" unique_id=1321750303]
+custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cost")
 
-[node name="FoodIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostFood/FoodIconBox" unique_id=1926807666]
+[node name="FoodIcon" type="TextureRect" parent="Panel/Canvas/CostColumn/CostFood/FoodIconBox" unique_id=1800576574]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -248,60 +251,65 @@ texture = ExtResource("4_2h2dc")
 expand_mode = 1
 stretch_mode = 5
 
-[node name="FoodNumber" type="Label" parent="Panel/Canvas/CostColumn/CostFood" unique_id=461607018]
+[node name="FoodNumber" type="Label" parent="Panel/Canvas/CostColumn/CostFood" unique_id=1677625541]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(18, 20)
+custom_minimum_size = Vector2(20, 24)
 layout_mode = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 14
 text = "-"
 vertical_alignment = 1
 
-[node name="DescriptionPanel" type="Panel" parent="Panel/Canvas" unique_id=635359312]
+[node name="DescriptionPanel" type="Panel" parent="Panel/Canvas" unique_id=1309542648]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.73
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 2.0
-offset_top = -21.40001
+offset_top = -23.480011
 offset_right = -2.0
 offset_bottom = -2.0
 grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_arch")
 
-[node name="Description" type="Label" parent="Panel/Canvas/DescriptionPanel" unique_id=1568415248]
-unique_name_in_owner = true
+[node name="DescriptionMargin" type="MarginContainer" parent="Panel/Canvas/DescriptionPanel" unique_id=1870091886]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 4.0
-offset_right = -8.0
-offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="Footer" type="VBoxContainer" parent="Panel/Canvas/DescriptionPanel/DescriptionMargin" unique_id=1461905061]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Description" type="Label" parent="Panel/Canvas/DescriptionPanel/DescriptionMargin/Footer" unique_id=1748878137]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.78, 0.82, 0.87, 1)
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 11
 text = "Card description here"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="Category" type="Label" parent="Panel/Canvas/DescriptionPanel" unique_id=1704708245]
+[node name="PriceRow" type="HBoxContainer" parent="Panel/Canvas/DescriptionPanel/DescriptionMargin/Footer" unique_id=132357878]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Category" type="Label" parent="Panel/Canvas/DescriptionPanel/DescriptionMargin/Footer/PriceRow" unique_id=1025509327]
 unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -36.0
-offset_top = -12.0
-offset_right = -4.0
-grow_horizontal = 0
-grow_vertical = 0
+layout_mode = 2
 theme_override_colors/font_color = Color(0.55, 0.61, 0.68, 1)
-theme_override_font_sizes/font_size = 8
+theme_override_font_sizes/font_size = 9
 text = "ACTION"
+horizontal_alignment = 2
+vertical_alignment = 1

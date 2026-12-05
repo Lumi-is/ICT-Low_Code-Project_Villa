@@ -99,6 +99,7 @@ public partial class TurnManager : Node
 			case "playerStartPhase":
 				// Time Of Day Display
 				Hud.instance.SetTimeOfDayLabel("Dusk");
+				MainCamera.instance.Position = MainCamera.instance.GlobalPosition.Lerp(TownCentreBuilding.instance.GlobalPosition, (float)delta);
 
 				// Goes through list of troops and resets their movement states
 				if(StartTimer(IncrementPhase, 3))
@@ -137,6 +138,7 @@ public partial class TurnManager : Node
 				foreach(Enemy enemy in enemyList)
 				{
 					enemy.isInPlay = false;
+					enemy.ResetAction();
 				}
 
 				canvasModulate.Color = canvasModulate.Color.Lerp(morningColor, (float)delta);
@@ -156,8 +158,11 @@ public partial class TurnManager : Node
 
 						if(!enemy.isInPlay)
 						{
-							enemy.ResetAction();
 							enemy.DoCurrentAction();
+						}
+						else
+						{
+							MainCamera.instance.Position = MainCamera.instance.GlobalPosition.Lerp(enemy.GlobalPosition, (float)delta);
 						}
 					}
 				} else

@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://di8bfppt6mo4w"
-path="res://.godot/imported/ambrosia1.ttf-366b57644aa9a2a4319063e44cdbfea4.fontdata"
+uid="uid://cl8qjxyd8c5cr"
+path="res://.godot/imported/AgravePro-VariableFont_wght.ttf-ec97ab927ccc59db25938cd84435b143.fontdata"
 
 [deps]
 
-source_file="res://Fonts/ambrosia1.ttf"
-dest_files=["res://.godot/imported/ambrosia1.ttf-366b57644aa9a2a4319063e44cdbfea4.fontdata"]
+source_file="res://Fonts/AgravePro-VariableFont_wght.ttf"
+dest_files=["res://.godot/imported/AgravePro-VariableFont_wght.ttf-ec97ab927ccc59db25938cd84435b143.fontdata"]
 
 [params]
 

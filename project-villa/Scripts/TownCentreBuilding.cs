@@ -1,6 +1,5 @@
 using Godot;
 using Global;
-using System;
 
 [GlobalClass]
 
@@ -25,7 +24,7 @@ public partial class TownCentreBuilding : Building
     public override void _Ready()
     {
 		instance = this;
-		WorldManager.buildingList.Add(this);
+		OnBuild();
     }
 
 	public override void _Process(double delta)
@@ -41,15 +40,23 @@ public partial class TownCentreBuilding : Building
 
 			if (amountOfHousing >= level2Requirement)
 			{
-				
+				level = 2;
 			}
 
 			if (amountOfHousing >= level3Requirement)
 			{
-				
+				level = 3;
 			}
 		}
 	}
+
+    public override void Destruct()
+    {
+		// End Game
+		// After that queue
+		Hide();
+    }
+
 
 
 
@@ -77,4 +84,9 @@ public partial class TownCentreBuilding : Building
     {
         return null;
     }
+	
+	public static Node2D GetInstance()
+	{
+		return instance;
+	}
 }

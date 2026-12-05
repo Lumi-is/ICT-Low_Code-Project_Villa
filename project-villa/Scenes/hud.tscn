@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c4nq1ykcoav21" path="res://Scenes/shop_menu.tscn" id="3_shop"]
 [ext_resource type="Script" uid="uid://cd3wj3unba004" path="res://CardSystem/CardPlayController.cs" id="4_controller"]
 [ext_resource type="Script" uid="uid://b30yxp5ttwlyp" path="res://CardSystem/CardHand.cs" id="5_hand"]
-[ext_resource type="FontFile" uid="uid://di8bfppt6mo4w" path="res://Fonts/ambrosia1.ttf" id="6_43w4t"]
+[ext_resource type="FontFile" uid="uid://cl8qjxyd8c5cr" path="res://Fonts/AgravePro-VariableFont_wght.ttf" id="6_43w4t"]
 [ext_resource type="PackedScene" uid="uid://dn22ulgutge6o" path="res://Scenes/Cards/HudCardView.tscn" id="6_cardview"]
 [ext_resource type="Resource" uid="uid://c8ge8lyhkxqd" path="res://Resources/Cards/StartingDeck.tres" id="7_deck"]
 [ext_resource type="AudioStream" uid="uid://cdc2m4h6mxbnq" path="res://Sound_effects/menu_selection.ogg" id="9_5ep0j"]
@@ -40,9 +40,10 @@ script = ExtResource("4_controller")
 HandPath = NodePath("../../HBoxContainer/CardHandSection/CardHand")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=429358879]
-offset_top = 448.0
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_left = 764.0
+offset_top = 877.0
+offset_right = 1916.0
+offset_bottom = 1077.0
 
 [node name="SpacerLeft" type="Control" parent="HBoxContainer" unique_id=52933357]
 layout_mode = 2
@@ -90,15 +91,16 @@ ControllerPath = NodePath("../../../CardSystem/CardPlayController")
 Controller = NodePath("../../../CardSystem/CardPlayController")
 
 [node name="resources" type="RichTextLabel" parent="." unique_id=1479460138]
-custom_minimum_size = Vector2(260, 0)
+custom_minimum_size = Vector2(360, 0)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -260.0
-offset_bottom = 200.0
+offset_left = -360.0
+offset_bottom = 300.0
 grow_horizontal = 0
 size_flags_vertical = 0
 theme_override_fonts/normal_font = ExtResource("6_43w4t")
+theme_override_font_sizes/normal_font_size = 24
 bbcode_enabled = true
 horizontal_alignment = 2
 
