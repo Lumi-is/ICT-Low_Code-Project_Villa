@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://scybstr08jcj" path="res://Scenes/Tilesets/FieldToForestCorner.tscn" id="13_05r3a"]
 [ext_resource type="PackedScene" uid="uid://k0lj2ki7ofgs" path="res://Scenes/Tilesets/pathTileset.tscn" id="14_53aqy"]
 [ext_resource type="PackedScene" uid="uid://c2qbt43udfy8o" path="res://Scenes/Tilesets/ForestEntrance.tscn" id="14_gvi8k"]
+[ext_resource type="PackedScene" uid="uid://bdjrrsxs25ilw" path="res://Scenes/Tilesets/WaterTileset.tscn" id="16_vymqe"]
+[ext_resource type="PackedScene" uid="uid://dh2duw26drp0k" path="res://Scenes/Tilesets/FieldEntrance.tscn" id="17_pcn5q"]
 
 [node name="Root" type="Node2D" unique_id=1171577489]
 position = Vector2(-64, -64)
@@ -52,7 +54,7 @@ priority = 1
 [node name="GlobalTileParent" type="Node" parent="." unique_id=1235570267]
 
 [node name="FieldTileset64" parent="GlobalTileParent" unique_id=1786341760 instance=ExtResource("12_imgje")]
-position = Vector2(256, -7168)
+position = Vector2(256, -6784)
 
 [node name="ForestTileset" parent="GlobalTileParent" unique_id=110287253 instance=ExtResource("8_y1la5")]
 position = Vector2(-384, -384)
@@ -164,115 +166,97 @@ position = Vector2(896, 1536)
 position = Vector2(1536, 1536)
 
 [node name="FieldTileset11" parent="GlobalTileParent" unique_id=1686047536 instance=ExtResource("12_imgje")]
-position = Vector2(-384, -5248)
+position = Vector2(-384, -4864)
 
 [node name="FieldTileset12" parent="GlobalTileParent" unique_id=378808611 instance=ExtResource("12_imgje")]
-position = Vector2(256, -5248)
+position = Vector2(256, -4864)
 
 [node name="FieldTileset17" parent="GlobalTileParent" unique_id=82925039 instance=ExtResource("12_imgje")]
-position = Vector2(896, -5888)
+position = Vector2(896, -5504)
 
 [node name="FieldTileset19" parent="GlobalTileParent" unique_id=1313121266 instance=ExtResource("12_imgje")]
-position = Vector2(896, -6528)
-
-[node name="FieldTileset23" parent="GlobalTileParent" unique_id=1103258624 instance=ExtResource("12_imgje")]
-position = Vector2(-384, -5248)
-
-[node name="FieldTileset24" parent="GlobalTileParent" unique_id=268896318 instance=ExtResource("12_imgje")]
-position = Vector2(256, -5248)
+position = Vector2(896, -6144)
 
 [node name="FieldTileset25" parent="GlobalTileParent" unique_id=1165677690 instance=ExtResource("12_imgje")]
-position = Vector2(-384, -5888)
+position = Vector2(-384, -5504)
 
 [node name="FieldTileset26" parent="GlobalTileParent" unique_id=2023973187 instance=ExtResource("12_imgje")]
-position = Vector2(256, -5888)
+position = Vector2(256, -5504)
 
 [node name="FieldTileset27" parent="GlobalTileParent" unique_id=1830433219 instance=ExtResource("12_imgje")]
-position = Vector2(-384, -6528)
+position = Vector2(-384, -6144)
 
 [node name="FieldTileset28" parent="GlobalTileParent" unique_id=2019705366 instance=ExtResource("12_imgje")]
-position = Vector2(256, -6528)
+position = Vector2(256, -6144)
 
 [node name="FieldTileset30" parent="GlobalTileParent" unique_id=1302156872 instance=ExtResource("12_imgje")]
-position = Vector2(-1024, -5888)
+position = Vector2(-1024, -5504)
 
 [node name="FieldTileset32" parent="GlobalTileParent" unique_id=348947287 instance=ExtResource("12_imgje")]
-position = Vector2(-1024, -6528)
+position = Vector2(-1024, -6144)
 
 [node name="FieldTileset41" parent="GlobalTileParent" unique_id=830115498 instance=ExtResource("12_imgje")]
-position = Vector2(-384, -7168)
+position = Vector2(-384, -6784)
 
 [node name="FieldToForestCorner" parent="GlobalTileParent" unique_id=870650623 instance=ExtResource("13_05r3a")]
-position = Vector2(896, -7168)
+position = Vector2(896, -6784)
 
 [node name="FieldToForestCorner2" parent="GlobalTileParent" unique_id=983677957 instance=ExtResource("13_05r3a")]
-position = Vector2(-1024, -7168)
+position = Vector2(-1024, -6784)
 rotation = -1.5707964
 
 [node name="FieldToForestCorner3" parent="GlobalTileParent" unique_id=1245664997 instance=ExtResource("13_05r3a")]
-position = Vector2(892, -5248)
+position = Vector2(896, -4864)
 rotation = 1.5707964
 
 [node name="FieldToForestCorner4" parent="GlobalTileParent" unique_id=2099520893 instance=ExtResource("13_05r3a")]
-position = Vector2(-1024, -5248)
+position = Vector2(-1024, -4864)
 rotation = -3.1415925
 
 [node name="ForestTileset33" parent="GlobalTileParent" unique_id=2096657625 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1024, -4608)
-
-[node name="ForestTileset36" parent="GlobalTileParent" unique_id=146389975 instance=ExtResource("10_0cmuq")]
-position = Vector2(896, -4608)
+position = Vector2(-1024, -4224)
 
 [node name="ForestTileset37" parent="GlobalTileParent" unique_id=1243041648 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1024, -7808)
+position = Vector2(-1024, -7424)
 
 [node name="ForestTileset38" parent="GlobalTileParent" unique_id=1925909924 instance=ExtResource("10_0cmuq")]
-position = Vector2(-384, -7808)
+position = Vector2(-384, -7424)
 
 [node name="ForestTileset39" parent="GlobalTileParent" unique_id=1644773835 instance=ExtResource("10_0cmuq")]
-position = Vector2(256, -7808)
+position = Vector2(256, -7424)
 
 [node name="ForestTileset40" parent="GlobalTileParent" unique_id=2030054075 instance=ExtResource("10_0cmuq")]
-position = Vector2(896, -7808)
+position = Vector2(896, -7424)
 
 [node name="ForestTileset41" parent="GlobalTileParent" unique_id=813417152 instance=ExtResource("10_0cmuq")]
-position = Vector2(1536, -7808)
+position = Vector2(1536, -7424)
 
 [node name="ForestTileset42" parent="GlobalTileParent" unique_id=589091437 instance=ExtResource("10_0cmuq")]
-position = Vector2(1536, -7168)
+position = Vector2(1536, -6784)
 
 [node name="ForestTileset43" parent="GlobalTileParent" unique_id=810351563 instance=ExtResource("10_0cmuq")]
-position = Vector2(1536, -6528)
+position = Vector2(1536, -6144)
 
 [node name="ForestTileset44" parent="GlobalTileParent" unique_id=1437154659 instance=ExtResource("10_0cmuq")]
-position = Vector2(1536, -5888)
+position = Vector2(1536, -5504)
 
 [node name="ForestTileset45" parent="GlobalTileParent" unique_id=330388231 instance=ExtResource("10_0cmuq")]
-position = Vector2(1536, -5248)
-
-[node name="ForestTileset46" parent="GlobalTileParent" unique_id=656662658 instance=ExtResource("10_0cmuq")]
-position = Vector2(1536, -4608)
+position = Vector2(1536, -4864)
 
 [node name="ForestTileset47" parent="GlobalTileParent" unique_id=1385303322 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1664, -7808)
+position = Vector2(-1664, -7424)
 
 [node name="ForestTileset48" parent="GlobalTileParent" unique_id=1558893755 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1664, -7168)
+position = Vector2(-1664, -6784)
 
 [node name="ForestTileset49" parent="GlobalTileParent" unique_id=1717863535 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1664, -6528)
+position = Vector2(-1664, -6144)
 
 [node name="ForestTileset50" parent="GlobalTileParent" unique_id=984933387 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1664, -5888)
+position = Vector2(-1664, -5504)
 
 [node name="ForestTileset51" parent="GlobalTileParent" unique_id=1077058425 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1664, -5248)
-
-[node name="ForestTileset52" parent="GlobalTileParent" unique_id=346578630 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1664, -4608)
-
-[node name="ForestTileset65" parent="GlobalTileParent" unique_id=948146052 instance=ExtResource("10_0cmuq")]
-position = Vector2(-1664, -4608)
+position = Vector2(-1664, -4864)
 
 [node name="ForestTileset12" parent="GlobalTileParent" unique_id=171098234 instance=ExtResource("8_y1la5")]
 position = Vector2(256, -1024)
@@ -280,8 +264,983 @@ position = Vector2(256, -1024)
 [node name="ForestEntrance" parent="GlobalTileParent" unique_id=928042644 instance=ExtResource("14_gvi8k")]
 position = Vector2(-384, -1664)
 
-[node name="PathTileset" parent="." unique_id=4251128 instance=ExtResource("14_53aqy")]
-position = Vector2(-192, -3008)
+[node name="PathTileset" parent="GlobalTileParent" unique_id=4251128 instance=ExtResource("14_53aqy")]
+position = Vector2(-256, -3072)
 
-[node name="ForestEntrance" parent="." unique_id=1142251717 instance=ExtResource("14_gvi8k")]
-position = Vector2(-320, -4544)
+[node name="MagiForestTileset" parent="GlobalTileParent" unique_id=254894502 instance=ExtResource("8_y1la5")]
+position = Vector2(2816, 1536)
+
+[node name="ForestTileset23" parent="GlobalTileParent" unique_id=1712909533 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -1664)
+
+[node name="ForestTileset24" parent="GlobalTileParent" unique_id=2100478362 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -1024)
+
+[node name="ForestTileset34" parent="GlobalTileParent" unique_id=1657991380 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, 256)
+
+[node name="ForestTileset35" parent="GlobalTileParent" unique_id=2063161936 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, 1536)
+
+[node name="ForestTileset36" parent="GlobalTileParent" unique_id=121167780 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, 2176)
+
+[node name="ForestTileset46" parent="GlobalTileParent" unique_id=2020522404 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, 2176)
+
+[node name="ForestTileset52" parent="GlobalTileParent" unique_id=308011504 instance=ExtResource("10_0cmuq")]
+position = Vector2(-384, 2176)
+
+[node name="ForestTileset53" parent="GlobalTileParent" unique_id=1988845339 instance=ExtResource("10_0cmuq")]
+position = Vector2(256, 2176)
+
+[node name="ForestTileset54" parent="GlobalTileParent" unique_id=1050703651 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, 2176)
+
+[node name="ForestTileset55" parent="GlobalTileParent" unique_id=1918001108 instance=ExtResource("10_0cmuq")]
+position = Vector2(1536, 2176)
+
+[node name="ForestTileset56" parent="GlobalTileParent" unique_id=185465444 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, 2176)
+
+[node name="ForestTileset57" parent="GlobalTileParent" unique_id=92161363 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, 2176)
+
+[node name="MagiForestTileset2" parent="GlobalTileParent" unique_id=806588232 instance=ExtResource("8_y1la5")]
+position = Vector2(2816, 896)
+
+[node name="MagiForestTileset3" parent="GlobalTileParent" unique_id=296538642 instance=ExtResource("8_y1la5")]
+position = Vector2(2816, 256)
+
+[node name="MagiForestTileset4" parent="GlobalTileParent" unique_id=260181972 instance=ExtResource("8_y1la5")]
+position = Vector2(2816, -384)
+
+[node name="MagiForestTileset5" parent="GlobalTileParent" unique_id=672896547 instance=ExtResource("8_y1la5")]
+position = Vector2(2176, -384)
+
+[node name="MagiForestTileset6" parent="GlobalTileParent" unique_id=53357741 instance=ExtResource("8_y1la5")]
+position = Vector2(2176, 896)
+
+[node name="MagiForestTileset7" parent="GlobalTileParent" unique_id=504406940 instance=ExtResource("8_y1la5")]
+position = Vector2(3456, -384)
+
+[node name="MagiForestTileset8" parent="GlobalTileParent" unique_id=50525631 instance=ExtResource("8_y1la5")]
+position = Vector2(2816, -1024)
+
+[node name="MagiForestTileset9" parent="GlobalTileParent" unique_id=779169189 instance=ExtResource("8_y1la5")]
+position = Vector2(2816, -1664)
+
+[node name="MagiForestTileset10" parent="GlobalTileParent" unique_id=1231239872 instance=ExtResource("8_y1la5")]
+position = Vector2(3456, -1024)
+
+[node name="MagiForestTileset11" parent="GlobalTileParent" unique_id=1365638797 instance=ExtResource("8_y1la5")]
+position = Vector2(3456, 896)
+
+[node name="MagiForestTileset12" parent="GlobalTileParent" unique_id=762121822 instance=ExtResource("8_y1la5")]
+position = Vector2(3456, 256)
+
+[node name="MagiForestTileset13" parent="GlobalTileParent" unique_id=1436884620 instance=ExtResource("8_y1la5")]
+position = Vector2(4096, -384)
+
+[node name="MagiForestTileset14" parent="GlobalTileParent" unique_id=1837865686 instance=ExtResource("8_y1la5")]
+position = Vector2(4096, 256)
+
+[node name="MagiForestTileset15" parent="GlobalTileParent" unique_id=692756549 instance=ExtResource("8_y1la5")]
+position = Vector2(4096, 896)
+
+[node name="MagiForestTileset16" parent="GlobalTileParent" unique_id=863381488 instance=ExtResource("8_y1la5")]
+position = Vector2(4096, 1536)
+
+[node name="ForestTileset58" parent="GlobalTileParent" unique_id=460614489 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -1664)
+
+[node name="ForestTileset59" parent="GlobalTileParent" unique_id=1901712213 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -1024)
+
+[node name="ForestTileset60" parent="GlobalTileParent" unique_id=1154119774 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -1664)
+
+[node name="ForestTileset61" parent="GlobalTileParent" unique_id=1516022058 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, 1536)
+
+[node name="ForestTileset62" parent="GlobalTileParent" unique_id=302498674 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, 2176)
+
+[node name="ForestTileset63" parent="GlobalTileParent" unique_id=1297870216 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, 2176)
+
+[node name="ForestTileset64" parent="GlobalTileParent" unique_id=1634627393 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -1024)
+
+[node name="ForestTileset65" parent="GlobalTileParent" unique_id=538920405 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -384)
+
+[node name="ForestTileset66" parent="GlobalTileParent" unique_id=1377561843 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, 256)
+
+[node name="ForestTileset67" parent="GlobalTileParent" unique_id=691337677 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, 896)
+
+[node name="ForestTileset68" parent="GlobalTileParent" unique_id=992867901 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -1664)
+
+[node name="ForestTileset69" parent="GlobalTileParent" unique_id=679984013 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, 1536)
+
+[node name="ForestTileset70" parent="GlobalTileParent" unique_id=564730050 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, 2176)
+
+[node name="MagiForestTileset17" parent="GlobalTileParent" unique_id=134866230 instance=ExtResource("8_y1la5")]
+position = Vector2(-4224, 2176)
+
+[node name="MagiForestTileset18" parent="GlobalTileParent" unique_id=1713077939 instance=ExtResource("8_y1la5")]
+position = Vector2(-4220, 896)
+
+[node name="MagiForestTileset19" parent="GlobalTileParent" unique_id=1183333051 instance=ExtResource("8_y1la5")]
+position = Vector2(-3580, 896)
+
+[node name="MagiForestTileset20" parent="GlobalTileParent" unique_id=1017987605 instance=ExtResource("8_y1la5")]
+position = Vector2(-3580, 1536)
+
+[node name="MagiForestTileset21" parent="GlobalTileParent" unique_id=1432634523 instance=ExtResource("8_y1la5")]
+position = Vector2(-2940, 896)
+
+[node name="MagiForestTileset22" parent="GlobalTileParent" unique_id=374317597 instance=ExtResource("8_y1la5")]
+position = Vector2(-2940, 1536)
+
+[node name="MagiForestTileset23" parent="GlobalTileParent" unique_id=1127299289 instance=ExtResource("8_y1la5")]
+position = Vector2(-2944, 256)
+
+[node name="MagiForestTileset24" parent="GlobalTileParent" unique_id=268859304 instance=ExtResource("8_y1la5")]
+position = Vector2(-2940, -384)
+
+[node name="MagiForestTileset25" parent="GlobalTileParent" unique_id=2122618235 instance=ExtResource("8_y1la5")]
+position = Vector2(-3580, 256)
+
+[node name="MagiForestTileset26" parent="GlobalTileParent" unique_id=215046485 instance=ExtResource("8_y1la5")]
+position = Vector2(2816, 2816)
+
+[node name="MagiForestTileset27" parent="GlobalTileParent" unique_id=159331648 instance=ExtResource("8_y1la5")]
+position = Vector2(3456, 2816)
+
+[node name="MagiForestTileset28" parent="GlobalTileParent" unique_id=829602053 instance=ExtResource("8_y1la5")]
+position = Vector2(-384, 2816)
+
+[node name="MagiForestTileset29" parent="GlobalTileParent" unique_id=1574480775 instance=ExtResource("8_y1la5")]
+position = Vector2(-1024, 2816)
+
+[node name="MagiForestTileset30" parent="GlobalTileParent" unique_id=1397469202 instance=ExtResource("8_y1la5")]
+position = Vector2(2812, 3456)
+
+[node name="MagiForestTileset31" parent="GlobalTileParent" unique_id=256849386 instance=ExtResource("8_y1la5")]
+position = Vector2(-1024, 3456)
+
+[node name="MagiForestTileset32" parent="GlobalTileParent" unique_id=1017616754 instance=ExtResource("8_y1la5")]
+position = Vector2(1536, 2816)
+
+[node name="MagiForestTileset33" parent="GlobalTileParent" unique_id=1797012543 instance=ExtResource("8_y1la5")]
+position = Vector2(2176, 2816)
+
+[node name="MagiForestTileset34" parent="GlobalTileParent" unique_id=1918131831 instance=ExtResource("8_y1la5")]
+position = Vector2(2176, 3456)
+
+[node name="ForestTileset71" parent="GlobalTileParent" unique_id=1836341779 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, 2176)
+
+[node name="ForestTileset72" parent="GlobalTileParent" unique_id=429610115 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3580, 2176)
+
+[node name="ForestTileset73" parent="GlobalTileParent" unique_id=650138038 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, 2816)
+
+[node name="ForestTileset74" parent="GlobalTileParent" unique_id=80688469 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2308, 2816)
+
+[node name="ForestTileset75" parent="GlobalTileParent" unique_id=726239455 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2948, 2816)
+
+[node name="ForestTileset76" parent="GlobalTileParent" unique_id=1613334984 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, 2816)
+
+[node name="ForestTileset77" parent="GlobalTileParent" unique_id=674597219 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, 2816)
+
+[node name="ForestTileset78" parent="GlobalTileParent" unique_id=59541100 instance=ExtResource("10_0cmuq")]
+position = Vector2(256, 2816)
+
+[node name="ForestTileset79" parent="GlobalTileParent" unique_id=1004155754 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, 3456)
+
+[node name="ForestTileset80" parent="GlobalTileParent" unique_id=412853883 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, 3456)
+
+[node name="ForestTileset81" parent="GlobalTileParent" unique_id=1554896320 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, 3456)
+
+[node name="ForestTileset82" parent="GlobalTileParent" unique_id=1978721149 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, 3456)
+
+[node name="ForestTileset83" parent="GlobalTileParent" unique_id=1564030879 instance=ExtResource("10_0cmuq")]
+position = Vector2(1532, 3456)
+
+[node name="ForestTileset84" parent="GlobalTileParent" unique_id=1962922232 instance=ExtResource("10_0cmuq")]
+position = Vector2(892, 3456)
+
+[node name="ForestTileset85" parent="GlobalTileParent" unique_id=1346005971 instance=ExtResource("10_0cmuq")]
+position = Vector2(252, 3456)
+
+[node name="ForestTileset86" parent="GlobalTileParent" unique_id=1694505480 instance=ExtResource("10_0cmuq")]
+position = Vector2(-384, 3456)
+
+[node name="ForestTileset87" parent="GlobalTileParent" unique_id=1707371036 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, 3456)
+
+[node name="ForestTileset88" parent="GlobalTileParent" unique_id=1081330745 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, 3456)
+
+[node name="ForestTileset89" parent="GlobalTileParent" unique_id=549369531 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, 2816)
+
+[node name="ForestTileset90" parent="GlobalTileParent" unique_id=455713393 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, 2816)
+
+[node name="ForestTileset91" parent="GlobalTileParent" unique_id=1046771301 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, 3456)
+
+[node name="ForestTileset92" parent="GlobalTileParent" unique_id=672741470 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, 1536)
+
+[node name="ForestTileset93" parent="GlobalTileParent" unique_id=1892143957 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -1664)
+
+[node name="ForestTileset94" parent="GlobalTileParent" unique_id=671341016 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -1024)
+
+[node name="ForestTileset95" parent="GlobalTileParent" unique_id=1191095228 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -1664)
+
+[node name="ForestTileset96" parent="GlobalTileParent" unique_id=2124854356 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -1024)
+
+[node name="ForestTileset97" parent="GlobalTileParent" unique_id=667135198 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, 256)
+
+[node name="ForestTileset98" parent="GlobalTileParent" unique_id=445307668 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -384)
+
+[node name="ForestTileset99" parent="GlobalTileParent" unique_id=1114217910 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4220, -384)
+
+[node name="ForestTileset100" parent="GlobalTileParent" unique_id=627205398 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -1024)
+
+[node name="ForestTileset101" parent="GlobalTileParent" unique_id=1403934560 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -1664)
+
+[node name="ForestTileset102" parent="GlobalTileParent" unique_id=1392279812 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, 3200)
+
+[node name="ForestTileset103" parent="GlobalTileParent" unique_id=209582919 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, 2560)
+
+[node name="ForestTileset104" parent="GlobalTileParent" unique_id=1257541791 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, 1920)
+
+[node name="ForestTileset105" parent="GlobalTileParent" unique_id=1557689041 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, 1280)
+
+[node name="ForestTileset106" parent="GlobalTileParent" unique_id=1141349162 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, 640)
+
+[node name="ForestTileset107" parent="GlobalTileParent" unique_id=1647871337 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, 0)
+
+[node name="ForestTileset108" parent="GlobalTileParent" unique_id=1766509888 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -640)
+
+[node name="ForestTileset109" parent="GlobalTileParent" unique_id=1693467910 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -1280)
+
+[node name="ForestTileset110" parent="GlobalTileParent" unique_id=839961222 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -1920)
+
+[node name="ForestTileset111" parent="GlobalTileParent" unique_id=400757026 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, 3200)
+
+[node name="ForestTileset112" parent="GlobalTileParent" unique_id=1828088053 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, 2560)
+
+[node name="ForestTileset113" parent="GlobalTileParent" unique_id=1449373217 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, 1920)
+
+[node name="ForestTileset114" parent="GlobalTileParent" unique_id=265518998 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, 1280)
+
+[node name="ForestTileset115" parent="GlobalTileParent" unique_id=1501326830 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, 640)
+
+[node name="ForestTileset116" parent="GlobalTileParent" unique_id=76636745 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, 0)
+
+[node name="ForestTileset117" parent="GlobalTileParent" unique_id=184751439 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -640)
+
+[node name="ForestTileset118" parent="GlobalTileParent" unique_id=924232677 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -1280)
+
+[node name="ForestTileset119" parent="GlobalTileParent" unique_id=1909495837 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -1920)
+
+[node name="ForestTileset120" parent="GlobalTileParent" unique_id=1115703832 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -2560)
+
+[node name="ForestTileset121" parent="GlobalTileParent" unique_id=249593096 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -3200)
+
+[node name="ForestTileset122" parent="GlobalTileParent" unique_id=112757165 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -3840)
+
+[node name="ForestTileset123" parent="GlobalTileParent" unique_id=1645646130 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -4480)
+
+[node name="ForestTileset124" parent="GlobalTileParent" unique_id=1380385739 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -5120)
+
+[node name="ForestTileset125" parent="GlobalTileParent" unique_id=1247446937 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -5760)
+
+[node name="ForestTileset126" parent="GlobalTileParent" unique_id=1039385891 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -6400)
+
+[node name="ForestTileset127" parent="GlobalTileParent" unique_id=1571839804 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -7040)
+
+[node name="ForestTileset128" parent="GlobalTileParent" unique_id=1464002234 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -7680)
+
+[node name="ForestTileset129" parent="GlobalTileParent" unique_id=1806433808 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -2560)
+
+[node name="ForestTileset130" parent="GlobalTileParent" unique_id=1983516956 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -3200)
+
+[node name="ForestTileset131" parent="GlobalTileParent" unique_id=1836686837 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -3840)
+
+[node name="ForestTileset132" parent="GlobalTileParent" unique_id=1213480025 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -4480)
+
+[node name="ForestTileset133" parent="GlobalTileParent" unique_id=799819142 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -5120)
+
+[node name="ForestTileset134" parent="GlobalTileParent" unique_id=1729288046 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -5760)
+
+[node name="ForestTileset135" parent="GlobalTileParent" unique_id=1159935173 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -6400)
+
+[node name="ForestTileset136" parent="GlobalTileParent" unique_id=1038197732 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -7040)
+
+[node name="ForestTileset137" parent="GlobalTileParent" unique_id=863174781 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -7680)
+
+[node name="ForestTileset138" parent="GlobalTileParent" unique_id=53688107 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -8320)
+
+[node name="ForestTileset139" parent="GlobalTileParent" unique_id=1231726895 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -8960)
+
+[node name="ForestTileset140" parent="GlobalTileParent" unique_id=1385385717 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -9600)
+
+[node name="ForestTileset141" parent="GlobalTileParent" unique_id=178026632 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -10240)
+
+[node name="ForestTileset142" parent="GlobalTileParent" unique_id=1161064238 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -10880)
+
+[node name="ForestTileset143" parent="GlobalTileParent" unique_id=1318236766 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, -11520)
+
+[node name="ForestTileset144" parent="GlobalTileParent" unique_id=1328269162 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -8320)
+
+[node name="ForestTileset145" parent="GlobalTileParent" unique_id=245123873 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -8960)
+
+[node name="ForestTileset146" parent="GlobalTileParent" unique_id=660258694 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -9600)
+
+[node name="ForestTileset147" parent="GlobalTileParent" unique_id=1981201816 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -10240)
+
+[node name="ForestTileset148" parent="GlobalTileParent" unique_id=801083398 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -10880)
+
+[node name="ForestTileset149" parent="GlobalTileParent" unique_id=926073110 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, -11520)
+
+[node name="ForestTileset150" parent="GlobalTileParent" unique_id=1076821432 instance=ExtResource("16_vymqe")]
+position = Vector2(-4480, -11520)
+
+[node name="ForestTileset151" parent="GlobalTileParent" unique_id=720491655 instance=ExtResource("16_vymqe")]
+position = Vector2(-3840, -11520)
+
+[node name="ForestTileset152" parent="GlobalTileParent" unique_id=1483518139 instance=ExtResource("16_vymqe")]
+position = Vector2(-3200, -11520)
+
+[node name="ForestTileset153" parent="GlobalTileParent" unique_id=1304298261 instance=ExtResource("16_vymqe")]
+position = Vector2(-2560, -11520)
+
+[node name="ForestTileset154" parent="GlobalTileParent" unique_id=978040068 instance=ExtResource("16_vymqe")]
+position = Vector2(-1920, -11520)
+
+[node name="ForestTileset155" parent="GlobalTileParent" unique_id=531922353 instance=ExtResource("16_vymqe")]
+position = Vector2(-1280, -11520)
+
+[node name="ForestTileset156" parent="GlobalTileParent" unique_id=1860661591 instance=ExtResource("16_vymqe")]
+position = Vector2(-640, -11520)
+
+[node name="ForestTileset157" parent="GlobalTileParent" unique_id=1239270200 instance=ExtResource("16_vymqe")]
+position = Vector2(0, -11520)
+
+[node name="ForestTileset158" parent="GlobalTileParent" unique_id=1461478696 instance=ExtResource("16_vymqe")]
+position = Vector2(640, -11520)
+
+[node name="ForestTileset159" parent="GlobalTileParent" unique_id=1433528754 instance=ExtResource("16_vymqe")]
+position = Vector2(1280, -11520)
+
+[node name="ForestTileset160" parent="GlobalTileParent" unique_id=200350871 instance=ExtResource("16_vymqe")]
+position = Vector2(1920, -11520)
+
+[node name="ForestTileset161" parent="GlobalTileParent" unique_id=1631447627 instance=ExtResource("16_vymqe")]
+position = Vector2(2560, -11520)
+
+[node name="ForestTileset162" parent="GlobalTileParent" unique_id=1946258056 instance=ExtResource("16_vymqe")]
+position = Vector2(3200, -11520)
+
+[node name="ForestTileset163" parent="GlobalTileParent" unique_id=1090040253 instance=ExtResource("16_vymqe")]
+position = Vector2(3840, -11520)
+
+[node name="FieldTileset" parent="GlobalTileParent" unique_id=1254014737 instance=ExtResource("12_imgje")]
+position = Vector2(2176, -6144)
+
+[node name="FieldTileset2" parent="GlobalTileParent" unique_id=506443689 instance=ExtResource("12_imgje")]
+position = Vector2(2816, -5504)
+
+[node name="FieldTileset3" parent="GlobalTileParent" unique_id=173475993 instance=ExtResource("12_imgje")]
+position = Vector2(2816, -6144)
+
+[node name="FieldTileset4" parent="GlobalTileParent" unique_id=1576971340 instance=ExtResource("12_imgje")]
+position = Vector2(3456, -6784)
+
+[node name="FieldTileset5" parent="GlobalTileParent" unique_id=1766555195 instance=ExtResource("12_imgje")]
+position = Vector2(2816, -6784)
+
+[node name="FieldTileset6" parent="GlobalTileParent" unique_id=294568498 instance=ExtResource("12_imgje")]
+position = Vector2(3456, -6144)
+
+[node name="FieldTileset7" parent="GlobalTileParent" unique_id=1555934176 instance=ExtResource("12_imgje")]
+position = Vector2(2816, -7424)
+
+[node name="FieldTileset8" parent="GlobalTileParent" unique_id=1437049179 instance=ExtResource("12_imgje")]
+position = Vector2(2176, -4864)
+
+[node name="FieldTileset9" parent="GlobalTileParent" unique_id=551659768 instance=ExtResource("12_imgje")]
+position = Vector2(-1664, -8064)
+
+[node name="FieldTileset10" parent="GlobalTileParent" unique_id=661458560 instance=ExtResource("12_imgje")]
+position = Vector2(-1024, -8704)
+
+[node name="FieldTileset13" parent="GlobalTileParent" unique_id=2036427627 instance=ExtResource("12_imgje")]
+position = Vector2(-1664, -8704)
+
+[node name="FieldTileset14" parent="GlobalTileParent" unique_id=1888044962 instance=ExtResource("12_imgje")]
+position = Vector2(-2304, -9344)
+
+[node name="FieldTileset15" parent="GlobalTileParent" unique_id=1742726787 instance=ExtResource("12_imgje")]
+position = Vector2(-2304, -8704)
+
+[node name="FieldTileset16" parent="GlobalTileParent" unique_id=1180272241 instance=ExtResource("12_imgje")]
+position = Vector2(-2944, -8064)
+
+[node name="FieldTileset18" parent="GlobalTileParent" unique_id=785579971 instance=ExtResource("12_imgje")]
+position = Vector2(-2944, -8704)
+
+[node name="FieldTileset20" parent="GlobalTileParent" unique_id=1279608682 instance=ExtResource("12_imgje")]
+position = Vector2(-1664, -9344)
+
+[node name="FieldTileset21" parent="GlobalTileParent" unique_id=1155385294 instance=ExtResource("12_imgje")]
+position = Vector2(-2304, -4224)
+
+[node name="FieldTileset22" parent="GlobalTileParent" unique_id=1153715479 instance=ExtResource("12_imgje")]
+position = Vector2(-2304, -5504)
+
+[node name="FieldTileset23" parent="GlobalTileParent" unique_id=2071282862 instance=ExtResource("12_imgje")]
+position = Vector2(-2944, -6144)
+
+[node name="FieldTileset24" parent="GlobalTileParent" unique_id=766591039 instance=ExtResource("12_imgje")]
+position = Vector2(-2944, -5504)
+
+[node name="FieldTileset29" parent="GlobalTileParent" unique_id=471270359 instance=ExtResource("12_imgje")]
+position = Vector2(-3584, -5504)
+
+[node name="FieldTileset31" parent="GlobalTileParent" unique_id=1132262282 instance=ExtResource("12_imgje")]
+position = Vector2(-2304, -6144)
+
+[node name="FieldTileset33" parent="GlobalTileParent" unique_id=425358399 instance=ExtResource("12_imgje")]
+position = Vector2(-2944, -4864)
+
+[node name="FieldTileset34" parent="GlobalTileParent" unique_id=400359631 instance=ExtResource("12_imgje")]
+position = Vector2(-2944, -4224)
+
+[node name="FieldTileset35" parent="GlobalTileParent" unique_id=129581103 instance=ExtResource("12_imgje")]
+position = Vector2(1536, -8064)
+
+[node name="FieldTileset36" parent="GlobalTileParent" unique_id=822654166 instance=ExtResource("12_imgje")]
+position = Vector2(896, -8704)
+
+[node name="FieldTileset37" parent="GlobalTileParent" unique_id=1947684993 instance=ExtResource("12_imgje")]
+position = Vector2(1536, -9344)
+
+[node name="FieldTileset38" parent="GlobalTileParent" unique_id=1524491490 instance=ExtResource("12_imgje")]
+position = Vector2(1536, -8704)
+
+[node name="FieldTileset39" parent="GlobalTileParent" unique_id=1104765396 instance=ExtResource("12_imgje")]
+position = Vector2(2176, -3584)
+
+[node name="FieldTileset40" parent="GlobalTileParent" unique_id=488341084 instance=ExtResource("12_imgje")]
+position = Vector2(2816, -2944)
+
+[node name="FieldTileset42" parent="GlobalTileParent" unique_id=10085797 instance=ExtResource("12_imgje")]
+position = Vector2(3456, -3584)
+
+[node name="FieldTileset43" parent="GlobalTileParent" unique_id=1623566906 instance=ExtResource("12_imgje")]
+position = Vector2(2816, -3584)
+
+[node name="FieldTileset44" parent="GlobalTileParent" unique_id=1577291839 instance=ExtResource("12_imgje")]
+position = Vector2(2816, -2304)
+
+[node name="FieldTileset45" parent="GlobalTileParent" unique_id=1131669033 instance=ExtResource("12_imgje")]
+position = Vector2(2176, -2944)
+
+[node name="ForestTileset164" parent="GlobalTileParent" unique_id=530010933 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, -3584)
+
+[node name="ForestTileset165" parent="GlobalTileParent" unique_id=1230448107 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, -3584)
+
+[node name="ForestTileset166" parent="GlobalTileParent" unique_id=1411408877 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, -2944)
+
+[node name="ForestTileset167" parent="GlobalTileParent" unique_id=961924941 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, -2944)
+
+[node name="ForestTileset168" parent="GlobalTileParent" unique_id=1520159098 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -3584)
+
+[node name="ForestTileset169" parent="GlobalTileParent" unique_id=2044261842 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -3584)
+
+[node name="ForestTileset170" parent="GlobalTileParent" unique_id=975775940 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, -2304)
+
+[node name="ForestTileset171" parent="GlobalTileParent" unique_id=176140186 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, -2304)
+
+[node name="ForestTileset172" parent="GlobalTileParent" unique_id=1451546346 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -3584)
+
+[node name="ForestTileset173" parent="GlobalTileParent" unique_id=1274224665 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -2944)
+
+[node name="ForestTileset174" parent="GlobalTileParent" unique_id=250019779 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -2304)
+
+[node name="ForestTileset175" parent="GlobalTileParent" unique_id=1384024051 instance=ExtResource("10_0cmuq")]
+position = Vector2(1536, -3584)
+
+[node name="ForestTileset176" parent="GlobalTileParent" unique_id=295008774 instance=ExtResource("10_0cmuq")]
+position = Vector2(1536, -2944)
+
+[node name="ForestTileset177" parent="GlobalTileParent" unique_id=472928424 instance=ExtResource("10_0cmuq")]
+position = Vector2(1536, -2304)
+
+[node name="ForestTileset178" parent="GlobalTileParent" unique_id=799783292 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -2304)
+
+[node name="ForestTileset179" parent="GlobalTileParent" unique_id=1708752845 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -2304)
+
+[node name="ForestTileset180" parent="GlobalTileParent" unique_id=1085585761 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -2304)
+
+[node name="ForestTileset181" parent="GlobalTileParent" unique_id=1998943701 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -2944)
+
+[node name="ForestTileset182" parent="GlobalTileParent" unique_id=912846657 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -2944)
+
+[node name="ForestTileset183" parent="GlobalTileParent" unique_id=132688722 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -4224)
+
+[node name="ForestTileset184" parent="GlobalTileParent" unique_id=2079694635 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, -4224)
+
+[node name="ForestTileset185" parent="GlobalTileParent" unique_id=1818425036 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -4224)
+
+[node name="ForestTileset186" parent="GlobalTileParent" unique_id=1276105841 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -4224)
+
+[node name="ForestTileset187" parent="GlobalTileParent" unique_id=943424341 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -3584)
+
+[node name="ForestTileset188" parent="GlobalTileParent" unique_id=623751458 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, -4864)
+
+[node name="ForestTileset189" parent="GlobalTileParent" unique_id=502113319 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -4864)
+
+[node name="ForestTileset190" parent="GlobalTileParent" unique_id=1282218573 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -4864)
+
+[node name="ForestTileset191" parent="GlobalTileParent" unique_id=1851076204 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -2304)
+
+[node name="ForestTileset192" parent="GlobalTileParent" unique_id=1150843157 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -2304)
+
+[node name="ForestTileset193" parent="GlobalTileParent" unique_id=1873282133 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -2304)
+
+[node name="ForestTileset194" parent="GlobalTileParent" unique_id=1769549667 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -2304)
+
+[node name="FieldTileset46" parent="GlobalTileParent" unique_id=1667470607 instance=ExtResource("12_imgje")]
+position = Vector2(-4224, -5504)
+
+[node name="FieldTileset47" parent="GlobalTileParent" unique_id=2030185005 instance=ExtResource("12_imgje")]
+position = Vector2(-3584, -8704)
+
+[node name="FieldTileset48" parent="GlobalTileParent" unique_id=1479537279 instance=ExtResource("12_imgje")]
+position = Vector2(-4224, -8704)
+
+[node name="FieldTileset49" parent="GlobalTileParent" unique_id=682904093 instance=ExtResource("12_imgje")]
+position = Vector2(-2944, -9344)
+
+[node name="FieldTileset50" parent="GlobalTileParent" unique_id=2107459106 instance=ExtResource("12_imgje")]
+position = Vector2(-3584, -9344)
+
+[node name="FieldTileset51" parent="GlobalTileParent" unique_id=829649207 instance=ExtResource("12_imgje")]
+position = Vector2(-4224, -9344)
+
+[node name="ForestTileset195" parent="GlobalTileParent" unique_id=823304187 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -10624)
+
+[node name="ForestTileset196" parent="GlobalTileParent" unique_id=800804454 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -10624)
+
+[node name="ForestTileset197" parent="GlobalTileParent" unique_id=1807968228 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -10624)
+
+[node name="ForestTileset198" parent="GlobalTileParent" unique_id=1439625337 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, -10624)
+
+[node name="ForestTileset199" parent="GlobalTileParent" unique_id=427161815 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, -10624)
+
+[node name="ForestTileset200" parent="GlobalTileParent" unique_id=1855589231 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -10624)
+
+[node name="ForestTileset201" parent="GlobalTileParent" unique_id=80076611 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -9984)
+
+[node name="ForestTileset202" parent="GlobalTileParent" unique_id=1212713370 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -9984)
+
+[node name="ForestTileset203" parent="GlobalTileParent" unique_id=279087152 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -9984)
+
+[node name="ForestTileset204" parent="GlobalTileParent" unique_id=714729852 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, -9984)
+
+[node name="ForestTileset205" parent="GlobalTileParent" unique_id=1787245794 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, -9984)
+
+[node name="ForestTileset206" parent="GlobalTileParent" unique_id=598495512 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -9984)
+
+[node name="ForestTileset207" parent="GlobalTileParent" unique_id=769972928 instance=ExtResource("10_0cmuq")]
+position = Vector2(256, -10624)
+
+[node name="ForestTileset208" parent="GlobalTileParent" unique_id=394419456 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -10624)
+
+[node name="ForestTileset209" parent="GlobalTileParent" unique_id=30976398 instance=ExtResource("10_0cmuq")]
+position = Vector2(1536, -10624)
+
+[node name="ForestTileset210" parent="GlobalTileParent" unique_id=759963537 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -10624)
+
+[node name="ForestTileset211" parent="GlobalTileParent" unique_id=2001694571 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, -10624)
+
+[node name="ForestTileset212" parent="GlobalTileParent" unique_id=1685741067 instance=ExtResource("10_0cmuq")]
+position = Vector2(-384, -10624)
+
+[node name="ForestTileset213" parent="GlobalTileParent" unique_id=1627384665 instance=ExtResource("10_0cmuq")]
+position = Vector2(256, -9984)
+
+[node name="ForestTileset214" parent="GlobalTileParent" unique_id=710501007 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -9984)
+
+[node name="ForestTileset215" parent="GlobalTileParent" unique_id=1976759147 instance=ExtResource("10_0cmuq")]
+position = Vector2(1536, -9984)
+
+[node name="ForestTileset216" parent="GlobalTileParent" unique_id=332874395 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -9984)
+
+[node name="ForestTileset217" parent="GlobalTileParent" unique_id=432937351 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, -9984)
+
+[node name="ForestTileset218" parent="GlobalTileParent" unique_id=1870597362 instance=ExtResource("10_0cmuq")]
+position = Vector2(-384, -9984)
+
+[node name="ForestTileset219" parent="GlobalTileParent" unique_id=1456411321 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -10624)
+
+[node name="ForestTileset220" parent="GlobalTileParent" unique_id=1944104544 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -10624)
+
+[node name="ForestTileset221" parent="GlobalTileParent" unique_id=949221376 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -9984)
+
+[node name="ForestTileset222" parent="GlobalTileParent" unique_id=2120910502 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -9984)
+
+[node name="ForestTileset223" parent="GlobalTileParent" unique_id=1996510341 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -9344)
+
+[node name="ForestTileset224" parent="GlobalTileParent" unique_id=1376482622 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, -9344)
+
+[node name="ForestTileset225" parent="GlobalTileParent" unique_id=599714095 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -8704)
+
+[node name="ForestTileset226" parent="GlobalTileParent" unique_id=1775476742 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, -8704)
+
+[node name="ForestTileset227" parent="GlobalTileParent" unique_id=895721815 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -9344)
+
+[node name="ForestTileset228" parent="GlobalTileParent" unique_id=1119349253 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -9344)
+
+[node name="ForestTileset229" parent="GlobalTileParent" unique_id=1442469054 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -8704)
+
+[node name="ForestTileset230" parent="GlobalTileParent" unique_id=1274112111 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -8704)
+
+[node name="ForestTileset231" parent="GlobalTileParent" unique_id=587233872 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -8064)
+
+[node name="ForestTileset232" parent="GlobalTileParent" unique_id=962622766 instance=ExtResource("10_0cmuq")]
+position = Vector2(2816, -8064)
+
+[node name="ForestTileset233" parent="GlobalTileParent" unique_id=191030440 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -8064)
+
+[node name="ForestTileset234" parent="GlobalTileParent" unique_id=501879118 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -8064)
+
+[node name="ForestTileset235" parent="GlobalTileParent" unique_id=838038925 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -7424)
+
+[node name="ForestTileset236" parent="GlobalTileParent" unique_id=1455925407 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -7424)
+
+[node name="ForestTileset237" parent="GlobalTileParent" unique_id=273931213 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -7424)
+
+[node name="ForestTileset238" parent="GlobalTileParent" unique_id=891221101 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -6784)
+
+[node name="ForestTileset239" parent="GlobalTileParent" unique_id=232309814 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -6784)
+
+[node name="ForestTileset240" parent="GlobalTileParent" unique_id=1135856591 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -6144)
+
+[node name="ForestTileset241" parent="GlobalTileParent" unique_id=1875527254 instance=ExtResource("10_0cmuq")]
+position = Vector2(4096, -5504)
+
+[node name="ForestTileset242" parent="GlobalTileParent" unique_id=1280760100 instance=ExtResource("10_0cmuq")]
+position = Vector2(3456, -5504)
+
+[node name="ForestTileset243" parent="GlobalTileParent" unique_id=936352763 instance=ExtResource("10_0cmuq")]
+position = Vector2(2176, -5504)
+
+[node name="ForestTileset244" parent="GlobalTileParent" unique_id=609759728 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -4864)
+
+[node name="ForestTileset245" parent="GlobalTileParent" unique_id=1374839835 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -4224)
+
+[node name="ForestTileset246" parent="GlobalTileParent" unique_id=1396652802 instance=ExtResource("10_0cmuq")]
+position = Vector2(1536, -4224)
+
+[node name="ForestTileset247" parent="GlobalTileParent" unique_id=326076843 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1664, -4224)
+
+[node name="ForestTileset248" parent="GlobalTileParent" unique_id=1670279665 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -2944)
+
+[node name="ForestTileset249" parent="GlobalTileParent" unique_id=1041313871 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -2944)
+
+[node name="ForestTileset250" parent="GlobalTileParent" unique_id=1374373570 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -2944)
+
+[node name="ForestTileset251" parent="GlobalTileParent" unique_id=382356788 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -2944)
+
+[node name="ForestTileset252" parent="GlobalTileParent" unique_id=1199292034 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -3584)
+
+[node name="ForestTileset253" parent="GlobalTileParent" unique_id=844907576 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -3584)
+
+[node name="ForestTileset254" parent="GlobalTileParent" unique_id=1681827972 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -4224)
+
+[node name="ForestTileset255" parent="GlobalTileParent" unique_id=1897293179 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -4224)
+
+[node name="ForestTileset256" parent="GlobalTileParent" unique_id=548011773 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -4864)
+
+[node name="ForestTileset257" parent="GlobalTileParent" unique_id=1276067554 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -4864)
+
+[node name="ForestTileset258" parent="GlobalTileParent" unique_id=53839633 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -6144)
+
+[node name="ForestTileset259" parent="GlobalTileParent" unique_id=1131844029 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -6144)
+
+[node name="ForestTileset260" parent="GlobalTileParent" unique_id=1743184585 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -6784)
+
+[node name="ForestTileset261" parent="GlobalTileParent" unique_id=1492852319 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -6784)
+
+[node name="ForestTileset262" parent="GlobalTileParent" unique_id=1521377520 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -7424)
+
+[node name="ForestTileset263" parent="GlobalTileParent" unique_id=338554603 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -7424)
+
+[node name="ForestTileset264" parent="GlobalTileParent" unique_id=870742401 instance=ExtResource("10_0cmuq")]
+position = Vector2(-3584, -8064)
+
+[node name="ForestTileset265" parent="GlobalTileParent" unique_id=932708809 instance=ExtResource("10_0cmuq")]
+position = Vector2(-4224, -8064)
+
+[node name="ForestTileset266" parent="GlobalTileParent" unique_id=1132477806 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -6784)
+
+[node name="ForestTileset267" parent="GlobalTileParent" unique_id=1055984649 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -6784)
+
+[node name="ForestTileset268" parent="GlobalTileParent" unique_id=279588729 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -7424)
+
+[node name="ForestTileset269" parent="GlobalTileParent" unique_id=363371966 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2944, -7424)
+
+[node name="ForestTileset270" parent="GlobalTileParent" unique_id=641260516 instance=ExtResource("10_0cmuq")]
+position = Vector2(-2304, -8064)
+
+[node name="ForestTileset271" parent="GlobalTileParent" unique_id=804727017 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, -9344)
+
+[node name="ForestTileset272" parent="GlobalTileParent" unique_id=1426690121 instance=ExtResource("10_0cmuq")]
+position = Vector2(256, -9344)
+
+[node name="ForestTileset273" parent="GlobalTileParent" unique_id=1058658660 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -9344)
+
+[node name="ForestTileset274" parent="GlobalTileParent" unique_id=1400777253 instance=ExtResource("10_0cmuq")]
+position = Vector2(-384, -9344)
+
+[node name="ForestTileset275" parent="GlobalTileParent" unique_id=69760183 instance=ExtResource("10_0cmuq")]
+position = Vector2(-1024, -8064)
+
+[node name="ForestTileset276" parent="GlobalTileParent" unique_id=417989179 instance=ExtResource("10_0cmuq")]
+position = Vector2(256, -8064)
+
+[node name="ForestTileset277" parent="GlobalTileParent" unique_id=1765316593 instance=ExtResource("10_0cmuq")]
+position = Vector2(896, -8064)
+
+[node name="ForestTileset278" parent="GlobalTileParent" unique_id=1993628654 instance=ExtResource("10_0cmuq")]
+position = Vector2(-384, -8064)
+
+[node name="ForestTileset279" parent="GlobalTileParent" unique_id=799370901 instance=ExtResource("10_0cmuq")]
+position = Vector2(256, -8704)
+
+[node name="ForestTileset280" parent="GlobalTileParent" unique_id=323783921 instance=ExtResource("10_0cmuq")]
+position = Vector2(-384, -8704)
+
+[node name="ForestTileset281" parent="GlobalTileParent" unique_id=1667973151 instance=ExtResource("16_vymqe")]
+position = Vector2(-4480, 3840)
+
+[node name="ForestTileset282" parent="GlobalTileParent" unique_id=541127569 instance=ExtResource("16_vymqe")]
+position = Vector2(-3840, 3840)
+
+[node name="ForestTileset283" parent="GlobalTileParent" unique_id=399778862 instance=ExtResource("16_vymqe")]
+position = Vector2(-3200, 3840)
+
+[node name="ForestTileset284" parent="GlobalTileParent" unique_id=1081070737 instance=ExtResource("16_vymqe")]
+position = Vector2(-2560, 3840)
+
+[node name="ForestTileset285" parent="GlobalTileParent" unique_id=1009608170 instance=ExtResource("16_vymqe")]
+position = Vector2(-1920, 3840)
+
+[node name="ForestTileset286" parent="GlobalTileParent" unique_id=777655954 instance=ExtResource("16_vymqe")]
+position = Vector2(-1280, 3840)
+
+[node name="ForestTileset287" parent="GlobalTileParent" unique_id=1124186938 instance=ExtResource("16_vymqe")]
+position = Vector2(-640, 3840)
+
+[node name="ForestTileset288" parent="GlobalTileParent" unique_id=1958081855 instance=ExtResource("16_vymqe")]
+position = Vector2(0, 3840)
+
+[node name="ForestTileset289" parent="GlobalTileParent" unique_id=1275494087 instance=ExtResource("16_vymqe")]
+position = Vector2(640, 3840)
+
+[node name="ForestTileset290" parent="GlobalTileParent" unique_id=207166412 instance=ExtResource("16_vymqe")]
+position = Vector2(1280, 3840)
+
+[node name="ForestTileset291" parent="GlobalTileParent" unique_id=1425858885 instance=ExtResource("16_vymqe")]
+position = Vector2(1920, 3840)
+
+[node name="ForestTileset292" parent="GlobalTileParent" unique_id=1390218099 instance=ExtResource("16_vymqe")]
+position = Vector2(2560, 3840)
+
+[node name="ForestTileset293" parent="GlobalTileParent" unique_id=2147255352 instance=ExtResource("16_vymqe")]
+position = Vector2(3200, 3840)
+
+[node name="ForestTileset294" parent="GlobalTileParent" unique_id=1942057230 instance=ExtResource("16_vymqe")]
+position = Vector2(3840, 3840)
+
+[node name="ForestTileset295" parent="GlobalTileParent" unique_id=1735636629 instance=ExtResource("16_vymqe")]
+position = Vector2(-5120, 3840)
+
+[node name="ForestTileset296" parent="GlobalTileParent" unique_id=2137305833 instance=ExtResource("16_vymqe")]
+position = Vector2(4480, 3840)
+
+[node name="FieldEntrance" parent="GlobalTileParent" unique_id=775208976 instance=ExtResource("17_pcn5q")]
+position = Vector2(-384, -4224)
