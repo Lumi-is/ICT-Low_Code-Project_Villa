@@ -4,9 +4,8 @@
 [ext_resource type="PackedScene" uid="uid://dx26brdgyprqv" path="res://Scenes/InteractionManager.tscn" id="1_x8jca"]
 [ext_resource type="PackedScene" uid="uid://kt10cktyfc0o" path="res://Scenes/hud.tscn" id="2_hud"]
 [ext_resource type="Script" uid="uid://p2g1wquqbqwl" path="res://Scripts/TurnManager.cs" id="2_x8jca"]
-[ext_resource type="PackedScene" uid="uid://yq1nwpu76s2m" path="res://Scenes/Troops/TroopRook.tscn" id="7_i20cl"]
-[ext_resource type="PackedScene" uid="uid://lhit70dgmqg2" path="res://Scenes/Troops/TroopBishop.tscn" id="7_ij6p1"]
 [ext_resource type="PackedScene" uid="uid://e3gp787ihftm" path="res://Scenes/Enemies/BaseEnemy.tscn" id="8_ij6p1"]
+[ext_resource type="Script" uid="uid://c4csssh6ee8g" path="res://CardSystem/Card.cs" id="8_vymqe"]
 [ext_resource type="PackedScene" uid="uid://fuqjfjfn0nlq" path="res://Scenes/Tilesets/MagicForestTileset.tscn" id="8_y1la5"]
 [ext_resource type="PackedScene" uid="uid://cyskdwfgsjutp" path="res://Scenes/Buildings/townCentre.tscn" id="9_y1la5"]
 [ext_resource type="PackedScene" uid="uid://5tl1tct1unss" path="res://Scenes/Tilesets/ForestTileset.tscn" id="10_0cmuq"]
@@ -44,13 +43,6 @@ position_smoothing_enabled = true
 
 [node name="HUD" parent="." unique_id=1748293055 instance=ExtResource("2_hud")]
 
-[node name="TroopBishop" parent="." unique_id=1716316270 instance=ExtResource("7_ij6p1")]
-position = Vector2(-64, -64)
-
-[node name="TroopRook" parent="." unique_id=364071834 instance=ExtResource("7_i20cl")]
-position = Vector2(64, -64)
-priority = 1
-
 [node name="GlobalTileParent" type="Node" parent="." unique_id=1235570267]
 
 [node name="FieldTileset64" parent="GlobalTileParent" unique_id=1786341760 instance=ExtResource("12_imgje")]
@@ -77,9 +69,13 @@ position = Vector2(896, 256)
 [node name="BaseEnemy" parent="GlobalTileParent" unique_id=1768514008 instance=ExtResource("8_ij6p1")]
 position = Vector2(-128, -512)
 scale = Vector2(0.25, 0.25)
+cardPool = Array[ExtResource("8_vymqe")]([])
+troopSearchRange = Vector2i(0, 0)
+townCentreSearchRange = Vector2i(0, 0)
+buildingSearchRange = Vector2i(0, 0)
+harvestableSearchRange = Vector2i(0, 0)
 
 [node name="TownCentre" parent="GlobalTileParent" unique_id=629746736 instance=ExtResource("9_y1la5")]
-position = Vector2(-64, -64)
 
 [node name="ForestTileset7" parent="GlobalTileParent" unique_id=1091750579 instance=ExtResource("8_y1la5")]
 position = Vector2(-1024, 256)
@@ -394,16 +390,16 @@ position = Vector2(-2304, 2176)
 position = Vector2(-4224, 2176)
 
 [node name="MagiForestTileset18" parent="GlobalTileParent" unique_id=1713077939 instance=ExtResource("8_y1la5")]
-position = Vector2(-4220, 896)
+position = Vector2(-4224, 896)
 
 [node name="MagiForestTileset19" parent="GlobalTileParent" unique_id=1183333051 instance=ExtResource("8_y1la5")]
-position = Vector2(-3580, 896)
+position = Vector2(-3584, 896)
 
 [node name="MagiForestTileset20" parent="GlobalTileParent" unique_id=1017987605 instance=ExtResource("8_y1la5")]
 position = Vector2(-3580, 1536)
 
 [node name="MagiForestTileset21" parent="GlobalTileParent" unique_id=1432634523 instance=ExtResource("8_y1la5")]
-position = Vector2(-2940, 896)
+position = Vector2(-2944, 896)
 
 [node name="MagiForestTileset22" parent="GlobalTileParent" unique_id=374317597 instance=ExtResource("8_y1la5")]
 position = Vector2(-2940, 1536)
@@ -412,10 +408,10 @@ position = Vector2(-2940, 1536)
 position = Vector2(-2944, 256)
 
 [node name="MagiForestTileset24" parent="GlobalTileParent" unique_id=268859304 instance=ExtResource("8_y1la5")]
-position = Vector2(-2940, -384)
+position = Vector2(-2944, -384)
 
 [node name="MagiForestTileset25" parent="GlobalTileParent" unique_id=2122618235 instance=ExtResource("8_y1la5")]
-position = Vector2(-3580, 256)
+position = Vector2(-3584, 256)
 
 [node name="MagiForestTileset26" parent="GlobalTileParent" unique_id=215046485 instance=ExtResource("8_y1la5")]
 position = Vector2(2816, 2816)
@@ -529,7 +525,7 @@ position = Vector2(-4224, 256)
 position = Vector2(-3584, -384)
 
 [node name="ForestTileset99" parent="GlobalTileParent" unique_id=1114217910 instance=ExtResource("10_0cmuq")]
-position = Vector2(-4220, -384)
+position = Vector2(-4224, -384)
 
 [node name="ForestTileset100" parent="GlobalTileParent" unique_id=627205398 instance=ExtResource("10_0cmuq")]
 position = Vector2(-4224, -1024)
