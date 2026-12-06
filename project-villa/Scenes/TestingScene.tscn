@@ -24,6 +24,12 @@ path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
 DisplayName = "Enemy Rook"
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
+[sub_resource type="Resource" id="Resource_05r3a"]
+script = ExtResource("9_ajpt7")
+path = "res://Scenes/Troops/EnemyTroops/EnemyTroopBishop.tscn"
+DisplayName = "Enemy Bishop"
+metadata/_custom_type_script = "uid://bhiwttlhqrw13"
+
 [node name="Root" type="Node2D" unique_id=1171577489]
 
 [node name="SceneManager" type="Node" parent="." unique_id=1751859501]
@@ -72,8 +78,11 @@ position = Vector2(64, 64)
 
 [node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("8_ij6p1")]
 position = Vector2(64, -448)
-cardPool = Array[ExtResource("8_0cmuq")]([SubResource("Resource_ajpt7"), SubResource("Resource_imgje")])
-troopSearchRange = Vector2i(10, 10)
-townCentreSearchRange = Vector2i(10, 10)
-buildingSearchRange = Vector2i(10, 10)
-harvestableSearchRange = Vector2i(10, 10)
+woodAmount = 0
+stoneAmount = 0
+magicAmount = 0
+foodAmount = 0
+cardPool = Array[ExtResource("8_0cmuq")]([SubResource("Resource_ajpt7"), SubResource("Resource_imgje"), SubResource("Resource_05r3a")])
+troopSearchRange = Vector2i(4, 4)
+townCentreSearchRange = Vector2i(4, 4)
+harvestableSearchRange = Vector2i(6, 6)

@@ -115,9 +115,29 @@ public partial class Enemy : Node2D
 				Vector2 playPos = Vector2.Zero;
 				var failedAmount = 0;
 
+				List<Vector2> positions = [GlobalPosition];
+
+				foreach(Building building in WorldManager.buildingList)
+				{
+					if(building.owner == this)
+					{
+						positions.Add(building.GlobalPosition);
+					}
+				}
+
+				foreach(Troop troop in WorldManager.troopList)
+				{
+					if(troop.owner == this)
+					{
+						positions.Add(troop.GlobalPosition);
+					}
+				}
+
 				for(int i = 0; i < turnCardPlayAmount;)
 				{
-					playPos = GlobalPosition + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
+					var randomizedStartPos = positions[r.Next(0,positions.Count)];
+					playPos = randomizedStartPos + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
+
 					Card cardToPlay = hand[r.Next(0, hand.Count)];
 
 					if(cardToPlay == null)
