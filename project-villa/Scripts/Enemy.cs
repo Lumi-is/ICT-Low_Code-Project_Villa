@@ -118,7 +118,6 @@ public partial class Enemy : Node2D
 				for(int i = 0; i < turnCardPlayAmount;)
 				{
 					playPos = GlobalPosition + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
-					MainCamera.instance.SetTarget(playPos);	
 					Card cardToPlay = hand[r.Next(0, hand.Count)];
 
 					if(cardToPlay == null)
@@ -129,6 +128,7 @@ public partial class Enemy : Node2D
 
 					if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
 					{
+						Compute.TimeAction(MainCamera.instance.SetTarget, i, playPos);
 						hand.Remove(cardToPlay);
 						i++;
 					}  else if(failedAmount > 100)
@@ -140,7 +140,7 @@ public partial class Enemy : Node2D
 					}
 				}
 
-				IncrementCurrentAction();
+				Compute.TimeAction(IncrementCurrentAction, turnCardPlayAmount + 0.5f);
 
 				Compute.TryStartTimedSingletonAction(DoCurrentAction, 2);
 
@@ -180,14 +180,14 @@ public partial class Enemy : Node2D
 									
 									Compute.TimeAction(MainCamera.instance.SetTarget, i, troop.GlobalPosition);
 	
-									Compute.TimeAction(troop.TryMoveTo, i+1, v, troop.GlobalPosition);						
+									Compute.TimeAction(troop.TryMoveTo, i + 1, v, troop.GlobalPosition);						
 								}
 							}
 						}
 					}
 				}
 
-				Compute.TimeAction(MarkAsDone, enemyTroopCount+0.25f);
+				Compute.TimeAction(MarkAsDone, enemyTroopCount + 2);
 				break;
 		}
 	}

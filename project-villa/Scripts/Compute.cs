@@ -119,6 +119,15 @@ namespace System.Calculations
             };
 		}
 
+		public static void TimeAction(Func<Card, bool> act, float delay, Card card)
+		{
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
+			timer.Timeout += () =>
+			{
+                act.Invoke(card);
+            };
+		}
+
 
 		public static void TimeAction(Action<Vector2> act, float delay, Vector2 a)
 		{
