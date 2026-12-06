@@ -15,6 +15,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 	const bool startPos = false;
 
 	public bool hasMoved;
+	public List<Vector2> moveQueue = new();
 
 	public void OnSpawn()
 	{
@@ -246,6 +247,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 
 	public void MarkMovementAsDone()
 	{
+		moveQueue.Clear();
 		moveStartPos = Vector2.Zero;
 		hasMoved = true;
 	}

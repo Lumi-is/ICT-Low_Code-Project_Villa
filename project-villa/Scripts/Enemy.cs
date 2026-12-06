@@ -168,22 +168,29 @@ public partial class Enemy : Node2D
 						var viablePositions = troop.CalculateViablePositions();
 						GD.Print("Viable index count: "+viablePositions.Count);
 
-						if(!troop.hasMoved)
+						
+						foreach(Vector2 v in viablePositions)
 						{
-							foreach(Vector2 v in viablePositions)
+							if(!troop.hasMoved)
 							{
 								var viablePosDirection = Compute.GetDirectionVector2I(troop.GlobalPosition, v); 
 								
 								if((direction == viablePosDirection) || (direction.X == viablePosDirection.X && viablePosDirection.Y == 0) || (direction.Y == viablePosDirection.Y && viablePosDirection.Y == 0))
 								{
-									GD.Print("Possible viable move found! Trying to move to "+v);
-									
-									Compute.TimeAction(MainCamera.instance.SetTarget, i, troop.GlobalPosition);
-	
-									Compute.TimeAction(troop.TryMoveTo, i + 1, v, troop.GlobalPosition);						
+									if(troop.CheckForCell(v, troop.GlobalPosition))
+									{
+										troop.moveQueue.Add(v);
+										
+										Compute.TimeAction(MainCamera.instance.SetTarget, i, troop.GlobalPosition);
+
+										Compute.TimeAction(troop.TryMoveTo, i + 1, troop.moveQueue[0], troop.GlobalPosition);									
+									}
+														
 								}
 							}
+							
 						}
+						
 					}
 				}
 
