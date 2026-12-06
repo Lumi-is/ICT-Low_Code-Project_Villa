@@ -20,4 +20,9 @@ public partial class Card : Resource
 	{
 		return true;
 	}
+
+	public virtual bool CanPlay(Node2D owner, CardPlayController game, Vector2 playPos)
+	{
+		return true;
+	}
 }

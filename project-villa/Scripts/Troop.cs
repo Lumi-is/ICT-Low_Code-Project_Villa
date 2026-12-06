@@ -3,6 +3,7 @@ using Godot;
 using Global;
 using System.Collections.Generic;
 using System.Calculations;
+using System.Net.Http.Headers;
 
 public partial class Troop : Placeable, IClickable, IDraggable
 {
@@ -14,14 +15,13 @@ public partial class Troop : Placeable, IClickable, IDraggable
 	const bool startPos = false;
 
 	public bool hasMoved;
+	public List<Vector2> moveQueue = new();
 
 	public void OnSpawn()
 	{
 		var nearestCell = WorldManager.GetNearestCell(GlobalPosition);
 		WorldManager.troopList.Add(this);
 		WorldManager.placeableDict[nearestCell] = this;
-
-		owner ??= TownCentreBuilding.instance;
 
 		// Debug
 		GD.Print(WorldManager.placeableDict[nearestCell].Name + " was spawned to position "+nearestCell);
@@ -84,12 +84,12 @@ public partial class Troop : Placeable, IClickable, IDraggable
 			viableLocations[4] = row4;
 		}
 
-		CalculateViablePositions();
+		CalculateViableIndexes();
 	}
 
 	public List<Vector2I> viableIndexes = new();
 
-	public void CalculateViablePositions()
+	public void CalculateViableIndexes()
 	{
 		for(int y = 0; y < viableLocations.Length; y++)
 		{
@@ -102,6 +102,17 @@ public partial class Troop : Placeable, IClickable, IDraggable
 			} 
 		}
 	}
+
+	public List<Vector2> CalculateViablePositions()
+	{
+		List<Vector2> list = new();
+		foreach(Vector2I v in viableIndexes)
+		{
+			list.Add(GlobalPosition + new Vector2(v.X * WorldManager.tileSize, v.Y * WorldManager.tileSize));
+		}
+		return list;
+	}
+
 
 	public void Drag(Vector2 mousePos)
 	{
@@ -124,9 +135,9 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		moveStartPos = Vector2.Zero;
 	}
 
-	public Node2D GetObjective(Enemy enemy)
+	public Placeable GetObjective(Enemy owner)
 	{
-		Node2D objective = new();
+		Placeable objective = new();
 		Random r = new();
 
 		List<Troop> playerTroopList = [];
@@ -151,10 +162,10 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		var nearestBuilding = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
 		var nearestHarvestable = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
 
-		if(WorldManager.GetNearestCell(TownCentreBuilding.instance.GlobalPosition) - WorldManager.GetNearestCell(GlobalPosition) < enemy.townCentreSearchRange) objective = TownCentreBuilding.instance;
-		else if(WorldManager.GetNearestCell(nearestTroop.Position)-WorldManager.GetNearestCell(GlobalPosition) < enemy.troopSearchRange) objective = nearestTroop;
-		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < enemy.buildingSearchRange) objective = nearestBuilding;
-		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < enemy.harvestableSearchRange) objective = nearestHarvestable;
+		if(WorldManager.GetNearestCell(TownCentreBuilding.instance.GlobalPosition) - WorldManager.GetNearestCell(GlobalPosition) < owner.townCentreSearchRange) objective = TownCentreBuilding.instance;
+		else if(WorldManager.GetNearestCell(nearestTroop.Position)-WorldManager.GetNearestCell(GlobalPosition) < owner.troopSearchRange && nearestTroop.owner != owner) objective = nearestTroop;
+		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < owner.buildingSearchRange && nearestBuilding.owner != owner) objective = nearestBuilding;
+		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < owner.harvestableSearchRange && nearestHarvestable.owner != owner) objective = nearestHarvestable;
 		else objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(-1, 2)*3);
 
 		return objective;
@@ -194,14 +205,16 @@ public partial class Troop : Placeable, IClickable, IDraggable
 
 		} else 
 		{
-			if(hasMoved)
+			if(hasMoved && owner == TownCentreBuilding.instance)
 			{
+				GlobalPosition = moveStartPos;
 				Hud.instance.ShowMessage("You have already moved this troop on this turn!");
-			} else
+			} else if(owner == TownCentreBuilding.instance)
 			{
+				GlobalPosition = moveStartPos;
 				Hud.instance.ShowMessage("Unable to move this troop to that position.");
 			}
-			GlobalPosition = (Vector2)moveStartPos;
+			
 			return false;
 		}
 	}
@@ -234,6 +247,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 
 	public void MarkMovementAsDone()
 	{
+		moveQueue.Clear();
 		moveStartPos = Vector2.Zero;
 		hasMoved = true;
 	}
