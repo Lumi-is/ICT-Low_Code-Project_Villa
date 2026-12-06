@@ -89,6 +89,7 @@ public partial class Enemy : Node2D
 			// 1. Turn Start: Enemy gets resources and cards the same as a real player would.
 			case "startTurn":
 				isInPlay = true;
+				MainCamera.instance.SetTarget(GlobalPosition);
 			
 				for(int i = 0; i < townCentreLevel; i++)
 				{
@@ -117,6 +118,7 @@ public partial class Enemy : Node2D
 				for(int i = 0; i < turnCardPlayAmount;)
 				{
 					playPos = GlobalPosition + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
+					MainCamera.instance.SetTarget(playPos);	
 					Card cardToPlay = hand[r.Next(0, hand.Count)];
 
 					if(cardToPlay == null)
@@ -144,19 +146,20 @@ public partial class Enemy : Node2D
 
 				break;
 			case "moveTroops":
+				var enemyTroopCount = 0;
 				for(int i = 0; i < WorldManager.troopList.Count; i++)
 				{
+					enemyTroopCount++;
 					Troop troop = WorldManager.troopList[i];
 					troop.moveStartPos = troop.GlobalPosition;
 
 					if(troop.owner == this && !troop.hasMoved)
 					{
-						var objective = troop.GetObjective(this); // Works, but range not yet implemented
+						var objective = troop.GetObjective(this); 
 						GD.Print("Objective set to "+objective.Name);
-						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition); // Works most of the time
+						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition); 
 						GD.Print("Direction to objective is "+direction);
 						
-						// Should work??
 						if(troop.CheckForCell(objective.GlobalPosition, troop.GlobalPosition))
 						{
 							if(troop.TryMoveTo(objective.GlobalPosition, troop.GlobalPosition)) troop.hasMoved = true;						
@@ -174,26 +177,17 @@ public partial class Enemy : Node2D
 								if((direction == viablePosDirection) || (direction.X == viablePosDirection.X && viablePosDirection.Y == 0) || (direction.Y == viablePosDirection.Y && viablePosDirection.Y == 0))
 								{
 									GD.Print("Possible viable move found! Trying to move to "+v);
-									if(troop.TryMoveTo(v, troop.GlobalPosition)) troop.hasMoved = true;							
+									
+									Compute.TimeAction(MainCamera.instance.SetTarget, i, troop.GlobalPosition);
+	
+									Compute.TimeAction(troop.TryMoveTo, i+1, v, troop.GlobalPosition);						
 								}
 							}
 						}
-
-						
-						
-						if(!troop.hasMoved)
-						{
-							GD.Print("No suitable place was found for movement.");
-						}
-
-						troop.moveStartPos = Vector2.Zero;
-						troop.hasMoved = true;	
 					}
-				
-					
 				}
 
-				Compute.TimeAction(MarkAsDone, 1);
+				Compute.TimeAction(MarkAsDone, enemyTroopCount+0.25f);
 				break;
 		}
 	}

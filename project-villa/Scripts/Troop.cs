@@ -206,12 +206,14 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		{
 			if(hasMoved && owner == TownCentreBuilding.instance)
 			{
+				GlobalPosition = moveStartPos;
 				Hud.instance.ShowMessage("You have already moved this troop on this turn!");
 			} else if(owner == TownCentreBuilding.instance)
 			{
+				GlobalPosition = moveStartPos;
 				Hud.instance.ShowMessage("Unable to move this troop to that position.");
 			}
-			GlobalPosition = moveStartPos;
+			
 			return false;
 		}
 	}

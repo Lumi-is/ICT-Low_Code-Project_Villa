@@ -1,7 +1,9 @@
 using System.Collections.Generic;
+using System.Dynamic;
 using System.Runtime.InteropServices;
 using Global;
 using Godot;
+using ProjectVilla.Cards;
 
 namespace System.Calculations
 {
@@ -102,7 +104,7 @@ namespace System.Calculations
 			timer.Timeout += () =>
 			{
 				isTimer = false;
-				if(act != null) act();
+				if(act != null) act.Invoke();
 			};
 
 			return true;
@@ -113,10 +115,19 @@ namespace System.Calculations
 			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
 			timer.Timeout += () =>
 			{
-                act();
+                act.Invoke();
             };
 		}
 
+
+		public static void TimeAction(Action<Vector2> act, float delay, Vector2 a)
+		{
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
+			timer.Timeout += () =>
+			{
+                act.Invoke(a);
+            };
+		}
 		public static bool lastTimedActionSuccess = false;
 
 		public static void TimeAction(Func<Vector2, Vector2, bool> act, float delay, Vector2 a, Vector2 b)
@@ -124,7 +135,16 @@ namespace System.Calculations
 			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
 			timer.Timeout += () =>
 			{
-                act(a, b);
+                act.Invoke(a, b);
+            };
+		}
+
+		public static void TimeAction(Func<Node2D, CardPlayController, Vector2, bool> act, float delay, Node2D a, CardPlayController b, Vector2 c)
+		{
+			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(delay);
+			timer.Timeout += () =>
+			{
+                act.Invoke(a, b, c);
             };
 		}
 
@@ -133,7 +153,7 @@ namespace System.Calculations
 			SceneTreeTimer timer = Interactor.Instance.GetTree().CreateTimer(checkInterval);
 			timer.Timeout += () =>
 			{
-				if(check()) act();
+				if(check()) act.Invoke();
 				else
 				{
 					WaitUntilAction(act, check, checkInterval);

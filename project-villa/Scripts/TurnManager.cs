@@ -99,7 +99,7 @@ public partial class TurnManager : Node
 			case "playerStartPhase":
 				// Time Of Day Display
 				Hud.instance.SetTimeOfDayLabel("Dusk");
-				MainCamera.instance.Position = MainCamera.instance.GlobalPosition.Lerp(TownCentreBuilding.instance.GlobalPosition, (float)delta);
+				MainCamera.instance.SetTarget(TownCentreBuilding.instance.GlobalPosition);
 
 				// Goes through list of troops and resets their movement states
 				if(StartTimer(IncrementPhase, 3))
@@ -118,6 +118,7 @@ public partial class TurnManager : Node
 				break;
 
 			case "playerActionPhase":
+				MainCamera.instance.SetTarget(Vector2.Zero);
 				// What to do
 				Hud.instance.SetTimeOfDayLabel("Midnight");
 
@@ -127,6 +128,7 @@ public partial class TurnManager : Node
 				break;
 
 			case "enemyStartPhase":
+				enemiesComplete = 0;
 				// What to do
 				Hud.instance.SetTimeOfDayLabel("Morning");
 
@@ -159,10 +161,6 @@ public partial class TurnManager : Node
 						if(!enemy.isInPlay)
 						{
 							enemy.DoCurrentAction();
-						}
-						else
-						{
-							MainCamera.instance.Position = MainCamera.instance.GlobalPosition.Lerp(enemy.GlobalPosition, (float)delta);
 						}
 					}
 				} else

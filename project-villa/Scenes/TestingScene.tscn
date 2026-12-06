@@ -44,6 +44,8 @@ HUD = NodePath("../../HUD")
 
 [node name="CameraMain" parent="." unique_id=300161349 instance=ExtResource("1_camera")]
 position_smoothing_enabled = true
+position_smoothing_speed = 2.0
+lerpSpeed = 2.5
 
 [node name="HUD" parent="." unique_id=1748293055 instance=ExtResource("2_hud")]
 
