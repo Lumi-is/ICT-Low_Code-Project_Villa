@@ -53,8 +53,12 @@ public partial class TownCentreBuilding : Building
     public override void Destruct()
     {
 		// End Game
-		// After that queue
+		Hud.instance.Hide();
 		Hide();
+		GameEndScreen.instance.DisplayLoseMessage();
+		
+		// After that queue
+	
     }
 
 

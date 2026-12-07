@@ -57,6 +57,7 @@ public partial class PauseMenu : CanvasLayer
 
 	public override void _UnhandledInput(InputEvent @event)
 	{
+		if(GameEndScreen.gameOver) return;
 		if (_optionsOpen)
 		{
 			return;

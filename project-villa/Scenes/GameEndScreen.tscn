@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://b1f4fskp0ssog"]
+
+[ext_resource type="Script" uid="uid://caw2hjqsvqjom" path="res://Scripts/GameEndScreen.cs" id="1_oj0yk"]
+[ext_resource type="AudioStream" uid="uid://cdc2m4h6mxbnq" path="res://Sound_effects/menu_selection.ogg" id="3_h7i57"]
+[ext_resource type="Script" uid="uid://xbixrw6saxkf" path="res://Scripts/UiSound.cs" id="4_aih23"]
+
+[node name="GameEndScreen" type="CanvasLayer" unique_id=1475302117 node_paths=PackedStringArray("label")]
+process_mode = 3
+layer = 3
+script = ExtResource("1_oj0yk")
+label = NodePath("UI/MenuButtons/Label")
+
+[node name="UI" type="Control" parent="." unique_id=366856618]
+z_index = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuButtons" type="VBoxContainer" parent="UI" unique_id=1099827290]
+z_index = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -45.0
+offset_right = 100.0
+offset_bottom = 45.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Label" type="Label" parent="UI/MenuButtons" unique_id=2070846810]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.8967519, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 48
+text = "Game Lost! "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=1308836332]
+stream = ExtResource("3_h7i57")
+script = ExtResource("4_aih23")
