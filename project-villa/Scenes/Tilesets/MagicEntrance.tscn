@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://catjr4co0qn34"]
+
+[ext_resource type="PackedScene" uid="uid://bock2lbqv06xs" path="res://Scenes/Tiles/MagicForestTile.tscn" id="1_7evoo"]
+[ext_resource type="PackedScene" uid="uid://cbe8lwofjvukb" path="res://Scenes/Tiles/FieldTile.tscn" id="2_bsiop"]
+
+[node name="MagicEntrance" type="Node2D" unique_id=1808042030]
+
+[node name="MagicForestTile2" parent="." unique_id=510889725 instance=ExtResource("1_7evoo")]
+position = Vector2(512, -256)
+
+[node name="MagicForestTile3" parent="." unique_id=1399788827 instance=ExtResource("1_7evoo")]
+position = Vector2(640, -256)
+
+[node name="MagicForestTile4" parent="." unique_id=347745741 instance=ExtResource("1_7evoo")]
+position = Vector2(768, -256)
+
+[node name="MagicForestTile5" parent="." unique_id=1324127379 instance=ExtResource("1_7evoo")]
+position = Vector2(896, -256)
+
+[node name="MagicForestTile7" parent="." unique_id=1871981963 instance=ExtResource("1_7evoo")]
+position = Vector2(512, -128)
+
+[node name="MagicForestTile8" parent="." unique_id=953162961 instance=ExtResource("1_7evoo")]
+position = Vector2(640, -128)
+
+[node name="MagicForestTile9" parent="." unique_id=689646110 instance=ExtResource("1_7evoo")]
+position = Vector2(768, -128)
+
+[node name="MagicForestTile10" parent="." unique_id=1095228532 instance=ExtResource("1_7evoo")]
+position = Vector2(896, -128)
+
+[node name="MagicForestTile12" parent="." unique_id=1139490384 instance=ExtResource("1_7evoo")]
+position = Vector2(512, 0)
+
+[node name="MagicForestTile13" parent="." unique_id=1721364676 instance=ExtResource("1_7evoo")]
+position = Vector2(640, 0)
+
+[node name="MagicForestTile14" parent="." unique_id=873247128 instance=ExtResource("1_7evoo")]
+position = Vector2(768, 0)
+
+[node name="MagicForestTile15" parent="." unique_id=335608277 instance=ExtResource("1_7evoo")]
+position = Vector2(896, 0)
+
+[node name="MagicForestTile17" parent="." unique_id=1488443531 instance=ExtResource("1_7evoo")]
+position = Vector2(512, 128)
+
+[node name="MagicForestTile18" parent="." unique_id=1126459889 instance=ExtResource("1_7evoo")]
+position = Vector2(640, 128)
+
+[node name="MagicForestTile19" parent="." unique_id=530414943 instance=ExtResource("1_7evoo")]
+position = Vector2(768, 128)
+
+[node name="MagicForestTile20" parent="." unique_id=1183511716 instance=ExtResource("1_7evoo")]
+position = Vector2(896, 128)
+
+[node name="MagicForestTile22" parent="." unique_id=326442536 instance=ExtResource("1_7evoo")]
+position = Vector2(512, 256)
+
+[node name="MagicForestTile23" parent="." unique_id=1589805254 instance=ExtResource("1_7evoo")]
+position = Vector2(640, 256)
+
+[node name="MagicForestTile24" parent="." unique_id=1713921374 instance=ExtResource("1_7evoo")]
+position = Vector2(768, 256)
+
+[node name="MagicForestTile25" parent="." unique_id=2120587657 instance=ExtResource("1_7evoo")]
+position = Vector2(896, 256)
+
+[node name="MagicForestTile26" parent="." unique_id=1515405722 instance=ExtResource("1_7evoo")]
+position = Vector2(-256, -256)
+
+[node name="MagicForestTile27" parent="." unique_id=63296722 instance=ExtResource("1_7evoo")]
+position = Vector2(-128, -256)
+
+[node name="MagicForestTile28" parent="." unique_id=1906965009 instance=ExtResource("1_7evoo")]
+position = Vector2(0, -256)
+
+[node name="MagicForestTile29" parent="." unique_id=1100448513 instance=ExtResource("1_7evoo")]
+position = Vector2(128, -256)
+
+[node name="MagicForestTile31" parent="." unique_id=1447929481 instance=ExtResource("1_7evoo")]
+position = Vector2(-256, -128)
+
+[node name="MagicForestTile32" parent="." unique_id=885721093 instance=ExtResource("1_7evoo")]
+position = Vector2(-128, -128)
+
+[node name="MagicForestTile33" parent="." unique_id=213832030 instance=ExtResource("1_7evoo")]
+position = Vector2(0, -128)
+
+[node name="MagicForestTile34" parent="." unique_id=828879238 instance=ExtResource("1_7evoo")]
+position = Vector2(128, -128)
+
+[node name="MagicForestTile36" parent="." unique_id=1077968319 instance=ExtResource("1_7evoo")]
+position = Vector2(-256, 0)
+
+[node name="MagicForestTile37" parent="." unique_id=998752227 instance=ExtResource("1_7evoo")]
+position = Vector2(-128, 0)
+
+[node name="MagicForestTile38" parent="." unique_id=294249076 instance=ExtResource("1_7evoo")]
+
+[node name="MagicForestTile39" parent="." unique_id=1107594352 instance=ExtResource("1_7evoo")]
+position = Vector2(128, 0)
+
+[node name="MagicForestTile41" parent="." unique_id=29115033 instance=ExtResource("1_7evoo")]
+position = Vector2(-256, 128)
+
+[node name="MagicForestTile42" parent="." unique_id=483235695 instance=ExtResource("1_7evoo")]
+position = Vector2(-128, 128)
+
+[node name="MagicForestTile43" parent="." unique_id=713282116 instance=ExtResource("1_7evoo")]
+position = Vector2(0, 128)
+
+[node name="MagicForestTile44" parent="." unique_id=2002946564 instance=ExtResource("1_7evoo")]
+position = Vector2(128, 128)
+
+[node name="MagicForestTile46" parent="." unique_id=590775851 instance=ExtResource("1_7evoo")]
+position = Vector2(-256, 256)
+
+[node name="MagicForestTile47" parent="." unique_id=828395995 instance=ExtResource("1_7evoo")]
+position = Vector2(-128, 256)
+
+[node name="MagicForestTile48" parent="." unique_id=1841178258 instance=ExtResource("1_7evoo")]
+position = Vector2(0, 256)
+
+[node name="MagicForestTile49" parent="." unique_id=1361868088 instance=ExtResource("1_7evoo")]
+position = Vector2(128, 256)
+
+[node name="FieldTile" parent="." unique_id=1755574433 instance=ExtResource("2_bsiop")]
+position = Vector2(256, -256)
+
+[node name="FieldTile2" parent="." unique_id=2071358832 instance=ExtResource("2_bsiop")]
+position = Vector2(384, -256)
+
+[node name="FieldTile3" parent="." unique_id=535731450 instance=ExtResource("2_bsiop")]
+position = Vector2(256, -128)
+
+[node name="FieldTile4" parent="." unique_id=671182258 instance=ExtResource("2_bsiop")]
+position = Vector2(384, -128)
+
+[node name="FieldTile5" parent="." unique_id=369841381 instance=ExtResource("2_bsiop")]
+position = Vector2(256, 0)
+
+[node name="FieldTile6" parent="." unique_id=1912936008 instance=ExtResource("2_bsiop")]
+position = Vector2(384, 0)
+
+[node name="FieldTile7" parent="." unique_id=1573488066 instance=ExtResource("2_bsiop")]
+position = Vector2(256, 128)
+
+[node name="FieldTile8" parent="." unique_id=2102197922 instance=ExtResource("2_bsiop")]
+position = Vector2(384, 128)
+
+[node name="FieldTile9" parent="." unique_id=1444652248 instance=ExtResource("2_bsiop")]
+position = Vector2(256, 256)
+
+[node name="FieldTile10" parent="." unique_id=1866794990 instance=ExtResource("2_bsiop")]
+position = Vector2(384, 256)

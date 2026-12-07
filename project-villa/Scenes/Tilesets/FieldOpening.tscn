@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://dhniixgacjovf"]
+
+[ext_resource type="PackedScene" uid="uid://da31eg5fxekkf" path="res://Scenes/Tilesets/FieldTileset.tscn" id="1_rsxq1"]
+
+[node name="FieldOpening" type="Node2D" unique_id=785831111]
+
+[node name="FieldTileset9" parent="." unique_id=1786341760 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, 1600)
+
+[node name="FieldTileset10" parent="." unique_id=413692246 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, 1600)
+
+[node name="FieldTileset11" parent="." unique_id=1781104154 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, 960)
+
+[node name="FieldTileset12" parent="." unique_id=314355846 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, 960)
+
+[node name="FieldTileset13" parent="." unique_id=109950409 instance=ExtResource("1_rsxq1")]
+position = Vector2(960, 1600)
+
+[node name="FieldTileset14" parent="." unique_id=190620762 instance=ExtResource("1_rsxq1")]
+position = Vector2(1600, 1600)
+
+[node name="FieldTileset15" parent="." unique_id=1522859207 instance=ExtResource("1_rsxq1")]
+position = Vector2(960, 960)
+
+[node name="FieldTileset16" parent="." unique_id=1952515891 instance=ExtResource("1_rsxq1")]
+position = Vector2(1600, 960)
+
+[node name="FieldTileset17" parent="." unique_id=347563823 instance=ExtResource("1_rsxq1")]
+position = Vector2(960, 320)
+
+[node name="FieldTileset18" parent="." unique_id=1788354159 instance=ExtResource("1_rsxq1")]
+position = Vector2(1600, 320)
+
+[node name="FieldTileset19" parent="." unique_id=7310943 instance=ExtResource("1_rsxq1")]
+position = Vector2(960, -320)
+
+[node name="FieldTileset20" parent="." unique_id=1790349644 instance=ExtResource("1_rsxq1")]
+position = Vector2(1600, -320)
+
+[node name="FieldTileset21" parent="." unique_id=769945936 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, 1600)
+
+[node name="FieldTileset22" parent="." unique_id=1168295919 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, 1600)
+
+[node name="FieldTileset23" parent="." unique_id=751562940 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, 960)
+
+[node name="FieldTileset24" parent="." unique_id=1435250176 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, 960)
+
+[node name="FieldTileset25" parent="." unique_id=1086217883 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, 320)
+
+[node name="FieldTileset26" parent="." unique_id=180076866 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, 320)
+
+[node name="FieldTileset27" parent="." unique_id=1427689276 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, -320)
+
+[node name="FieldTileset28" parent="." unique_id=1093430160 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, -320)
+
+[node name="FieldTileset29" parent="." unique_id=96956624 instance=ExtResource("1_rsxq1")]
+position = Vector2(-1600, 320)
+
+[node name="FieldTileset30" parent="." unique_id=290459602 instance=ExtResource("1_rsxq1")]
+position = Vector2(-960, 320)
+
+[node name="FieldTileset31" parent="." unique_id=649370115 instance=ExtResource("1_rsxq1")]
+position = Vector2(-1600, -320)
+
+[node name="FieldTileset32" parent="." unique_id=1035798316 instance=ExtResource("1_rsxq1")]
+position = Vector2(-960, -320)
+
+[node name="FieldTileset33" parent="." unique_id=737547539 instance=ExtResource("1_rsxq1")]
+position = Vector2(-1600, 1600)
+
+[node name="FieldTileset34" parent="." unique_id=203067218 instance=ExtResource("1_rsxq1")]
+position = Vector2(-960, 1600)
+
+[node name="FieldTileset35" parent="." unique_id=1116089589 instance=ExtResource("1_rsxq1")]
+position = Vector2(-1600, 960)
+
+[node name="FieldTileset36" parent="." unique_id=285557848 instance=ExtResource("1_rsxq1")]
+position = Vector2(-960, 960)
+
+[node name="FieldTileset37" parent="." unique_id=153910797 instance=ExtResource("1_rsxq1")]
+position = Vector2(-1600, -960)
+
+[node name="FieldTileset38" parent="." unique_id=1401185454 instance=ExtResource("1_rsxq1")]
+position = Vector2(-960, -960)
+
+[node name="FieldTileset39" parent="." unique_id=378736289 instance=ExtResource("1_rsxq1")]
+position = Vector2(-1600, -1600)
+
+[node name="FieldTileset40" parent="." unique_id=1320538473 instance=ExtResource("1_rsxq1")]
+position = Vector2(-960, -1600)
+
+[node name="FieldTileset41" parent="." unique_id=1258666171 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, -960)
+
+[node name="FieldTileset42" parent="." unique_id=990116660 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, -960)
+
+[node name="FieldTileset43" parent="." unique_id=614451126 instance=ExtResource("1_rsxq1")]
+position = Vector2(-320, -1600)
+
+[node name="FieldTileset44" parent="." unique_id=1827587691 instance=ExtResource("1_rsxq1")]
+position = Vector2(320, -1600)
+
+[node name="FieldTileset45" parent="." unique_id=1143999857 instance=ExtResource("1_rsxq1")]
+position = Vector2(960, -960)
+
+[node name="FieldTileset46" parent="." unique_id=322077397 instance=ExtResource("1_rsxq1")]
+position = Vector2(1600, -960)
+
+[node name="FieldTileset47" parent="." unique_id=716434942 instance=ExtResource("1_rsxq1")]
+position = Vector2(960, -1600)
+
+[node name="FieldTileset48" parent="." unique_id=1469842133 instance=ExtResource("1_rsxq1")]
+position = Vector2(1600, -1600)

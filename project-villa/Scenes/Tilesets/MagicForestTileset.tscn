@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bock2lbqv06xs" path="res://Scenes/Tiles/MagicForestTile.tscn" id="1_5rsxw"]
 
-[node name="ForestTileset" type="Node2D" unique_id=1786341760]
+[node name="MagiForestTileset" type="Node2D" unique_id=1786341760]
 
 [node name="MagicForestTile" parent="." unique_id=510889725 instance=ExtResource("1_5rsxw")]
 position = Vector2(-256, -256)
