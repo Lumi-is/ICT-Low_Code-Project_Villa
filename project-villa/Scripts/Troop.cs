@@ -158,14 +158,29 @@ public partial class Troop : Placeable, IClickable, IDraggable
 			}
 		}
 
+		TownCentreBuilding townCentreBuilding = TownCentreBuilding.instance;
 		var nearestTroop = Compute.SortList(GlobalPosition, WorldManager.troopList)[0];
 		var nearestBuilding = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
 		var nearestHarvestable = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
 
-		if(WorldManager.GetNearestCell(TownCentreBuilding.instance.GlobalPosition) - WorldManager.GetNearestCell(GlobalPosition) < owner.townCentreSearchRange) objective = TownCentreBuilding.instance;
-		else if(WorldManager.GetNearestCell(nearestTroop.Position)-WorldManager.GetNearestCell(GlobalPosition) < owner.troopSearchRange && nearestTroop.owner != owner) objective = nearestTroop;
-		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < owner.buildingSearchRange && nearestBuilding.owner != owner) objective = nearestBuilding;
-		else if(WorldManager.GetNearestCell(nearestBuilding.Position)-WorldManager.GetNearestCell(GlobalPosition) < owner.harvestableSearchRange && nearestHarvestable.owner != owner) objective = nearestHarvestable;
+
+
+		if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(townCentreBuilding.GlobalPosition), WorldManager.GetNearestCell(GlobalPosition)).X < owner.townCentreSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(townCentreBuilding.GlobalPosition), WorldManager.GetNearestCell(GlobalPosition)).Y < owner.townCentreSearchRange.Y)
+		{
+			objective = TownCentreBuilding.instance;
+		} 
+		else if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestTroop.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.troopSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestTroop.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.troopSearchRange.Y && nearestTroop.owner != owner) 
+		{
+			objective = nearestTroop;
+		}
+		else if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.buildingSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.buildingSearchRange.Y && nearestBuilding.owner != owner)
+		{
+			objective = nearestBuilding;
+		} 
+		else if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.harvestableSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.harvestableSearchRange.Y && nearestHarvestable.owner != owner) 
+		{
+			objective = nearestHarvestable;
+		}
 		else objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(-1, 2)*3);
 
 		return objective;
@@ -176,6 +191,9 @@ public partial class Troop : Placeable, IClickable, IDraggable
 	{
 		if(CheckForCell(releasePos, startPos) && !hasMoved)
 		{
+			Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
+			GD.Print(currentTile.Name);
+
 			// Make cards for creating troops, make troops add themselves to grid 
 			var nearestCellToStart = WorldManager.GetNearestCell(startPos);
 			var nearestCellToRelease = WorldManager.GetNearestCell(releasePos);
@@ -194,7 +212,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 			WorldManager.placeableDict[nearestCellToStart] = null;
 			
 			// Reparent this placeable to the new tile where it resides in
-			Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
+			
 			Reparent(currentTile);
 
 			
@@ -221,6 +239,11 @@ public partial class Troop : Placeable, IClickable, IDraggable
 
 	public bool CheckForCell(Vector2 releasePos, Vector2 startPos)
 	{
+		Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
+		GD.Print(currentTile.Name);
+
+		if(!currentTile.walkable) return false;
+		
 		var nearestCellToRelease = WorldManager.GetNearestCell(releasePos);
 		var nearestCellToStart = WorldManager.GetNearestCell(startPos);
 		var cellOffset = nearestCellToRelease-nearestCellToStart;

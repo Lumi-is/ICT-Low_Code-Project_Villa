@@ -6,11 +6,12 @@ public partial class Tile : Node2D, IClickable
 {
 	[Export] public Sprite2D graphics;
 	[Export] public string tileType = "field";
+	[Export] public bool walkable = true;
+	
 	private bool isHighlighted;
 
     public override void _Ready()
     {
-        GlobalPosition = WorldManager.CalculateSnapPos(GlobalPosition);
         WorldManager.Register(this);
     }
 

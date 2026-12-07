@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctiagdcds2dbx"
-path="res://.godot/imported/bunch_of_trees.png-d7eb5b41fefc70d4518317c01570dee1.ctex"
+uid="uid://dvgefhdn2x4l0"
+path="res://.godot/imported/farm stage 1.png-5d20e71abe2f607a48fdb5ad583fbe56.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/bunch_of_trees.png"
-dest_files=["res://.godot/imported/bunch_of_trees.png-d7eb5b41fefc70d4518317c01570dee1.ctex"]
+source_file="res://Graphics/Buildings/Player/farm stage 1.png"
+dest_files=["res://.godot/imported/farm stage 1.png-5d20e71abe2f607a48fdb5ad583fbe56.ctex"]
 
 [params]
 

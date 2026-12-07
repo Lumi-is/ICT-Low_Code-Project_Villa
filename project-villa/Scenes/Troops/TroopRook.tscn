@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://yq1nwpu76s2m"]
 
 [ext_resource type="Script" uid="uid://b7w5vcjlwkkwk" path="res://Scripts/Troop.cs" id="1_v5yy3"]
-[ext_resource type="Texture2D" uid="uid://c2urkkdf5qgvw" path="res://Graphics/rook_witches.png" id="1_vn7u4"]
+[ext_resource type="Texture2D" uid="uid://cgpblsf7ddqat" path="res://Graphics/Troops/all_witches_down.png" id="2_bivv0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bivv0"]
 radius = 256.0
@@ -13,9 +13,11 @@ script = ExtResource("1_v5yy3")
 troopType = "rook"
 graphics = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
-z_index = 4
-texture = ExtResource("1_vn7u4")
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
 shape = SubResource("CircleShape2D_bivv0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
+z_index = 4
+position = Vector2(20, 20)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("2_bivv0")

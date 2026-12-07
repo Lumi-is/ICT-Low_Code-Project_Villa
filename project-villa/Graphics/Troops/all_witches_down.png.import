@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brcg0tiki2byk"
-path="res://.godot/imported/tile_hover_border.png-77483b58df4fcd2e3c0652e61161fc78.ctex"
+uid="uid://cgpblsf7ddqat"
+path="res://.godot/imported/all_witches_down.png-2740ef6c5810bc7f0847bbdc10e228f2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/tile_hover_border.png"
-dest_files=["res://.godot/imported/tile_hover_border.png-77483b58df4fcd2e3c0652e61161fc78.ctex"]
+source_file="res://Graphics/Troops/all_witches_down.png"
+dest_files=["res://.godot/imported/all_witches_down.png-2740ef6c5810bc7f0847bbdc10e228f2.ctex"]
 
 [params]
 

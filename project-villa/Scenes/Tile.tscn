@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://indd0jq1d8ma"]
 
-[ext_resource type="Texture2D" uid="uid://bbpiufljaogp1" path="res://Graphics/greenDebugTile128.png" id="1_iof5j"]
-[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/tile_basic_border.png" id="2_o0nvw"]
+[ext_resource type="Texture2D" uid="uid://bbpiufljaogp1" path="res://Graphics/Debug/greenDebugTile128.png" id="1_iof5j"]
+[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/Tiles/tile_basic_border.png" id="2_o0nvw"]
 [ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_r4md0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]

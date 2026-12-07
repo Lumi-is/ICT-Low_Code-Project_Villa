@@ -36,6 +36,16 @@ namespace Global
 			return nearestCell;
 		}
 
+		public static Vector2I GetDistanceAsCellAmount(Vector2I cellA, Vector2I CellB)
+		{
+			Vector2I distance;
+
+			distance.X = Math.Abs(cellA.X-CellB.X);
+			distance.Y = Math.Abs(cellA.Y - CellB.Y);
+
+			return distance;
+		}
+
 		public static Vector2 CalculateSnapPos(Vector2 position)
 		{
 			var xPosition = position.X;
@@ -101,7 +111,7 @@ namespace Global
 
 		public static bool IsTileFree(Tile tile)
 		{
-			if (tile == null)
+			if (tile == null || !tile.walkable)
 			{
 				return false;
 			}
@@ -155,8 +165,6 @@ namespace Global
 
 			Node2D instantiable = (Node2D)scene.Instantiate();
 
-			GD.Print("Tried my best huh.");
-
 			if(TryPlace(instantiable, targetTile.GlobalPosition))
 			{
 				targetTile.AddChild(instantiable);
@@ -182,18 +190,7 @@ namespace Global
 		public static bool TryPlace(Node2D placeable, Vector2 pos)
 		{
 			Vector2I gridIndex = GetNearestCell(pos);
-			placeableDict.TryGetValue(gridIndex, out Placeable node);
-
-			Building building = null;
-			Troop troop = null;
-
-			if(node is Building)
-			{
-				building = (Building)node;
-			} else if (node is Troop)
-			{
-				troop = (Troop)node;
-			}			
+			placeableDict.TryGetValue(gridIndex, out Placeable node);	
 
 			if(node == null && placeable is Building)
 			{

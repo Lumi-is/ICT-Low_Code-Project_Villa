@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bvrhieub0kwhj" path="res://Graphics/Tiles/full_field_tile.png" id="1_nw04u"]
 [ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_r4md0"]
-[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/tile_basic_border.png" id="3_nw04u"]
+[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/Tiles/tile_basic_border.png" id="3_nw04u"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
 size = Vector2(126, 128)
