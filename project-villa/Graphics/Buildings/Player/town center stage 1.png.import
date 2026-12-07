@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ciu2cffdiwpn3"
-path="res://.godot/imported/farm_stage_3.png-7a3b3249c7991a9232898f8fc962c8d6.ctex"
+uid="uid://dkjpsv8dl4sf2"
+path="res://.godot/imported/town center stage 1.png-93c36ddc914b698406f6dcb13113bbe0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/farm_stage_3.png"
-dest_files=["res://.godot/imported/farm_stage_3.png-7a3b3249c7991a9232898f8fc962c8d6.ctex"]
+source_file="res://Graphics/Buildings/Player/town center stage 1.png"
+dest_files=["res://.godot/imported/town center stage 1.png-93c36ddc914b698406f6dcb13113bbe0.ctex"]
 
 [params]
 

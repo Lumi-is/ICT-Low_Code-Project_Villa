@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rg3ef4ytr5a5"
-path="res://.godot/imported/tile_basic_border.png-01149674b04136b8c6017dc2da108b1e.ctex"
+uid="uid://nh5f3562hf33"
+path="res://.godot/imported/witch_housing.png-1c837deec01c5c11d0ca201f600a5b75.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/tile_basic_border.png"
-dest_files=["res://.godot/imported/tile_basic_border.png-01149674b04136b8c6017dc2da108b1e.ctex"]
+source_file="res://Graphics/Buildings/Player/witch_housing.png"
+dest_files=["res://.godot/imported/witch_housing.png-1c837deec01c5c11d0ca201f600a5b75.ctex"]
 
 [params]
 

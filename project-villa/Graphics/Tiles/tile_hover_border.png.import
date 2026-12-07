@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dvgefhdn2x4l0"
-path="res://.godot/imported/farm stage 1.png-147aa7b303ba9716f1ae7048e5dfb610.ctex"
+uid="uid://brcg0tiki2byk"
+path="res://.godot/imported/tile_hover_border.png-4a73e20d000c332727c0105f8042fb6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/farm stage 1.png"
-dest_files=["res://.godot/imported/farm stage 1.png-147aa7b303ba9716f1ae7048e5dfb610.ctex"]
+source_file="res://Graphics/Tiles/tile_hover_border.png"
+dest_files=["res://.godot/imported/tile_hover_border.png-4a73e20d000c332727c0105f8042fb6a.ctex"]
 
 [params]
 

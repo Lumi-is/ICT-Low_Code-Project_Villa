@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://p4kc5gtrnapy"
-path="res://.godot/imported/tile_basic_border_bold.png-376641d2e2abaaff197060dbfba43ccb.ctex"
+uid="uid://ctiagdcds2dbx"
+path="res://.godot/imported/bunch_of_trees.png-3e162f9e62d85184f6458ff3b853f91b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/tile_basic_border_bold.png"
-dest_files=["res://.godot/imported/tile_basic_border_bold.png-376641d2e2abaaff197060dbfba43ccb.ctex"]
+source_file="res://Graphics/Harvestables/bunch_of_trees.png"
+dest_files=["res://.godot/imported/bunch_of_trees.png-3e162f9e62d85184f6458ff3b853f91b.ctex"]
 
 [params]
 

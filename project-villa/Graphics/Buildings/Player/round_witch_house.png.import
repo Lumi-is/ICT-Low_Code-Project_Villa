@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dtx4jf8gbresg"
-path="res://.godot/imported/mine_stage_3.png-cf8d351abe508b56533b7dcc487eaee1.ctex"
+uid="uid://bne377nto0xsh"
+path="res://.godot/imported/round_witch_house.png-ef4b6cad3f346a3c0ccdaaa26231a121.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/mine_stage_3.png"
-dest_files=["res://.godot/imported/mine_stage_3.png-cf8d351abe508b56533b7dcc487eaee1.ctex"]
+source_file="res://Graphics/Buildings/Player/round_witch_house.png"
+dest_files=["res://.godot/imported/round_witch_house.png-ef4b6cad3f346a3c0ccdaaa26231a121.ctex"]
 
 [params]
 

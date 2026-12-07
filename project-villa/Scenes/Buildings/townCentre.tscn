@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cyskdwfgsjutp"]
 
 [ext_resource type="Script" uid="uid://ngs7goji17g4" path="res://Scripts/TownCentreBuilding.cs" id="1_qcfsc"]
-[ext_resource type="Texture2D" uid="uid://dkjpsv8dl4sf2" path="res://Graphics/town center stage 1.png" id="2_sequc"]
+[ext_resource type="Texture2D" uid="uid://dkjpsv8dl4sf2" path="res://Graphics/Buildings/Player/town center stage 1.png" id="2_sequc"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_sequc"]
-size = Vector2(128, 128)
+[sub_resource type="CircleShape2D" id="CircleShape2D_ajpt7"]
+radius = 64.0
 
 [node name="TownCentre" type="Area2D" unique_id=629746736]
 z_index = 2
@@ -16,4 +16,4 @@ scale = Vector2(0.125, 0.125)
 texture = ExtResource("2_sequc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1491567587]
-shape = SubResource("RectangleShape2D_sequc")
+shape = SubResource("CircleShape2D_ajpt7")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c2urkkdf5qgvw"
-path="res://.godot/imported/rook_witches.png-a17dd84c661a9ebfeee8b2b6508182fb.ctex"
+uid="uid://dtx4jf8gbresg"
+path="res://.godot/imported/mine_stage_3.png-de1dc8cfd568ffbf74f8e2116da54c5f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/rook_witches.png"
-dest_files=["res://.godot/imported/rook_witches.png-a17dd84c661a9ebfeee8b2b6508182fb.ctex"]
+source_file="res://Graphics/Buildings/Player/mine_stage_3.png"
+dest_files=["res://.godot/imported/mine_stage_3.png-de1dc8cfd568ffbf74f8e2116da54c5f.ctex"]
 
 [params]
 
