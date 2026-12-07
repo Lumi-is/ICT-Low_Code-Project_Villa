@@ -1,6 +1,7 @@
 using System;
 using System.Calculations;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Threading.Tasks.Dataflow;
 using Global;
 using Godot;
@@ -88,11 +89,17 @@ public partial class Enemy : Node2D
 			// 1. Turn Start: Enemy gets resources and cards the same as a real player would.
 			case "startTurn":
 				isInPlay = true;
+				MainCamera.instance.SetTarget(GlobalPosition);
 			
 				for(int i = 0; i < townCentreLevel; i++)
 				{
 					GD.Print("Cards added to enemy hand.");
 					hand.Add(cardPool[r.Next(0,cardPool.Count)]);
+				}
+
+				foreach(Troop t in WorldManager.troopList)
+				{
+					t.hasMoved = false;
 				}
 
 				IncrementCurrentAction();
@@ -108,14 +115,30 @@ public partial class Enemy : Node2D
 				Vector2 playPos = Vector2.Zero;
 				var failedAmount = 0;
 
+				List<Vector2> positions = [GlobalPosition];
+
+				foreach(Building building in WorldManager.buildingList)
+				{
+					if(building.owner == this)
+					{
+						positions.Add(building.GlobalPosition);
+					}
+				}
+
+				foreach(Troop troop in WorldManager.troopList)
+				{
+					if(troop.owner == this)
+					{
+						positions.Add(troop.GlobalPosition);
+					}
+				}
+
 				for(int i = 0; i < turnCardPlayAmount;)
 				{
-					//GD.Print(hand.Count); // 1
-					// Calculate randomized play pos
-					playPos = GlobalPosition + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
+					var randomizedStartPos = positions[r.Next(0,positions.Count)];
+					playPos = randomizedStartPos + new Vector2(r.Next(-1, 2) * WorldManager.tileSize, r.Next(-1, 2) * WorldManager.tileSize);
+
 					Card cardToPlay = hand[r.Next(0, hand.Count)];
-					//GD.Print(r.Next(0, hand.Count)); // 0
-					//GD.Print(cardToPlay.DisplayName);
 
 					if(cardToPlay == null)
 					{
@@ -125,7 +148,7 @@ public partial class Enemy : Node2D
 
 					if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
 					{
-						GD.Print("Enemy played card.");
+						Compute.TimeAction(MainCamera.instance.SetTarget, i, playPos);
 						hand.Remove(cardToPlay);
 						i++;
 					}  else if(failedAmount > 100)
@@ -137,84 +160,67 @@ public partial class Enemy : Node2D
 					}
 				}
 
-				IncrementCurrentAction();
+				Compute.TimeAction(IncrementCurrentAction, turnCardPlayAmount + 0.5f);
 
 				Compute.TryStartTimedSingletonAction(DoCurrentAction, 2);
 
 				break;
 			case "moveTroops":
-
-				// Do only once
+				var enemyTroopCount = 0;
 				for(int i = 0; i < WorldManager.troopList.Count; i++)
 				{
+					enemyTroopCount++;
 					Troop troop = WorldManager.troopList[i];
+					troop.moveStartPos = troop.GlobalPosition;
 
-					if(troop.hasMoved) break;
-
-					if(troop.owner == this)
+					if(troop.owner == this && !troop.hasMoved)
 					{
-						var objective = troop.GetObjective(this); // Works
-						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition); // Works
+						var objective = troop.GetObjective(this); 
+						GD.Print("Objective set to "+objective.Name);
+						var direction = Compute.GetDirectionVector2I(troop.GlobalPosition, objective.GlobalPosition); 
+						GD.Print("Direction to objective is "+direction);
 						
-						// Set move start position at the beginning of the movement
-						if(troop.moveStartPos == Vector2.Zero)
-						{
-							troop.moveStartPos = troop.GlobalPosition;
-						}
-
-						// Should work??
 						if(troop.CheckForCell(objective.GlobalPosition, troop.GlobalPosition))
 						{
-							Compute.TimeAction(troop.TryMoveTo, i + 1, objective.GlobalPosition, troop.GlobalPosition);
-							Compute.TimeAction(MarkAsDone, 1);
+							if(troop.TryMoveTo(objective.GlobalPosition, troop.GlobalPosition)) troop.hasMoved = true;						
 						}
+
+						var viablePositions = troop.CalculateViablePositions();
+						GD.Print("Viable index count: "+viablePositions.Count);
+
 						
-
-						/*
-						// Does not work
-						if(Compute.TryStartTimedSingletonAction(null, i + 1))
-						{
-							// If troop can move precisely to the objective, return
-							if(troop.TryMoveTo(objective.GlobalPosition, troop.GlobalPosition, "instant")) 
-							{
-								TurnManager.instance.enemiesComplete++;
-								isInPlay = false;
-								break;
-							}
-						}*/
-
-						// If troop can't move precisely to the objective, move the troop towards it
-
-						/*
-						// Does not work
-						foreach(Vector2I v in troop.viableIndexes)
+						foreach(Vector2 v in viablePositions)
 						{
 							if(!troop.hasMoved)
 							{
-								if(Math.Sign(v.X) == direction.X && Math.Sign(v.X) == direction.X)
+								var viablePosDirection = Compute.GetDirectionVector2I(troop.GlobalPosition, v); 
+								
+								if((direction == viablePosDirection) || (direction.X == viablePosDirection.X && viablePosDirection.Y == 0) || (direction.Y == viablePosDirection.Y && viablePosDirection.Y == 0))
 								{
-									// Executes this 8 times. Why?
-									//GD.Print("Matched direction of the objective with the viable locations. Attempting move...");
-									if(troop.TryMoveTo(troop.GlobalPosition + new Vector2(v.X, v.Y) * WorldManager.tileSize, troop.GlobalPosition, "instant"))
+									if(troop.CheckForCell(v, troop.GlobalPosition))
 									{
-										TurnManager.instance.enemiesComplete++;
-										isInPlay = false;
-										break;
+										troop.moveQueue.Add(v);
+										
+										Compute.TimeAction(MainCamera.instance.SetTarget, i, troop.GlobalPosition);
+
+										Compute.TimeAction(troop.TryMoveTo, i + 1, troop.moveQueue[0], troop.GlobalPosition);									
 									}
+														
 								}
 							}
+							
 						}
-						*/			
+						
 					}
 				}
 
+				Compute.TimeAction(MarkAsDone, enemyTroopCount + 2);
 				break;
 		}
 	}
 
 	public void MarkAsDone()
 	{
-		GD.Print("Marked as done.");
 		TurnManager.instance.enemiesComplete++;
 		isInPlay = false;
 	}

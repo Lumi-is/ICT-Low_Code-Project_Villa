@@ -6,9 +6,19 @@ public partial class MainCamera : Camera2D
 	public static MainCamera instance;
 	[Export]
 	public float speed = 10.0f;
+	[Export]
+	public float lerpSpeed = 1f;
 
 	Vector2 mousePos = Vector2.Zero; 
 	Vector2 lastMousePos = Vector2.Zero;
+
+	private Vector2 target;
+	
+
+	public void SetTarget(Vector2 v)
+	{
+		target = v;
+	}
 
     public override void _Ready()
     {
@@ -18,6 +28,10 @@ public partial class MainCamera : Camera2D
 
 	public override void _Process(double delta)
 	{
+		if(target != Vector2.Zero)
+		{
+			GlobalPosition = GlobalPosition.Lerp(target, (float)delta * lerpSpeed);
+		}
 		lastMousePos = mousePos;
 		mousePos = GetGlobalMousePosition();
 		var velocity = Vector2.Zero;
