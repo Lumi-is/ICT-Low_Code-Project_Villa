@@ -24,7 +24,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		WorldManager.placeableDict[nearestCell] = this;
 
 		// Debug
-		GD.Print(WorldManager.placeableDict[nearestCell].Name + " was spawned to position "+nearestCell);
+		//GD.Print(WorldManager.placeableDict[nearestCell].Name + " was spawned to position "+nearestCell);
 	}
 
 	public override void OnDestroy()
@@ -192,7 +192,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		if(CheckForCell(releasePos, startPos) && !hasMoved)
 		{
 			Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
-			GD.Print(currentTile.Name);
+			//GD.Print(currentTile.Name);
 
 			// Make cards for creating troops, make troops add themselves to grid 
 			var nearestCellToStart = WorldManager.GetNearestCell(startPos);
@@ -240,7 +240,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 	public bool CheckForCell(Vector2 releasePos, Vector2 startPos)
 	{
 		Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
-		GD.Print(currentTile.Name);
+		//GD.Print(currentTile.Name);
 
 		if(!currentTile.walkable) return false;
 		
