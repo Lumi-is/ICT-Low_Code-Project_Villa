@@ -1,11 +1,10 @@
-[gd_scene format=3 uid="uid://cqya0mlgejjau"]
+[gd_scene format=3 uid="uid://i46oyurq86bo"]
 
 [ext_resource type="PackedScene" uid="uid://b2petoaoug7vr" path="res://Scenes/MainCamera.tscn" id="1_camera"]
 [ext_resource type="PackedScene" uid="uid://dx26brdgyprqv" path="res://Scenes/InteractionManager.tscn" id="1_x8jca"]
 [ext_resource type="PackedScene" uid="uid://kt10cktyfc0o" path="res://Scenes/hud.tscn" id="2_hud"]
 [ext_resource type="Script" uid="uid://p2g1wquqbqwl" path="res://Scripts/TurnManager.cs" id="2_x8jca"]
-[ext_resource type="PackedScene" uid="uid://e3gp787ihftm" path="res://Scenes/Enemies/BaseEnemy.tscn" id="8_ij6p1"]
-[ext_resource type="Script" uid="uid://c4csssh6ee8g" path="res://CardSystem/Card.cs" id="8_vymqe"]
+[ext_resource type="PackedScene" uid="uid://b1f4fskp0ssog" path="res://Scenes/GameEndScreen.tscn" id="5_g3j8d"]
 [ext_resource type="PackedScene" uid="uid://fuqjfjfn0nlq" path="res://Scenes/Tilesets/MagicForestTileset.tscn" id="8_y1la5"]
 [ext_resource type="PackedScene" uid="uid://cyskdwfgsjutp" path="res://Scenes/Buildings/townCentre.tscn" id="9_y1la5"]
 [ext_resource type="PackedScene" uid="uid://5tl1tct1unss" path="res://Scenes/Tilesets/ForestTileset.tscn" id="10_0cmuq"]
@@ -17,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://bdjrrsxs25ilw" path="res://Scenes/Tilesets/WaterTileset.tscn" id="16_vymqe"]
 [ext_resource type="PackedScene" uid="uid://ch3o2tv3hbnlj" path="res://Scenes/Tilesets/WaterForestCornerBottomRight.tscn" id="17_bfoy2"]
 [ext_resource type="PackedScene" uid="uid://byw45ii7pbj17" path="res://Scenes/Tilesets/MagicToForestCornerBottomLeft.tscn" id="17_g3j8d"]
+[ext_resource type="PackedScene" uid="uid://e3gp787ihftm" path="res://Scenes/Enemies/BaseEnemy.tscn" id="18_bfoy2"]
 [ext_resource type="PackedScene" uid="uid://cji5r0e16h34c" path="res://Scenes/Tilesets/WaterForestCornerBottomLeft.tscn" id="18_g3j8d"]
 [ext_resource type="PackedScene" uid="uid://3yvl84nwt8oe" path="res://Scenes/Tilesets/MagicToForestCornerBottomRight.tscn" id="18_s6h4c"]
 [ext_resource type="PackedScene" uid="uid://bvu4437gj2b5v" path="res://Scenes/Tilesets/FieldToForestCornerTopLeft.tscn" id="19_n7e1r"]
@@ -42,21 +42,16 @@ position = Vector2(-64, -64)
 position = Vector2(-64, -64)
 
 [node name="CameraMain" parent="." unique_id=300161349 instance=ExtResource("1_camera")]
+position = Vector2(64, 320)
 position_smoothing_enabled = true
+speed = 10.0
 
 [node name="HUD" parent="." unique_id=1748293055 instance=ExtResource("2_hud")]
 
-[node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("8_ij6p1")]
-position = Vector2(64, -1216)
-scale = Vector2(0.25, 0.25)
-cardPool = Array[ExtResource("8_vymqe")]([])
-troopSearchRange = Vector2i(0, 0)
-townCentreSearchRange = Vector2i(0, 0)
-buildingSearchRange = Vector2i(0, 0)
-harvestableSearchRange = Vector2i(0, 0)
+[node name="GameEndScreen" parent="." unique_id=1475302117 instance=ExtResource("5_g3j8d")]
 
 [node name="TownCentre" parent="." unique_id=629746736 instance=ExtResource("9_y1la5")]
-position = Vector2(64, 64)
+position = Vector2(64, 320)
 
 [node name="GlobalTileParent" type="Node" parent="." unique_id=1235570267]
 
@@ -1029,6 +1024,13 @@ position = Vector2(-576, -1856)
 [node name="FieldToForestCorner" parent="GlobalTileParent" unique_id=870650623 instance=ExtResource("13_05r3a")]
 position = Vector2(704, -1856)
 
+[node name="BaseEnemy" parent="GlobalTileParent" unique_id=1768514008 instance=ExtResource("18_bfoy2")]
+position = Vector2(64, -1472)
+woodAmount = 100
+stoneAmount = 100
+magicAmount = 100
+foodAmount = 100
+
 [node name="WoodHarvestableParent" type="Node" parent="." unique_id=44082173]
 
 [node name="WoodHarvestable164" parent="WoodHarvestableParent" unique_id=1935429398 instance=ExtResource("15_vymqe")]
@@ -1326,7 +1328,7 @@ position = Vector2(576, -64)
 position = Vector2(704, 448)
 
 [node name="WoodHarvestable53" parent="WoodHarvestableParent" unique_id=184938510 instance=ExtResource("15_vymqe")]
-position = Vector2(-640, -64)
+position = Vector2(-960, -192)
 
 [node name="WoodHarvestable54" parent="WoodHarvestableParent" unique_id=2130393711 instance=ExtResource("15_vymqe")]
 position = Vector2(64, 960)

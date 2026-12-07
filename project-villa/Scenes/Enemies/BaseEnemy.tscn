@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://d0ae25o8vdvxw" path="res://Scripts/Cards/BuildCard.cs" id="3_3kqih"]
 [ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="4_3kqih"]
 [ext_resource type="PackedScene" uid="uid://1tjprmme84l" path="res://Scenes/Buildings/EnemyBuildings/EnemyTownCentre.tscn" id="5_h8b0u"]
-[ext_resource type="Texture2D" uid="uid://blr10att2t2j3" path="res://Graphics/Debug/icon.svg" id="6_425oj"]
+[ext_resource type="Texture2D" uid="uid://bjw6iw267y6bt" path="res://Graphics/Buildings/Enemy/human_town_center.png" id="6_425oj"]
 
 [sub_resource type="Resource" id="Resource_05r3a"]
 script = ExtResource("3_3kqih")
@@ -35,7 +35,6 @@ buildingSearchRange = Vector2i(2, 2)
 harvestableSearchRange = Vector2i(4, 4)
 
 [node name="TownCentre" parent="." unique_id=1941866764 node_paths=PackedStringArray("enemy", "owner") instance=ExtResource("5_h8b0u")]
-scale = Vector2(1, 1)
 texture = ExtResource("6_425oj")
 enemy = NodePath("..")
 owner = NodePath("..")
