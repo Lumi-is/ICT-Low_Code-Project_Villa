@@ -24,10 +24,10 @@
 [sub_resource type="Environment" id="Environment_ab2ii"]
 background_mode = 3
 tonemap_mode = 3
-tonemap_exposure = 0.5
+tonemap_exposure = 0.7
 glow_enabled = true
-glow_intensity = 1.0
-glow_bloom = 0.05
+glow_intensity = 8.0
+glow_hdr_threshold = 0.25
 
 [node name="Root" type="Node2D" unique_id=1171577489]
 
@@ -36,10 +36,10 @@ glow_bloom = 0.05
 [node name="TurnManager" type="Node" parent="SceneManager" unique_id=408953221 node_paths=PackedStringArray("canvasModulate", "Interactor", "HUD")]
 script = ExtResource("2_x8jca")
 canvasModulate = NodePath("CanvasModulate")
-duskColor = Color(0.28446978, 0.44396332, 0.55254793, 1)
-midNightColor = Color(0.399723, 0.42872024, 0.6419647, 1)
-morningColor = Color(0.8037247, 0.6265545, 0.38329536, 1)
-noonColor = Color(0.8829534, 0.85620284, 0.67716914, 1)
+duskColor = Color(0.5988291, 0.74706507, 0.85590917, 1)
+midNightColor = Color(0.59637785, 0.6207472, 0.807164, 1)
+morningColor = Color(0.8869529, 0.7292978, 0.5201055, 1)
+noonColor = Color(0.9445072, 0.930488, 0.8408326, 1)
 Interactor = NodePath("../InteractionManager")
 HUD = NodePath("../../HUD")
 
