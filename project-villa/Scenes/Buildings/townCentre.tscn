@@ -7,6 +7,7 @@
 radius = 64.0
 
 [node name="TownCentre" type="Area2D" unique_id=629746736]
+modulate = Color(1.3745651, 1.2442425, 1.3745651, 1)
 z_index = 2
 script = ExtResource("1_qcfsc")
 

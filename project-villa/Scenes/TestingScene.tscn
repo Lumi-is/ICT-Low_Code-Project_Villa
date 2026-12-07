@@ -21,6 +21,14 @@
 [ext_resource type="PackedScene" uid="uid://3yvl84nwt8oe" path="res://Scenes/Tilesets/MagicToForestCornerBottomRight.tscn" id="18_s6h4c"]
 [ext_resource type="PackedScene" uid="uid://bvu4437gj2b5v" path="res://Scenes/Tilesets/FieldToForestCornerTopLeft.tscn" id="19_n7e1r"]
 
+[sub_resource type="Environment" id="Environment_ab2ii"]
+background_mode = 3
+tonemap_mode = 3
+tonemap_exposure = 0.5
+glow_enabled = true
+glow_intensity = 1.0
+glow_bloom = 0.05
+
 [node name="Root" type="Node2D" unique_id=1171577489]
 
 [node name="SceneManager" type="Node" parent="." unique_id=1751859501]
@@ -1662,3 +1670,6 @@ position = Vector2(960, -3136)
 
 [node name="WoodHarvestable210" parent="WoodHarvestableParent" unique_id=2098830247 instance=ExtResource("15_vymqe")]
 position = Vector2(-1856, 832)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1494648843]
+environment = SubResource("Environment_ab2ii")
