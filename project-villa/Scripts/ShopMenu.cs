@@ -52,6 +52,11 @@ public partial class ShopMenu : CanvasLayer
 		}
 	}
 
+	public void RefreshForNewTurn()
+	{
+		GenerateNewShopSelection();
+	}
+
 	public void CloseShop()
 	{
 		Hide();
