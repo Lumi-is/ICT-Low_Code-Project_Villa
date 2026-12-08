@@ -15,6 +15,9 @@ public partial class Hud : CanvasLayer
 	[Export] public RichTextLabel ResourcesLabel;
 	[Export] public Label CardMessageLabel;
 
+	[Export] public Panel tutorialPanel;
+	[Export] public Label tutorialLabel;
+
 	[ExportGroup("Menus")]
 	[Export] public PauseMenu PauseMenu;
 	[Export] public ShopMenu ShopMenu;
@@ -58,6 +61,9 @@ public partial class Hud : CanvasLayer
 	public override void _Ready()
 	{
 		Hide();
+
+		tutorialPanel.Hide();
+
 		instance = this;
 		ProcessMode = ProcessModeEnum.Always;
 		ResourceManager.Reset();

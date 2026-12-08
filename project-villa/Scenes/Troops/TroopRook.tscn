@@ -4,20 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://cgpblsf7ddqat" path="res://Graphics/Troops/all_witches_down.png" id="2_bivv0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bivv0"]
-radius = 256.0
+radius = 265.08865
 
-[node name="TroopRook" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
+[node name="TroopBishop" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
+z_index = 4
 scale = Vector2(0.25, 0.25)
-priority = 4
 script = ExtResource("1_v5yy3")
 troopType = "rook"
 graphics = NodePath("Sprite2D")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
-shape = SubResource("CircleShape2D_bivv0")
-
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4
-position = Vector2(20, 20)
-scale = Vector2(1.25, 1.25)
 texture = ExtResource("2_bivv0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
+shape = SubResource("CircleShape2D_bivv0")

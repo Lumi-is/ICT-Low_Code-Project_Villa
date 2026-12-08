@@ -61,34 +61,11 @@ public partial class TownCentreBuilding : Building
 	
     }
 
-
-
-
 	public override void OnTurnStart()
 	{
 		//add cards to player
 	}
 
-	public void Highlight()
-    {
-        
-    }
-
-    public void Reset()
-    {
-        
-    }
-
-    public void OnClickEvent()
-    {
-        
-    }
-
-    public Sprite2D GetGraphics()
-    {
-        return null;
-    }
-	
 	public static Node2D GetInstance()
 	{
 		return instance;

@@ -14,21 +14,6 @@ public partial class FarmBuilding : Building
 		Hud.instance?.UpdateResourcesUI();
 	}
 
-	public void Highlight()
-    {
-        
-    }
-
-    public void Reset()
-    {
-        
-    }
-
-    public void OnClickEvent()
-    {
-        
-    }
-
     public Sprite2D GetGraphics()
     {
         return null;

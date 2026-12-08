@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d31cbfoq4bo2"]
 
 [ext_resource type="Script" uid="uid://b7w5vcjlwkkwk" path="res://Scripts/Troop.cs" id="1_af8di"]
-[ext_resource type="Texture2D" uid="uid://d3j1l2irj7lq2" path="res://Graphics/Temporary/chess_piece_rook.png" id="2_5kk2g"]
+[ext_resource type="Texture2D" uid="uid://caabeiyafxkms" path="res://Graphics/Troops/knights_down.png" id="2_5kk2g"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bivv0"]
 radius = 256.0
@@ -15,7 +15,6 @@ graphics = NodePath("Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4
-scale = Vector2(2, 2)
 texture = ExtResource("2_5kk2g")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]

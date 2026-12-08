@@ -5,3 +5,4 @@
 [node name="CameraMain" type="Camera2D" unique_id=300161349]
 script = ExtResource("1_8m26j")
 speed = 20.0
+maxDistance = Vector2(3000, 4200)
