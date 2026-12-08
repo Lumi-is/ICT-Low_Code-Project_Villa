@@ -41,6 +41,13 @@ public partial class ExplosiveSpell : Card
 
             WorldManager.placeableDict[nearestCell] = null;
 
+            var snapPos = WorldManager.CalculateSnapPos(playPos);
+            Tile targetTile = WorldManager.GetTileAtWorldPosition(snapPos);
+            PackedScene scene = ResourceLoader.Load<PackedScene>(animationScenePath);
+            Node2D instantiable = (Node2D)scene.Instantiate();
+            targetTile.AddChild(instantiable);
+            instantiable.GlobalPosition = targetTile.GlobalPosition;
+
             troop.Destruct();
             return true;
         } else

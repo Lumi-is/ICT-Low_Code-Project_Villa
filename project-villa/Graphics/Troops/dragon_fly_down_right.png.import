@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dqcvqh8dms8u2"
-path="res://.godot/imported/bishop_dragon_fly_up.png-71c7ed7631c65f56674a13b80e009748.ctex"
+uid="uid://dqqpqu7wlyq65"
+path="res://.godot/imported/dragon_fly_down_right.png-6992d9300985e1b5c5727c35278a9d09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/Troops/bishop_dragon_fly_up.png"
-dest_files=["res://.godot/imported/bishop_dragon_fly_up.png-71c7ed7631c65f56674a13b80e009748.ctex"]
+source_file="res://Graphics/Troops/dragon_fly_down_right.png"
+dest_files=["res://.godot/imported/dragon_fly_down_right.png-6992d9300985e1b5c5727c35278a9d09.ctex"]
 
 [params]
 
