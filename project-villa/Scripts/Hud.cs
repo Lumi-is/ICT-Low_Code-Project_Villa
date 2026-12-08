@@ -187,7 +187,7 @@ public partial class Hud : CanvasLayer
 		UpdateDeckUI();
 	}
 
-	public int GiveCards(int amount)
+	public int GiveCards(int amount, bool cardEffect = false)
 	{
 		CardHand hand = CardHand;
 
@@ -197,7 +197,7 @@ public partial class Hud : CanvasLayer
 		}
 
 		int deckBefore = hand.DeckCount;
-		int addedToHand = hand.GiveCards(amount, ShopMenu.AvailableCardPool);
+		int addedToHand = hand.GiveCards(amount, ShopMenu.AvailableCardPool, cardEffect);
 		int addedToDeck = hand.DeckCount - deckBefore;
 		int total = addedToHand + addedToDeck;
 

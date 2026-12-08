@@ -87,7 +87,7 @@ public partial class CardHand : Control
 		UpdateHud();
 	}
 
-	public int GiveCards(int amount, Godot.Collections.Array<Card> cardPool)
+	public int GiveCards(int amount, Godot.Collections.Array<Card> cardPool, bool cardEffect = false)
 	{
 		EnsureLoaded();
 
@@ -100,10 +100,17 @@ public partial class CardHand : Control
 
 		foreach (Card card in cardPool)
 		{
-			if (card != null)
+			if (card == null)
 			{
-				choices.Add(card);
+				continue;
 			}
+
+			if (cardEffect && !card.CanBeDrawnByCardEffects())
+			{
+				continue;
+			}
+
+			choices.Add(card);
 		}
 
 		if (choices.Count == 0)

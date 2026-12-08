@@ -21,6 +21,11 @@ public partial class Card : Resource
 		return null;
 	}
 
+	public virtual bool CanBeDrawnByCardEffects()
+	{
+		return true;
+	}
+
 	protected static Texture2D TextureFromScene(string scenePath)
 	{
 		if (string.IsNullOrEmpty(scenePath))
