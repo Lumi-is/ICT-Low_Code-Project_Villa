@@ -78,12 +78,24 @@ AccentColor = Color(0.7699793, 0.44455805, 0.45512408, 1)
 FoodCost = 25
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
+[sub_resource type="Resource" id="Resource_m1l3a"]
+script = ExtResource("4_hm266")
+path = "res://Scenes/Buildings/MagicBuilding.tscn"
+DisplayName = "Build Shrine"
+Description = "Provides 2 magic per turn."
+Category = "Building"
+AccentColor = Color(0.89220667, 0.50100774, 0.7649694, 1)
+WoodCost = 25
+StoneCost = 10
+MagicCost = 5
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
+
 [node name="ShopMenu" type="CanvasLayer" unique_id=820137950]
 process_mode = 3
 layer = 2
 script = ExtResource("1_xysl7")
 CardDisplayPrefab = ExtResource("2_shopcard")
-AvailableCardPool = Array[ExtResource("3_card")]([SubResource("Resource_hvmkm"), SubResource("Resource_h1qh4"), SubResource("Resource_4m1id"), SubResource("Resource_xbhrw"), SubResource("Resource_hm266"), SubResource("Resource_nrmsl"), SubResource("Resource_hik0y")])
+AvailableCardPool = Array[ExtResource("3_card")]([SubResource("Resource_hvmkm"), SubResource("Resource_h1qh4"), SubResource("Resource_4m1id"), SubResource("Resource_xbhrw"), SubResource("Resource_hm266"), SubResource("Resource_nrmsl"), SubResource("Resource_hik0y"), SubResource("Resource_m1l3a")])
 
 [node name="UI" type="Control" parent="." unique_id=639949560]
 z_index = 2

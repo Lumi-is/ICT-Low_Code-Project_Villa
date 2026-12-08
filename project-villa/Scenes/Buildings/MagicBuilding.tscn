@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bqycw6uc7xef8"]
+
+[ext_resource type="Texture2D" uid="uid://drsd40k8rsnxg" path="res://Graphics/Buildings/magic building stage 3.png" id="1_hwc1p"]
+[ext_resource type="Script" uid="uid://dcmc7oh3bl7df" path="res://Scripts/MagicBuilding.cs" id="2_t8ec3"]
+
+[node name="MagicBuilding" type="Sprite2D" unique_id=855218527]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_hwc1p")
+script = ExtResource("2_t8ec3")
+magicAmount = 2
