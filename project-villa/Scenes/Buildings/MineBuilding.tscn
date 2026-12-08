@@ -7,3 +7,4 @@
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_f5sbr")
 script = ExtResource("2_2smm0")
+stoneAmount = 5

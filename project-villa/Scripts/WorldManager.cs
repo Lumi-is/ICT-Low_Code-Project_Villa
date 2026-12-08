@@ -1,6 +1,7 @@
 using System;
 using System.Calculations;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using Godot;
 
@@ -137,20 +138,55 @@ namespace Global
 
 		public static bool InstantiateObject(Node2D owner, Vector2 pos, string path, Tile targetTile)
 		{
+			var processedTroopList = new List<Troop>();
+			var processedBuildingList = new List<Building>();
+
+			
+			foreach (Troop troop in troopList)
+			{
+				if(troop.owner == owner)
+				{
+					GD.Print("Owner: "+owner.Name + (troop.owner == owner));
+					GD.Print("Building list owner: "+troop.owner.Name);
+					processedTroopList.Add(troop);
+				}
+				
+			}
+
+			foreach (Building building in buildingList)
+			{
+				if(building.owner.Name == owner.Name)
+				{
+					GD.Print("Owner: "+owner.Name + (building.owner == owner));
+					GD.Print("Building list owner: "+building.owner.Name);
+					processedBuildingList.Add(building);
+				} 
+			}
+			
+			GD.Print("Processed building list count: " + processedBuildingList.Count);
 			
 			// If object would be too far from an existing troop, it can't be instantiated
-			var t = GetNearestTroopOrNull(targetTile.GlobalPosition, troopList);
-			var b = GetNearestBuildingOrNull(targetTile.GlobalPosition, buildingList);
+			var t = GetNearestTroopOrNull(targetTile.GlobalPosition, processedTroopList);
+			var b = GetNearestBuildingOrNull(targetTile.GlobalPosition, processedBuildingList);
 
-			if(t != null)
+			
+			if(t == null && b == null)
 			{
-				if(Compute.Distance(targetTile.GlobalPosition, t.GlobalPosition) > maxPlaceableDistance) return false;
-			}
-			if(b != null)
+				return false;
+			} 
+			else if(t == null && b != null)
 			{
 				if(Compute.Distance(targetTile.GlobalPosition, b.GlobalPosition) > maxPlaceableDistance) return false;
-			}
-			
+			} 
+			else if(t != null && b == null)
+			{
+				if(Compute.Distance(targetTile.GlobalPosition, t.GlobalPosition) > maxPlaceableDistance) return false;
+			} 
+			else if(Compute.Distance(targetTile.GlobalPosition, t.GlobalPosition) > maxPlaceableDistance && Compute.Distance(targetTile.GlobalPosition, b.GlobalPosition) > maxPlaceableDistance)
+			{
+				return false;
+			} 
+
 			if (targetTile == null)	return false;
 			
 
@@ -240,6 +276,8 @@ namespace Global
 
 		public static Troop GetNearestTroopOrNull(Vector2 pos, List<Troop> nodes)
 		{
+			if(nodes.Count == 1) return nodes[0];
+
 			for (int i = 0; i < nodes.Count - 1;)
 			{
 				Troop current = nodes[i];
@@ -267,6 +305,8 @@ namespace Global
 		
 		public static Building GetNearestBuildingOrNull(Vector2 pos, List<Building> nodes)
 		{
+			if(nodes.Count == 1) return nodes[0];
+
 			for (int i = 0; i < nodes.Count - 1;)
 			{
 				Building current = nodes[i];

@@ -6,6 +6,11 @@ public partial class EnemyTownCentre : Building
 
 	[Export] Enemy enemy;
 
+    [Export] int stoneAmount;
+    [Export] int woodAmount;
+    [Export] int magicAmount;
+    [Export] int foodAmount;
+
     public override void Destruct()
     {
 		  Hud.instance.Hide();

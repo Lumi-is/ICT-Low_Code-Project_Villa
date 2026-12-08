@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cgf7n0re2s263"]
+
+[ext_resource type="Texture2D" uid="uid://c38wstwuhtf4u" path="res://Graphics/Buildings/Enemy/human_workshop.png" id="1_tevmr"]
+[ext_resource type="Script" uid="uid://b61ifrtfh0bly" path="res://Scripts/Factory.cs" id="2_7d51m"]
+
+[node name="Building" type="Sprite2D" unique_id=1941866764]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_tevmr")
+script = ExtResource("2_7d51m")

@@ -20,6 +20,53 @@
 [ext_resource type="PackedScene" uid="uid://cji5r0e16h34c" path="res://Scenes/Tilesets/WaterForestCornerBottomLeft.tscn" id="18_g3j8d"]
 [ext_resource type="PackedScene" uid="uid://3yvl84nwt8oe" path="res://Scenes/Tilesets/MagicToForestCornerBottomRight.tscn" id="18_s6h4c"]
 [ext_resource type="PackedScene" uid="uid://bvu4437gj2b5v" path="res://Scenes/Tilesets/FieldToForestCornerTopLeft.tscn" id="19_n7e1r"]
+[ext_resource type="Script" uid="uid://c4csssh6ee8g" path="res://CardSystem/Card.cs" id="20_46lu0"]
+[ext_resource type="Script" uid="uid://d0ae25o8vdvxw" path="res://Scripts/Cards/BuildCard.cs" id="21_uh4ah"]
+[ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="22_g2sj5"]
+
+[sub_resource type="Resource" id="Resource_q2jv6"]
+script = ExtResource("21_uh4ah")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyHousing.tscn"
+DisplayName = "Enemy Housing"
+WoodCost = 20
+StoneCost = 10
+ShopPrice = 0
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
+
+[sub_resource type="Resource" id="Resource_bwj5l"]
+script = ExtResource("22_g2sj5")
+path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
+DisplayName = "Enemy Rook"
+MagicCost = 5
+FoodCost = 30
+ShopPrice = 0
+metadata/_custom_type_script = "uid://bhiwttlhqrw13"
+
+[sub_resource type="Resource" id="Resource_wno5y"]
+script = ExtResource("22_g2sj5")
+path = "res://Scenes/Troops/EnemyTroops/EnemyTroopBishop.tscn"
+DisplayName = "Bishop"
+MagicCost = 5
+FoodCost = 30
+ShopPrice = 0
+metadata/_custom_type_script = "uid://bhiwttlhqrw13"
+
+[sub_resource type="Resource" id="Resource_nurho"]
+script = ExtResource("21_uh4ah")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyFactory.tscn"
+DisplayName = "Build Factory"
+WoodCost = 10
+StoneCost = 20
+ShopPrice = 0
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
+
+[sub_resource type="Environment" id="Environment_ab2ii"]
+background_mode = 3
+tonemap_mode = 3
+tonemap_exposure = 0.7
+glow_enabled = true
+glow_intensity = 8.0
+glow_hdr_threshold = 0.25
 
 [node name="Root" type="Node2D" unique_id=1171577489]
 
@@ -28,10 +75,10 @@
 [node name="TurnManager" type="Node" parent="SceneManager" unique_id=408953221 node_paths=PackedStringArray("canvasModulate", "Interactor", "HUD")]
 script = ExtResource("2_x8jca")
 canvasModulate = NodePath("CanvasModulate")
-duskColor = Color(0.28446978, 0.44396332, 0.55254793, 1)
-midNightColor = Color(0.399723, 0.42872024, 0.6419647, 1)
-morningColor = Color(0.8037247, 0.6265545, 0.38329536, 1)
-noonColor = Color(0.8829534, 0.85620284, 0.67716914, 1)
+duskColor = Color(0.5988291, 0.74706507, 0.85590917, 1)
+midNightColor = Color(0.59637785, 0.6207472, 0.807164, 1)
+morningColor = Color(0.8869529, 0.7292978, 0.5201055, 1)
+noonColor = Color(0.9445072, 0.930488, 0.8408326, 1)
 Interactor = NodePath("../InteractionManager")
 HUD = NodePath("../../HUD")
 
@@ -1024,12 +1071,15 @@ position = Vector2(-576, -1856)
 [node name="FieldToForestCorner" parent="GlobalTileParent" unique_id=870650623 instance=ExtResource("13_05r3a")]
 position = Vector2(704, -1856)
 
-[node name="BaseEnemy" parent="GlobalTileParent" unique_id=1768514008 instance=ExtResource("18_bfoy2")]
+[node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("18_bfoy2")]
 position = Vector2(64, -1472)
-woodAmount = 100
-stoneAmount = 100
-magicAmount = 100
-foodAmount = 100
+woodAmount = 20
+stoneAmount = 20
+magicAmount = 20
+foodAmount = 20
+cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y"), SubResource("Resource_nurho")])
+troopSearchRange = Vector2i(5, 5)
+harvestableSearchRange = Vector2i(6, 6)
 
 [node name="WoodHarvestableParent" type="Node" parent="." unique_id=44082173]
 
@@ -1662,3 +1712,6 @@ position = Vector2(960, -3136)
 
 [node name="WoodHarvestable210" parent="WoodHarvestableParent" unique_id=2098830247 instance=ExtResource("15_vymqe")]
 position = Vector2(-1856, 832)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1494648843]
+environment = SubResource("Environment_ab2ii")

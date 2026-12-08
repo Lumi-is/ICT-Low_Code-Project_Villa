@@ -50,6 +50,7 @@ public partial class Enemy : Node2D
 	List<Card> hand = new();
 	[Export] public int townCentreLevel = 1;
 	[Export] public int turnCardPlayAmount = 1;
+	[Export] public int baseResourcesGivenPerTurn = 5;
 
 	[Export] public Godot.Collections.Array<Card> cardPool = new();
 
@@ -93,7 +94,6 @@ public partial class Enemy : Node2D
 			
 				for(int i = 0; i < townCentreLevel; i++)
 				{
-					GD.Print("Cards added to enemy hand.");
 					hand.Add(cardPool[r.Next(0,cardPool.Count)]);
 				}
 
@@ -104,7 +104,14 @@ public partial class Enemy : Node2D
 
 				IncrementCurrentAction();
 
-				Compute.TryStartTimedSingletonAction(DoCurrentAction, 2);
+				if(Compute.TryStartTimedSingletonAction(DoCurrentAction, 2))
+				{
+					stoneAmount += baseResourcesGivenPerTurn * townCentreLevel;
+					woodAmount += baseResourcesGivenPerTurn * townCentreLevel;
+					magicAmount += baseResourcesGivenPerTurn * townCentreLevel;
+					foodAmount += baseResourcesGivenPerTurn * townCentreLevel;
+				}
+			
 				
 				break;
 
@@ -142,21 +149,36 @@ public partial class Enemy : Node2D
 
 					if(cardToPlay == null)
 					{
-						GD.Print("No cards in enemy hand. Skipping turn.");
 						return;
 					}
 
-					if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
+					if(EnoughResources(cardToPlay))
 					{
-						Compute.TimeAction(MainCamera.instance.SetTarget, i, playPos);
-						hand.Remove(cardToPlay);
-						i++;
-					}  else if(failedAmount > 100)
-					{
-						i++;
+						if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
+						{
+							stoneAmount -= cardToPlay.StoneCost;
+							woodAmount -= cardToPlay.WoodCost;
+							magicAmount -= cardToPlay.MagicCost;
+							foodAmount -= cardToPlay.FoodCost;
+
+							GD.Print("enemy stone : " + stoneAmount);
+							GD.Print("enemy wood : " + woodAmount);
+							GD.Print("enemy magic : " + magicAmount);
+							GD.Print("enemy food : " + foodAmount);
+
+							Compute.TimeAction(MainCamera.instance.SetTarget, i, playPos);
+							hand.Remove(cardToPlay);
+							i++;
+						}  else if(failedAmount > 100)
+						{
+							i++;
+						} else
+						{
+							failedAmount++;
+						}
 					} else
 					{
-						failedAmount++;
+						i++;
 					}
 				}
 
@@ -217,6 +239,18 @@ public partial class Enemy : Node2D
 				Compute.TimeAction(MarkAsDone, enemyTroopCount + 2);
 				break;
 		}
+	}
+
+	public bool EnoughResources(Card card)
+	{
+		if(stoneAmount >= card.StoneCost && woodAmount >= card.WoodCost && magicAmount >= card.MagicCost && foodAmount >= card.FoodCost)
+		{
+			return true;
+		} else
+		{
+			return false;
+		}
+		
 	}
 
 	public void MarkAsDone()

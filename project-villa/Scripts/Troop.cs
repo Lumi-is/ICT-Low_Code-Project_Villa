@@ -159,30 +159,64 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		}
 
 		TownCentreBuilding townCentreBuilding = TownCentreBuilding.instance;
-		var nearestTroop = Compute.SortList(GlobalPosition, WorldManager.troopList)[0];
-		var nearestBuilding = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
-		var nearestHarvestable = Compute.SortList(GlobalPosition, WorldManager.buildingList)[0];
 
+		Troop nearestTroop = null;
+		if(playerTroopList.Count > 0)
+		{
+			nearestTroop = Compute.SortList(GlobalPosition, playerTroopList)[0];
+		}
+	
+		Building nearestBuilding = null;
+		if(playerBuildingList.Count > 0)
+		{
+			nearestBuilding = Compute.SortList(GlobalPosition, playerBuildingList)[0];
+		}
 
+		Harvestable nearestHarvestable = null;
+		if(WorldManager.harvestableList.Count > 0)
+		{
+			nearestHarvestable = Compute.SortList(GlobalPosition, WorldManager.harvestableList)[0];
+		}
 
+		// Check each possible objective with priority ranging
+		// Highest: player town centre
+		// High: player troops
+		// Medium: player buildings
+		// Low: harvestables
 		if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(townCentreBuilding.GlobalPosition), WorldManager.GetNearestCell(GlobalPosition)).X < owner.townCentreSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(townCentreBuilding.GlobalPosition), WorldManager.GetNearestCell(GlobalPosition)).Y < owner.townCentreSearchRange.Y)
 		{
-			objective = TownCentreBuilding.instance;
+			return TownCentreBuilding.instance;
 		} 
-		else if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestTroop.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.troopSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestTroop.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.troopSearchRange.Y && nearestTroop.owner != owner) 
-		{
-			objective = nearestTroop;
-		}
-		else if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.buildingSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.buildingSearchRange.Y && nearestBuilding.owner != owner)
-		{
-			objective = nearestBuilding;
-		} 
-		else if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.harvestableSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.harvestableSearchRange.Y && nearestHarvestable.owner != owner) 
-		{
-			objective = nearestHarvestable;
-		}
-		else objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(-1, 2)*3);
 
+		if(nearestTroop != null)
+		{
+			if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestTroop.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.troopSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestTroop.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.troopSearchRange.Y && nearestTroop.owner != owner) 
+			{
+				return nearestTroop;
+			}
+		}
+
+		if(nearestBuilding != null)
+		{
+			if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.buildingSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestBuilding.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.buildingSearchRange.Y && nearestBuilding.owner != owner)
+			{
+				return nearestBuilding;
+			} 
+		}
+
+		if(nearestHarvestable != null)
+		{
+			GD.Print("This many X tiles to nearest "+WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).X);
+			GD.Print("This many Y tiles to nearest "+WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).Y);
+			if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.harvestableSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.harvestableSearchRange.Y) 
+			{
+				GD.Print("AAAAAAAAAAa");
+				return nearestHarvestable;
+			}
+		}
+
+		//Else		
+		objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(-1, 2)*3);
 		return objective;
 	}
 

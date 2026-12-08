@@ -104,6 +104,10 @@ public partial class TurnManager : Node
 				// Goes through list of troops and resets their movement states
 				if(StartTimer(IncrementPhase, 3))
 				{
+					foreach(Building building in WorldManager.buildingList)
+					{
+						building.OnTurnStart();
+					}
 					foreach(Troop troop in WorldManager.troopList)
 					{
 						troop.hasMoved = false;
@@ -111,7 +115,7 @@ public partial class TurnManager : Node
 
 					TownCentreBuilding townCentre = TownCentreBuilding.instance;
 
-					Hud hud = HUD != null ? HUD : Hud.instance;
+					Hud hud = HUD ?? Hud.instance;
 					hud?.GiveCardsForTurn(townCentre.level);
 				}
 				canvasModulate.Color = canvasModulate.Color.Lerp(duskColor, (float)delta);

@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://ngs7goji17g4" path="res://Scripts/TownCentreBuilding.cs" id="1_qcfsc"]
 [ext_resource type="Texture2D" uid="uid://dkjpsv8dl4sf2" path="res://Graphics/Buildings/Player/town center stage 1.png" id="2_sequc"]
+[ext_resource type="Texture2D" uid="uid://ch5asx0nk7dq5" path="res://Graphics/lightmask.png" id="3_76jeu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ajpt7"]
 radius = 64.0
 
-[node name="TownCentre" type="Area2D" unique_id=629746736]
+[node name="TownCentre" type="Area2D" unique_id=629746736 node_paths=PackedStringArray("owner")]
+modulate = Color(1.3745651, 1.2442425, 1.3745651, 1)
 z_index = 2
 script = ExtResource("1_qcfsc")
+owner = NodePath(".")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1184878306]
 z_index = 2
@@ -17,3 +20,11 @@ texture = ExtResource("2_sequc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1491567587]
 shape = SubResource("CircleShape2D_ajpt7")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1388876630]
+position = Vector2(0, -8.52)
+scale = Vector2(1, 1.2080077)
+color = Color(1.6150842, 0.053963456, 1.8826746, 1)
+energy = 1.5
+texture = ExtResource("3_76jeu")
+texture_scale = 0.16

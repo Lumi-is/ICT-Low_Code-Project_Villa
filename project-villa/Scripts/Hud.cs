@@ -19,7 +19,7 @@ public partial class Hud : CanvasLayer
 	[Export] public PauseMenu PauseMenu;
 	[Export] public ShopMenu ShopMenu;
 
-	private static readonly string[] _resourceNames = { "Wood", "Stone", "Magic", "Food" };
+	private static readonly string[] _resourceNames = { "Wood", "Stone", "Magic", "Food " };
 
 	private static readonly string[] _resourceIcons =
 	{
