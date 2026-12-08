@@ -2,9 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://ciu2cffdiwpn3" path="res://Graphics/Buildings/Player/farm_stage_3.png" id="1_l3ylm"]
 [ext_resource type="Script" uid="uid://j842ay24dhgv" path="res://Scripts/FarmBuilding.cs" id="2_iolrg"]
+[ext_resource type="Texture2D" uid="uid://ch5asx0nk7dq5" path="res://Graphics/lightmask.png" id="3_n0cgh"]
 
 [node name="Farm" type="Sprite2D" unique_id=1350090460]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_l3ylm")
 script = ExtResource("2_iolrg")
 foodAmount = 2
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1265802632]
+position = Vector2(-119.999985, -54.999996)
+color = Color(1.0940393, 0.67830545, 0.09750205, 1)
+energy = 1.75
+texture = ExtResource("3_n0cgh")
+texture_scale = 0.15

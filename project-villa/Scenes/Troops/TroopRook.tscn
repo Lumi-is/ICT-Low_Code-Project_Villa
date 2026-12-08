@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dwd58rplnr58u" path="res://Graphics/Troops/all_witches_right.png" id="2_knbg2"]
 [ext_resource type="Texture2D" uid="uid://cfvhl11g33vd8" path="res://Graphics/Troops/all_witches_left.png" id="4_wsnq5"]
 [ext_resource type="Texture2D" uid="uid://clkdx1iwxcth4" path="res://Graphics/Troops/all_witches_up.png" id="5_awe60"]
+[ext_resource type="Texture2D" uid="uid://ch5asx0nk7dq5" path="res://Graphics/lightmask.png" id="6_wsnq5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bivv0"]
 radius = 265.08865
@@ -25,3 +26,8 @@ texture = ExtResource("5_awe60")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
 shape = SubResource("CircleShape2D_bivv0")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1923533187]
+color = Color(2.5609896, 1.0242153, 2.6522467, 1)
+energy = 0.15
+texture = ExtResource("6_wsnq5")

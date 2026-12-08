@@ -24,17 +24,18 @@ public partial class Tile : Node2D, IClickable
 	public void Highlight()
 	{
 		// Replace this later with an animation + add sound
-		graphics.Scale = new Vector2(1.05f,1.05f);
+		graphics.Modulate = new Color("#ededed");
 		WorldManager.highlightedTile = this;
 	}
 	public void OnClickEvent()
 	{
 		// Open GUI Options for the selected tile
-		graphics.Scale = new Vector2(1.15f,1.15f);
+		graphics.Modulate = new Color("#ffffff");
 	}
 	public void Reset()
 	{
 		// Replace this later with an animation + add sound
+		graphics.Modulate = new Color("#ffffff");
 		graphics.Scale = new Vector2(1.0f,1.0f);
 	}
 }

@@ -7,9 +7,6 @@
 
 [node name="WaterTile" parent="." unique_id=510889725 instance=ExtResource("1_vj2hb")]
 
-[node name="WaterTile2" parent="." unique_id=622123939 instance=ExtResource("1_vj2hb")]
-position = Vector2(128, 0)
-
 [node name="WaterTile3" parent="." unique_id=111981100 instance=ExtResource("1_vj2hb")]
 position = Vector2(256, 0)
 
@@ -19,14 +16,8 @@ position = Vector2(512, 0)
 [node name="WaterTile6" parent="." unique_id=1222689480 instance=ExtResource("1_vj2hb")]
 position = Vector2(0, 128)
 
-[node name="WaterTile8" parent="." unique_id=528937409 instance=ExtResource("1_vj2hb")]
-position = Vector2(256, 128)
-
 [node name="WaterTile9" parent="." unique_id=443991785 instance=ExtResource("1_vj2hb")]
 position = Vector2(384, 128)
-
-[node name="WaterTile10" parent="." unique_id=2081724911 instance=ExtResource("1_vj2hb")]
-position = Vector2(512, 128)
 
 [node name="WaterTile12" parent="." unique_id=573815305 instance=ExtResource("1_vj2hb")]
 position = Vector2(128, 256)
@@ -78,3 +69,12 @@ position = Vector2(512, 256)
 
 [node name="LilyPad8" parent="." unique_id=698741214 instance=ExtResource("2_xkbdg")]
 position = Vector2(384, 0)
+
+[node name="LilyPad9" parent="." unique_id=739419438 instance=ExtResource("2_xkbdg")]
+position = Vector2(256, 128)
+
+[node name="LilyPad10" parent="." unique_id=1169155749 instance=ExtResource("2_xkbdg")]
+position = Vector2(512, 128)
+
+[node name="LilyPad11" parent="." unique_id=870379259 instance=ExtResource("2_xkbdg")]
+position = Vector2(128, 0)

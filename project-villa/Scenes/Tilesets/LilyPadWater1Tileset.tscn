@@ -13,9 +13,6 @@ position = Vector2(128, 0)
 [node name="WaterTile3" parent="." unique_id=111981100 instance=ExtResource("1_tco3d")]
 position = Vector2(256, 0)
 
-[node name="WaterTile4" parent="." unique_id=1015391228 instance=ExtResource("1_tco3d")]
-position = Vector2(384, 0)
-
 [node name="WaterTile5" parent="." unique_id=2098714780 instance=ExtResource("1_tco3d")]
 position = Vector2(512, 0)
 
@@ -78,3 +75,6 @@ position = Vector2(0, 128)
 
 [node name="LilyPad7" parent="." unique_id=1558784396 instance=ExtResource("2_0h5ml")]
 position = Vector2(256, 128)
+
+[node name="LilyPad8" parent="." unique_id=767177010 instance=ExtResource("2_0h5ml")]
+position = Vector2(384, 0)

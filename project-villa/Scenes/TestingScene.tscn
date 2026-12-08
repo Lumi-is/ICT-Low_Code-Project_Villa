@@ -1080,7 +1080,7 @@ position = Vector2(704, -1856)
 position = Vector2(64, -1472)
 cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_nurho"), SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y")])
 townCentreSearchRange = Vector2i(5, 5)
-harvestableSearchRange = Vector2i(6, 6)
+harvestableSearchRange = Vector2i(2, 2)
 
 [node name="WoodHarvestableParent" type="Node" parent="." unique_id=44082173]
 

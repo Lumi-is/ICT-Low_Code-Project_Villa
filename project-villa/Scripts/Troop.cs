@@ -283,7 +283,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		}
 
 		//Else		
-		objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(0, 2)*3);
+		objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(1, 3)*3);
 		return objective;
 	}
 
