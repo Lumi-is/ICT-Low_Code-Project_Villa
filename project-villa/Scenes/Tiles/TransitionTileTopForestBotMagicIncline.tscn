@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bximt0bb2ey8y" path="res://Graphics/Tiles/TopForestBotMagicIncline.png" id="1_ii7v4"]
 [ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_ghq78"]
-[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/Tiles/tile_basic_border.png" id="3_wpbb0"]
+[ext_resource type="Texture2D" uid="uid://dhc1ys4nj317" path="res://Graphics/Tiles/tile_border_cyan.png" id="3_ii7v4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
 size = Vector2(126, 128)
@@ -21,7 +21,7 @@ tileType = "forest"
 shape = SubResource("RectangleShape2D_ab2ii")
 
 [node name="TileBasicBorder" type="Sprite2D" parent="Graphics" unique_id=803901729]
-texture = ExtResource("3_wpbb0")
+texture = ExtResource("3_ii7v4")
 
 [connection signal="mouse_entered" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseEntered"]
 [connection signal="mouse_exited" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseExited"]
