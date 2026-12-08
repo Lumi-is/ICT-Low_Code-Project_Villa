@@ -41,7 +41,7 @@ corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_arch"]
-bg_color = Color(0.67058825, 0.64705884, 0.63529414, 1)
+bg_color = Color(0.8352941, 0.77254903, 0.8117647, 1)
 border_width_top = 2
 border_color = Color(0.8784314, 0.7215686, 0.3529412, 1)
 corner_radius_top_left = 28
@@ -272,11 +272,10 @@ theme_override_constants/separation = 3
 
 [node name="Description" type="Label" parent="Panel/Canvas/DescriptionPanel/DescriptionMargin/Footer" unique_id=1748878137]
 unique_name_in_owner = true
-modulate = Color(0, 0, 0, 1)
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.78, 0.82, 0.87, 1)
-theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
 text = "Card description here"
 horizontal_alignment = 1
 vertical_alignment = 1
