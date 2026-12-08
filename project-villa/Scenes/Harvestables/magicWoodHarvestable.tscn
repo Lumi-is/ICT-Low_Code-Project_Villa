@@ -10,7 +10,8 @@ radius = 64.0
 z_index = 1
 script = ExtResource("1_0fgw5")
 graphics = NodePath("Sprite2D")
-amount = 20
+type = 2
+amount = 3
 tutorialText = "Trees. A natural resource used for building. Move a troop on top of it to harvest it. “This forest provides for us, as long as we respect it.”"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1896520029]

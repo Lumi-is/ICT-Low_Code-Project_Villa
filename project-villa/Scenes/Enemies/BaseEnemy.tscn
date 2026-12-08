@@ -42,6 +42,10 @@ size = Vector2(512, 512)
 [node name="BaseEnemy" type="Node2D" unique_id=1768514008]
 z_index = 1
 script = ExtResource("1_dvkj7")
+woodAmount = 20
+stoneAmount = 20
+magicAmount = 20
+foodAmount = 20
 cardPool = Array[ExtResource("2_w42t2")]([SubResource("Resource_iocll"), SubResource("Resource_05r3a"), SubResource("Resource_5kk2g"), SubResource("Resource_425oj")])
 troopSearchRange = Vector2i(4, 4)
 townCentreSearchRange = Vector2i(3, 3)

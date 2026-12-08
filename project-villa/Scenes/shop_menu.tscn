@@ -12,19 +12,22 @@
 script = ExtResource("4_hm266")
 path = "res://Scenes/Buildings/FarmBuilding.tscn"
 DisplayName = "Build Farm"
-Description = "Provides x number of food per turn."
+Description = "Provides 2 food per turn."
 AccentColor = Color(0.8070275, 0.64666104, 0.4517278, 1)
-WoodCost = 10
+WoodCost = 15
+StoneCost = 10
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Resource" id="Resource_h1qh4"]
 script = ExtResource("4_hm266")
 DisplayName = "Build Housing"
 Description = "Increases the level of town centre.
-level 2:
-level3:"
+level 2: 5 or more housing
+level3: 15 or more housing"
 Category = "Building"
 AccentColor = Color(0.40406618, 0.6407748, 0.9510061, 1)
+WoodCost = 10
+StoneCost = 5
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Resource" id="Resource_4m1id"]
@@ -32,7 +35,7 @@ script = ExtResource("6_hik0y")
 DisplayName = "Draw Cards"
 Description = "Draws two cards. If your hand is full, they go to the deck."
 AccentColor = Color(0.3475886, 0.69011426, 0.36525872, 1)
-MagicCost = 2
+MagicCost = 10
 ShopPrice = 5
 metadata/_custom_type_script = "uid://dus116ba6peu5"
 
@@ -40,9 +43,11 @@ metadata/_custom_type_script = "uid://dus116ba6peu5"
 script = ExtResource("4_hm266")
 path = "res://Scenes/Buildings/MineBuilding.tscn"
 DisplayName = "Build Mine"
-Description = "Gives x amount of stone per turn."
+Description = "Gives 2 stone per turn."
 Category = "Building"
 AccentColor = Color(0.836807, 0.55097497, 0.22750449, 1)
+WoodCost = 5
+StoneCost = 15
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Resource" id="Resource_hm266"]
@@ -50,6 +55,7 @@ script = ExtResource("6_xbhrw")
 DisplayName = "Explosive Spell"
 Description = "Destroys any building/troop on the tile where this spell is played."
 AccentColor = Color(0.91831225, 0.29846334, 0.3852321, 1)
+MagicCost = 15
 metadata/_custom_type_script = "uid://c0w1j5lyn14oe"
 
 [sub_resource type="Resource" id="Resource_nrmsl"]
@@ -65,7 +71,7 @@ metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 script = ExtResource("7_hm266")
 path = "res://Scenes/Troops/TroopBishop.tscn"
 DisplayName = "Flying Dragon"
-Description = "Spawns a troop which can fly diagonally.
+Description = "Spawns a troop which can fly diagonally
 Max 1 steps/turn
 Can fly over water"
 AccentColor = Color(0.7699793, 0.44455805, 0.45512408, 1)
