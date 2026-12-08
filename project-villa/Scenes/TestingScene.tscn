@@ -37,6 +37,7 @@ metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 script = ExtResource("22_g2sj5")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
 DisplayName = "Enemy Rook"
+MagicCost = 5
 FoodCost = 30
 ShopPrice = 0
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
@@ -45,6 +46,7 @@ metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 script = ExtResource("22_g2sj5")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopBishop.tscn"
 DisplayName = "Bishop"
+MagicCost = 5
 FoodCost = 30
 ShopPrice = 0
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
@@ -1076,6 +1078,8 @@ stoneAmount = 20
 magicAmount = 20
 foodAmount = 20
 cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y"), SubResource("Resource_nurho")])
+troopSearchRange = Vector2i(5, 5)
+harvestableSearchRange = Vector2i(6, 6)
 
 [node name="WoodHarvestableParent" type="Node" parent="." unique_id=44082173]
 
