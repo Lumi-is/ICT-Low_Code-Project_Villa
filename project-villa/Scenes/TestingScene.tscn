@@ -28,6 +28,15 @@
 [ext_resource type="PackedScene" uid="uid://dollem8dkjdkk" path="res://Scenes/Tilesets/LilyPadWater2Tileset.tscn" id="25_bwj5l"]
 [ext_resource type="PackedScene" uid="uid://d0w0tg7c7kmd3" path="res://Scenes/Tilesets/LilyPadWater3Tileset.tscn" id="26_wno5y"]
 
+[sub_resource type="Resource" id="Resource_nurho"]
+script = ExtResource("21_uh4ah")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyFactory.tscn"
+DisplayName = "Build Factory"
+WoodCost = 10
+StoneCost = 20
+ShopPrice = 0
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
+
 [sub_resource type="Resource" id="Resource_q2jv6"]
 script = ExtResource("21_uh4ah")
 path = "res://Scenes/Buildings/EnemyBuildings/EnemyHousing.tscn"
@@ -42,7 +51,7 @@ script = ExtResource("22_g2sj5")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
 DisplayName = "Enemy Rook"
 MagicCost = 5
-FoodCost = 30
+FoodCost = 15
 ShopPrice = 0
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
@@ -51,18 +60,9 @@ script = ExtResource("22_g2sj5")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopBishop.tscn"
 DisplayName = "Bishop"
 MagicCost = 5
-FoodCost = 30
+FoodCost = 15
 ShopPrice = 0
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
-
-[sub_resource type="Resource" id="Resource_nurho"]
-script = ExtResource("21_uh4ah")
-path = "res://Scenes/Buildings/EnemyBuildings/EnemyFactory.tscn"
-DisplayName = "Build Factory"
-WoodCost = 10
-StoneCost = 20
-ShopPrice = 0
-metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Environment" id="Environment_ab2ii"]
 background_mode = 3
@@ -1078,11 +1078,7 @@ position = Vector2(704, -1856)
 
 [node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("18_bfoy2")]
 position = Vector2(64, -1472)
-woodAmount = 20
-stoneAmount = 20
-magicAmount = 20
-foodAmount = 20
-cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y"), SubResource("Resource_nurho")])
+cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_nurho"), SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y")])
 townCentreSearchRange = Vector2i(5, 5)
 harvestableSearchRange = Vector2i(6, 6)
 

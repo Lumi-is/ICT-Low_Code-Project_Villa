@@ -10,7 +10,7 @@ public static partial class ResourceManager
 		Food
 	}
 
-	private const int StartingAmount = 100;
+	private const int StartingAmount = 5;
 	private static readonly int[] _amounts = new int[4];
 
 	static ResourceManager()
