@@ -25,5 +25,7 @@ public partial class EnemyTownCentre : Building
 		enemy.QueueFree();
     }
 
+    
+
 
 }

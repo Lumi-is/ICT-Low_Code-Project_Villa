@@ -64,6 +64,10 @@ public partial class TownCentreBuilding : Building
 	public override void OnTurnStart()
 	{
 		//add cards to player
+		ResourceManager.Add(ResourceManager.ResourceType.Wood, 5 * level);
+		ResourceManager.Add(ResourceManager.ResourceType.Stone, 5 * level);
+		ResourceManager.Add(ResourceManager.ResourceType.Magic, 5 * level);
+		ResourceManager.Add(ResourceManager.ResourceType.Food, 5 * level);
 	}
 
 	public static Node2D GetInstance()

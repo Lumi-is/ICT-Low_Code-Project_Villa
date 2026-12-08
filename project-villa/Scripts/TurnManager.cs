@@ -117,6 +117,7 @@ public partial class TurnManager : Node
 
 					Hud hud = HUD ?? Hud.instance;
 					hud?.GiveCardsForTurn(townCentre.level);
+					hud?.ShopMenu?.RefreshForNewTurn();
 				}
 				canvasModulate.Color = canvasModulate.Color.Lerp(duskColor, (float)delta);
 				break;

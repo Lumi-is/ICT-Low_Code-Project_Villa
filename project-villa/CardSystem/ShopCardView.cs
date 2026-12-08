@@ -17,6 +17,7 @@ public partial class ShopCardView : Control
 	private Label _description;
 	private Label _category;
 	private Label _price;
+	private TextureRect _artwork;
 	private Button _buyButton;
 	private PanelContainer _panel;
 	private StyleBoxFlat _style;
@@ -31,6 +32,7 @@ public partial class ShopCardView : Control
 		_description = GetNode<Label>("%Description");
 		_category = GetNode<Label>("%Category");
 		_price = GetNode<Label>("%Price");
+		_artwork = GetNodeOrNull<TextureRect>("%Artwork");
 		_buyButton = GetNode<Button>("%BuyButton");
 		_panel = GetNode<PanelContainer>("%Panel");
 
@@ -88,6 +90,13 @@ public partial class ShopCardView : Control
 		_price.Text = Card.ShopPrice <= 0 ? "Price: Free" : "Price: " + Card.ShopPrice + " Magic";
 		_style.BorderColor = Card.AccentColor;
 		_style.BgColor = Card.AccentColor.Darkened(0.15f);
+
+		if (_artwork != null)
+		{
+			Texture2D artwork = Card.GetArtwork();
+			_artwork.Texture = artwork;
+			_artwork.Visible = artwork != null;
+		}
 	}
 
 	private static void SetCostLabel(Label label, int amount, Color accent)

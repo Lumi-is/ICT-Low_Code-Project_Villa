@@ -1,21 +1,27 @@
 [gd_scene format=3 uid="uid://yq1nwpu76s2m"]
 
 [ext_resource type="Script" uid="uid://b7w5vcjlwkkwk" path="res://Scripts/Troop.cs" id="1_v5yy3"]
-[ext_resource type="Texture2D" uid="uid://cgpblsf7ddqat" path="res://Graphics/Troops/all_witches_down.png" id="2_bivv0"]
+[ext_resource type="Texture2D" uid="uid://didx7hjb3bvha" path="res://Graphics/Troops/all_witches_down.png" id="2_bivv0"]
+[ext_resource type="Texture2D" uid="uid://dwd58rplnr58u" path="res://Graphics/Troops/all_witches_right.png" id="2_knbg2"]
+[ext_resource type="Texture2D" uid="uid://cfvhl11g33vd8" path="res://Graphics/Troops/all_witches_left.png" id="4_wsnq5"]
+[ext_resource type="Texture2D" uid="uid://clkdx1iwxcth4" path="res://Graphics/Troops/all_witches_up.png" id="5_awe60"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bivv0"]
 radius = 265.08865
 
-[node name="TroopBishop" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
+[node name="TroopRook" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
 z_index = 4
 scale = Vector2(0.25, 0.25)
 script = ExtResource("1_v5yy3")
 troopType = "rook"
 graphics = NodePath("Sprite2D")
+canTurn = true
+textures = Array[Texture2D]([ExtResource("2_knbg2"), ExtResource("2_bivv0"), ExtResource("4_wsnq5"), ExtResource("5_awe60")])
+tutorialText = "Your main ground units. They can move a maximum of 2 tiles per turn, either vertically or horizontally. “We will not let them destroy our forest!”"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4
-texture = ExtResource("2_bivv0")
+texture = ExtResource("5_awe60")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
 shape = SubResource("CircleShape2D_bivv0")

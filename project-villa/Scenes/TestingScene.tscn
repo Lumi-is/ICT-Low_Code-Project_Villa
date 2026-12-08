@@ -28,6 +28,15 @@
 [ext_resource type="PackedScene" uid="uid://dollem8dkjdkk" path="res://Scenes/Tilesets/LilyPadWater2Tileset.tscn" id="25_bwj5l"]
 [ext_resource type="PackedScene" uid="uid://d0w0tg7c7kmd3" path="res://Scenes/Tilesets/LilyPadWater3Tileset.tscn" id="26_wno5y"]
 
+[sub_resource type="Resource" id="Resource_nurho"]
+script = ExtResource("21_uh4ah")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyFactory.tscn"
+DisplayName = "Build Factory"
+WoodCost = 10
+StoneCost = 20
+ShopPrice = 0
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
+
 [sub_resource type="Resource" id="Resource_q2jv6"]
 script = ExtResource("21_uh4ah")
 path = "res://Scenes/Buildings/EnemyBuildings/EnemyHousing.tscn"
@@ -42,7 +51,7 @@ script = ExtResource("22_g2sj5")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
 DisplayName = "Enemy Rook"
 MagicCost = 5
-FoodCost = 30
+FoodCost = 15
 ShopPrice = 0
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
@@ -51,18 +60,9 @@ script = ExtResource("22_g2sj5")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopBishop.tscn"
 DisplayName = "Bishop"
 MagicCost = 5
-FoodCost = 30
+FoodCost = 15
 ShopPrice = 0
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
-
-[sub_resource type="Resource" id="Resource_nurho"]
-script = ExtResource("21_uh4ah")
-path = "res://Scenes/Buildings/EnemyBuildings/EnemyFactory.tscn"
-DisplayName = "Build Factory"
-WoodCost = 10
-StoneCost = 20
-ShopPrice = 0
-metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Environment" id="Environment_ab2ii"]
 background_mode = 3
@@ -106,6 +106,15 @@ visible = false
 position = Vector2(64, 320)
 
 [node name="GlobalTileParent" type="Node" parent="." unique_id=1235570267]
+
+[node name="ForestTileset" parent="GlobalTileParent" unique_id=745986582 instance=ExtResource("24_q2jv6")]
+position = Vector2(448, -832)
+
+[node name="ForestTileset2" parent="GlobalTileParent" unique_id=4424260 instance=ExtResource("25_bwj5l")]
+position = Vector2(-192, -832)
+
+[node name="ForestTileset3" parent="GlobalTileParent" unique_id=2069967950 instance=ExtResource("26_wno5y")]
+position = Vector2(-832, -832)
 
 [node name="MagiForestTileset" parent="GlobalTileParent" unique_id=1786341760 instance=ExtResource("8_y1la5")]
 position = Vector2(64, 64)
@@ -1069,11 +1078,7 @@ position = Vector2(704, -1856)
 
 [node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("18_bfoy2")]
 position = Vector2(64, -1472)
-woodAmount = 20
-stoneAmount = 20
-magicAmount = 20
-foodAmount = 20
-cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y"), SubResource("Resource_nurho")])
+cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_nurho"), SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y")])
 townCentreSearchRange = Vector2i(5, 5)
 harvestableSearchRange = Vector2i(6, 6)
 
@@ -1730,44 +1735,35 @@ position = Vector2(-320, -64)
 [node name="WoodHarvestable217" parent="WoodHarvestableParent" unique_id=1179625419 instance=ExtResource("19_bwj5l")]
 position = Vector2(704, 960)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1494648843]
-environment = SubResource("Environment_ab2ii")
-
-[node name="ForestTileset" parent="." unique_id=745986582 instance=ExtResource("24_q2jv6")]
-position = Vector2(448, -832)
-
-[node name="ForestTileset2" parent="." unique_id=4424260 instance=ExtResource("25_bwj5l")]
-position = Vector2(-192, -832)
-
-[node name="ForestTileset3" parent="." unique_id=2069967950 instance=ExtResource("26_wno5y")]
-position = Vector2(-832, -832)
-
-[node name="WoodHarvestable" parent="." unique_id=716456751 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable218" parent="WoodHarvestableParent" unique_id=716456751 instance=ExtResource("19_bwj5l")]
 position = Vector2(-448, 704)
 
-[node name="WoodHarvestable2" parent="." unique_id=170544907 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable219" parent="WoodHarvestableParent" unique_id=170544907 instance=ExtResource("19_bwj5l")]
 position = Vector2(-704, 448)
 
-[node name="WoodHarvestable3" parent="." unique_id=199242542 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable220" parent="WoodHarvestableParent" unique_id=199242542 instance=ExtResource("19_bwj5l")]
 position = Vector2(-576, 320)
 
-[node name="WoodHarvestable4" parent="." unique_id=372552113 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable221" parent="WoodHarvestableParent" unique_id=372552113 instance=ExtResource("19_bwj5l")]
 position = Vector2(-832, 192)
 
-[node name="WoodHarvestable5" parent="." unique_id=587420668 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable222" parent="WoodHarvestableParent" unique_id=587420668 instance=ExtResource("19_bwj5l")]
 position = Vector2(-704, 64)
 
-[node name="WoodHarvestable6" parent="." unique_id=916376962 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable223" parent="WoodHarvestableParent" unique_id=916376962 instance=ExtResource("19_bwj5l")]
 position = Vector2(-576, 192)
 
-[node name="WoodHarvestable7" parent="." unique_id=1431564642 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable224" parent="WoodHarvestableParent" unique_id=1431564642 instance=ExtResource("19_bwj5l")]
 position = Vector2(-448, 448)
 
-[node name="WoodHarvestable8" parent="." unique_id=1119239600 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable225" parent="WoodHarvestableParent" unique_id=1119239600 instance=ExtResource("19_bwj5l")]
 position = Vector2(-576, 576)
 
-[node name="WoodHarvestable9" parent="." unique_id=124500977 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable226" parent="WoodHarvestableParent" unique_id=124500977 instance=ExtResource("19_bwj5l")]
 position = Vector2(-576, 832)
 
-[node name="WoodHarvestable10" parent="." unique_id=785727313 instance=ExtResource("19_bwj5l")]
+[node name="WoodHarvestable227" parent="WoodHarvestableParent" unique_id=785727313 instance=ExtResource("19_bwj5l")]
 position = Vector2(-576, -192)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1494648843]
+environment = SubResource("Environment_ab2ii")
