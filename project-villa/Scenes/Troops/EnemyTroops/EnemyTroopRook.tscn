@@ -7,8 +7,8 @@
 radius = 256.0
 
 [node name="TroopRook" type="Area2D" unique_id=1716316270 node_paths=PackedStringArray("graphics")]
+z_index = 4
 scale = Vector2(0.25, 0.25)
-priority = 4
 script = ExtResource("1_af8di")
 troopType = "rook"
 graphics = NodePath("Sprite2D")
