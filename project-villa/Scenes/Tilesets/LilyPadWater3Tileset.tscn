@@ -13,9 +13,6 @@ position = Vector2(128, 0)
 [node name="WaterTile4" parent="." unique_id=1015391228 instance=ExtResource("1_ihiib")]
 position = Vector2(384, 0)
 
-[node name="WaterTile5" parent="." unique_id=2098714780 instance=ExtResource("1_ihiib")]
-position = Vector2(512, 0)
-
 [node name="WaterTile7" parent="." unique_id=856235161 instance=ExtResource("1_ihiib")]
 position = Vector2(128, 128)
 
@@ -34,23 +31,14 @@ position = Vector2(0, 256)
 [node name="WaterTile12" parent="." unique_id=573815305 instance=ExtResource("1_ihiib")]
 position = Vector2(128, 256)
 
-[node name="WaterTile15" parent="." unique_id=1666558111 instance=ExtResource("1_ihiib")]
-position = Vector2(512, 256)
-
 [node name="WaterTile16" parent="." unique_id=1166138170 instance=ExtResource("1_ihiib")]
 position = Vector2(0, 384)
 
 [node name="WaterTile17" parent="." unique_id=1013566241 instance=ExtResource("1_ihiib")]
 position = Vector2(128, 384)
 
-[node name="WaterTile18" parent="." unique_id=1554562439 instance=ExtResource("1_ihiib")]
-position = Vector2(256, 384)
-
 [node name="WaterTile19" parent="." unique_id=1130745323 instance=ExtResource("1_ihiib")]
 position = Vector2(384, 384)
-
-[node name="WaterTile20" parent="." unique_id=659168426 instance=ExtResource("1_ihiib")]
-position = Vector2(512, 384)
 
 [node name="WaterTile21" parent="." unique_id=1220893761 instance=ExtResource("1_ihiib")]
 position = Vector2(0, 512)
@@ -78,3 +66,15 @@ position = Vector2(384, 256)
 
 [node name="LilyPad5" parent="." unique_id=617466049 instance=ExtResource("2_s001n")]
 position = Vector2(384, 512)
+
+[node name="LilyPad6" parent="." unique_id=1801445151 instance=ExtResource("2_s001n")]
+position = Vector2(256, 384)
+
+[node name="LilyPad7" parent="." unique_id=321784277 instance=ExtResource("2_s001n")]
+position = Vector2(512, 384)
+
+[node name="LilyPad8" parent="." unique_id=533572335 instance=ExtResource("2_s001n")]
+position = Vector2(512, 256)
+
+[node name="LilyPad9" parent="." unique_id=1947434438 instance=ExtResource("2_s001n")]
+position = Vector2(512, 0)

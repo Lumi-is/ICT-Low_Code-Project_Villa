@@ -18,6 +18,14 @@ public partial class Troop : Placeable, IClickable, IDraggable
 	public bool hasMoved;
 	public List<Vector2> moveQueue = new();
 
+	private Vector2I faceDirection = new();
+	private Vector2 fullFaceDirection = new();
+
+	private Dictionary<Vector2I, Texture2D> faceDict = new();
+	[Export] public bool canTurn;
+
+	[Export] public Texture2D[] textures;
+
 	public void OnSpawn()
 	{
 		var nearestCell = WorldManager.GetNearestCell(GlobalPosition);
@@ -28,11 +36,12 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		//GD.Print(WorldManager.placeableDict[nearestCell].Name + " was spawned to position "+nearestCell);
 	}
 
-	public override void OnDestroy()
-	{
+    public override void Destruct()
+    {
 		WorldManager.troopList.Remove(this);
-		base.OnDestroy();
-	}
+        OnDestroy();
+		QueueFree();
+    }
 
 	public void OnClickEvent()
 	{
@@ -64,6 +73,13 @@ public partial class Troop : Placeable, IClickable, IDraggable
 
 		if (troopType == "rook")
 		{
+			if(canTurn)
+			{
+				faceDict.Add(new(1,0),textures[0]);
+				faceDict.Add(new(0,1),textures[1]);
+				faceDict.Add(new(-1,0),textures[2]);
+				faceDict.Add(new(0,-1),textures[3]);
+			}
 			// Moves like a rook from chess
 			bool[] row0 = {false, false, true, false, false};
 			bool[] row1 = {false, false, true, false, false};
@@ -77,6 +93,13 @@ public partial class Troop : Placeable, IClickable, IDraggable
 			viableLocations[4] = row4;
 		} else if(troopType == "bishop")
 		{
+			if(canTurn)
+			{
+				faceDict.Add(new(1,-1),textures[0]);
+				faceDict.Add(new(1,1),textures[1]);
+				faceDict.Add(new(-1,1),textures[2]);
+				faceDict.Add(new(-1,-1),textures[3]);
+			}
 			// Moves like a bishop from chess
 			bool[] row0 = {false, false, false, false, false};
 			bool[] row1 = {false, true, false, true, false};
@@ -128,6 +151,47 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		{
 			moveStartPos = GlobalPosition;
 		}
+
+		if(canTurn)
+		{
+			if(troopType == "bishop")
+			{
+				faceDirection = new Vector2I(Math.Sign(GlobalPosition.X - moveStartPos.X), Math.Sign(GlobalPosition.Y - moveStartPos.Y));
+				faceDict.TryGetValue(faceDirection, out Texture2D texture);
+				graphics.Texture = texture;
+			} else if(troopType == "rook")
+			{
+				fullFaceDirection = GlobalPosition - moveStartPos;
+
+				if(Math.Abs(fullFaceDirection.X) > Math.Abs(fullFaceDirection.Y))
+				{
+					if(Math.Sign(fullFaceDirection.X) == 1)
+					{
+						faceDict.TryGetValue(new(1,0), out Texture2D texture);
+						graphics.Texture = texture;
+					} else if(Math.Sign(fullFaceDirection.X) == -1)
+					{
+						faceDict.TryGetValue(new(-1,0), out Texture2D texture);
+						graphics.Texture = texture;
+					}
+				} else
+				{
+					if(Math.Sign(fullFaceDirection.Y) == 1)
+					{
+						faceDict.TryGetValue(new(0,1), out Texture2D texture);
+						graphics.Texture = texture;
+					} else if(Math.Sign(fullFaceDirection.Y) == -1)
+					{
+						faceDict.TryGetValue(new(0,-1), out Texture2D texture);
+						graphics.Texture = texture;
+					}
+				}
+				
+			}
+			
+		}
+
+
 		GlobalPosition = mousePos;
 	}
 
@@ -219,7 +283,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		}
 
 		//Else		
-		objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(0, 2)*3);
+		objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(1, 3)*3);
 		return objective;
 	}
 

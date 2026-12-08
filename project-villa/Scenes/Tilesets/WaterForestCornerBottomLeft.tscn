@@ -71,11 +71,11 @@ position = Vector2(256, -256)
 [node name="ForestTile15" parent="." unique_id=587281640 instance=ExtResource("1_qb3mu")]
 position = Vector2(256, 128)
 
-[node name="ForestTile16" parent="." unique_id=1145091907 instance=ExtResource("3_x7b7n")]
-position = Vector2(-256, -256)
-
-[node name="ForestTile17" parent="." unique_id=1199368911 instance=ExtResource("3_x7b7n")]
+[node name="ForestTile16" parent="." unique_id=943254507 instance=ExtResource("3_x7b7n")]
 position = Vector2(-128, 128)
 
-[node name="ForestTile18" parent="." unique_id=431545644 instance=ExtResource("3_x7b7n")]
+[node name="ForestTile17" parent="." unique_id=121122707 instance=ExtResource("3_x7b7n")]
+position = Vector2(-256, -256)
+
+[node name="ForestTile18" parent="." unique_id=1372125834 instance=ExtResource("3_x7b7n")]
 position = Vector2(256, 256)

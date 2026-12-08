@@ -2,8 +2,72 @@
 
 [ext_resource type="Texture2D" uid="uid://nh5f3562hf33" path="res://Graphics/Buildings/Player/witch_housing.png" id="1_jour0"]
 [ext_resource type="Script" uid="uid://df6m2rqx3pjd4" path="res://Scripts/HousingBuilding.cs" id="2_4yqw8"]
+[ext_resource type="Texture2D" uid="uid://ch5asx0nk7dq5" path="res://Graphics/lightmask.png" id="3_4yqw8"]
 
 [node name="Building" type="Sprite2D" unique_id=1941866764]
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_jour0")
 script = ExtResource("2_4yqw8")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1418598042]
+position = Vector2(-10, -25)
+color = Color(4.957433, 3.768044, 1.0473902, 1)
+energy = 0.25
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.2
+
+[node name="PointLight2D2" type="PointLight2D" parent="." unique_id=877459541]
+position = Vector2(169.99998, -184.99998)
+scale = Vector2(0.99999994, 0.99999994)
+color = Color(4.957433, 3.768044, 1.0473902, 1)
+energy = 0.25
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.2
+
+[node name="PointLight2D3" type="PointLight2D" parent="." unique_id=1538645892]
+position = Vector2(70, 129.99997)
+scale = Vector2(0.99999976, 0.99999976)
+color = Color(4.957433, 3.768044, 1.0473902, 1)
+energy = 0.25
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.2
+
+[node name="PointLight2D4" type="PointLight2D" parent="." unique_id=241271138]
+position = Vector2(-140, -154.99997)
+scale = Vector2(0.99999946, 0.99999946)
+color = Color(4.957433, 3.768044, 1.0473902, 1)
+energy = 0.25
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.2
+
+[node name="PointLight2D6" type="PointLight2D" parent="." unique_id=144641757]
+position = Vector2(99.999985, 19.999989)
+scale = Vector2(0.9999977, 0.9999977)
+color = Color(4.8788586, 1.0390711, 4.9579964, 1)
+energy = 1.5
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.1
+
+[node name="PointLight2D9" type="PointLight2D" parent="." unique_id=584320025]
+position = Vector2(-69.999985, -69.99999)
+scale = Vector2(0.9999953, 0.9999953)
+color = Color(4.8788586, 1.0390711, 4.9579964, 1)
+energy = 1.5
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.1
+
+[node name="PointLight2D7" type="PointLight2D" parent="." unique_id=183507250]
+position = Vector2(-104.999985, 205)
+scale = Vector2(0.99999887, 0.99999887)
+color = Color(4.8788586, 1.0390711, 4.9579964, 1)
+energy = 1.5
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.1
+
+[node name="PointLight2D8" type="PointLight2D" parent="." unique_id=1182813457]
+position = Vector2(35.000004, 205)
+scale = Vector2(0.9999977, 0.9999977)
+color = Color(4.8788586, 1.0390711, 4.9579964, 1)
+energy = 1.5
+texture = ExtResource("3_4yqw8")
+texture_scale = 0.1

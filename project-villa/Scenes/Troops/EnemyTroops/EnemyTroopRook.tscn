@@ -12,6 +12,7 @@ scale = Vector2(0.25, 0.25)
 script = ExtResource("1_af8di")
 troopType = "rook"
 graphics = NodePath("Sprite2D")
+tutorialText = "The humans’ ground units.  They can move a maximum of 2 tiles per turn, either vertically or horizontally. “Children of the forest are told to never seek out of the cover of leaves, for there is no worse fate than to be taken by them.”"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4

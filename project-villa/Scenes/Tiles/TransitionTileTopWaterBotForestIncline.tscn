@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://1bipchhup1vq"]
 
-[ext_resource type="Texture2D" uid="uid://dpf4vwi58d5eo" path="res://Graphics/Tiles/TopWaterBotForestIncline.png" id="1_dekmc"]
+[ext_resource type="Texture2D" uid="uid://bm53a2n521aja" path="res://Graphics/Tiles/TopFinalWaterBotForestIncline.png" id="1_dekmc"]
 [ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_vdec8"]
-[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/Tiles/tile_basic_border.png" id="3_q24md"]
+[ext_resource type="Texture2D" uid="uid://cqgfnii81h8vk" path="res://Graphics/Tiles/tile_border_green.png" id="3_dekmc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
 size = Vector2(126, 128)
@@ -21,7 +21,7 @@ tileType = "forest"
 shape = SubResource("RectangleShape2D_ab2ii")
 
 [node name="TileBasicBorder" type="Sprite2D" parent="Graphics" unique_id=803901729]
-texture = ExtResource("3_q24md")
+texture = ExtResource("3_dekmc")
 
 [connection signal="mouse_entered" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseEntered"]
 [connection signal="mouse_exited" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseExited"]

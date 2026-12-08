@@ -115,6 +115,7 @@ public partial class Interactor : Node2D
 		}
 
 		cClickable?.Reset();
+		cClickable = null;
 
 		if (cClickable != null && cDraggable == null)
 		{
