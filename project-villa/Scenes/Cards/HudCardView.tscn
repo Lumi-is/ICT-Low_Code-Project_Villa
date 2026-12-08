@@ -239,6 +239,17 @@ theme_override_font_sizes/font_size = 14
 text = "-"
 vertical_alignment = 1
 
+[node name="Artwork" type="TextureRect" parent="Panel/Canvas"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 66.0
+offset_top = 54.0
+offset_right = 188.0
+offset_bottom = 176.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="DescriptionPanel" type="Panel" parent="Panel/Canvas" unique_id=1309542648]
 layout_mode = 1
 anchors_preset = -1

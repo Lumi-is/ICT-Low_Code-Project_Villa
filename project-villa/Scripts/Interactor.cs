@@ -66,7 +66,7 @@ public partial class Interactor : Node2D
 		{
 			GodotObject obj = (GodotObject)result["collider"];
 
-			if (obj is CanvasItem)
+			if (obj is CanvasItem && GodotObject.IsInstanceValid(obj))
 			{
 				colliders.Add(obj);
 			}
@@ -92,6 +92,21 @@ public partial class Interactor : Node2D
 	{
 		if(TurnManager.instance.currentPhase != "playerActionPhase") return;
 		mousePos = GetGlobalMousePosition();
+
+		if (cClickable != null && !IsAlive(cClickable))
+		{
+			cClickable = null;
+		}
+
+		if (cDraggable != null && !IsAlive(cDraggable))
+		{
+			cDraggable = null;
+		}
+
+		if (_draggedCard != null && !GodotObject.IsInstanceValid(_draggedCard))
+		{
+			_draggedCard = null;
+		}
 
 		if (_draggedCard != null)
 		{
@@ -271,21 +286,34 @@ public partial class Interactor : Node2D
 		WorldManager.highlightedTile = null;
 	}
 
+	private static bool IsAlive(object item)
+	{
+		return item is GodotObject obj && GodotObject.IsInstanceValid(obj);
+	}
+
 	private static void ResetCanvasPriority(object item, Sprite2D graphics)
 	{
-		if (item is CanvasItem canvas)
+		if (item is CanvasItem canvas && GodotObject.IsInstanceValid(canvas))
 		{
 			canvas.ZIndex = 0;
-			graphics.ZIndex = 0;
+
+			if (graphics != null && GodotObject.IsInstanceValid(graphics))
+			{
+				graphics.ZIndex = 0;
+			}
 		}
 	}
 
 	private static void SetCanvasPriority(object item, Sprite2D graphics, int priority)
 	{
-		if (item is CanvasItem canvas)
+		if (item is CanvasItem canvas && GodotObject.IsInstanceValid(canvas))
 		{
 			canvas.ZIndex = priority;
-			graphics.ZIndex = priority;
+
+			if (graphics != null && GodotObject.IsInstanceValid(graphics))
+			{
+				graphics.ZIndex = priority;
+			}
 		}
 	}
 
