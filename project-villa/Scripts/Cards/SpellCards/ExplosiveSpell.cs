@@ -6,7 +6,7 @@ using Global;
 [GlobalClass]
 public partial class ExplosiveSpell : Card
 {
-    [Export] int explosionRadius;
+    string animationScenePath = "res://Scenes/Spells/FireballAnimation.tscn";
     public override bool TryPlay(Node2D owner, CardPlayController game, Vector2 playPos)
     {
         // Play animation 
@@ -22,6 +22,14 @@ public partial class ExplosiveSpell : Card
             if(building is TownCentreBuilding || building is EnemyTownCentre) return false;
 
             WorldManager.placeableDict[nearestCell] = null;
+
+            var snapPos = WorldManager.CalculateSnapPos(playPos);
+            Tile targetTile = WorldManager.GetTileAtWorldPosition(snapPos);
+            PackedScene scene = ResourceLoader.Load<PackedScene>(animationScenePath);
+            Node2D instantiable = (Node2D)scene.Instantiate();
+            targetTile.AddChild(instantiable);
+            instantiable.GlobalPosition = targetTile.GlobalPosition;
+            
 
             building.Destruct();
             return true;

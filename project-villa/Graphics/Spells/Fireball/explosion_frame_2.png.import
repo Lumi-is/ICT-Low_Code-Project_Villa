@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckoogw44sxf43"
-path="res://.godot/imported/water_tile_2_frame_2.png-c360ea64d5df1008d7c29f9488e8952e.ctex"
+uid="uid://bxaiu7ytgt3kn"
+path="res://.godot/imported/explosion_frame_2.png-45d744898539ea59e1db1f05fca97f00.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/Tiles/water_tile_2_frame_2.png"
-dest_files=["res://.godot/imported/water_tile_2_frame_2.png-c360ea64d5df1008d7c29f9488e8952e.ctex"]
+source_file="res://Graphics/Spells/Fireball/explosion_frame_2.png"
+dest_files=["res://.godot/imported/explosion_frame_2.png-45d744898539ea59e1db1f05fca97f00.ctex"]
 
 [params]
 

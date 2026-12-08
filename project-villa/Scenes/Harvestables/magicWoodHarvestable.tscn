@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://bibl2lf8a8ax7"]
+
+[ext_resource type="Script" uid="uid://bm5ugyh5huo3n" path="res://Scripts/Harvestable.cs" id="1_0fgw5"]
+[ext_resource type="Texture2D" uid="uid://b8nl8v02sxsyc" path="res://Graphics/Harvestables/bunch_of_magical_trees.png" id="2_0fgw5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ab2ii"]
+radius = 64.0
+
+[node name="WoodHarvestable" type="Area2D" unique_id=2098830247 node_paths=PackedStringArray("graphics")]
+z_index = 1
+script = ExtResource("1_0fgw5")
+graphics = NodePath("Sprite2D")
+amount = 20
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1896520029]
+z_index = 1
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("2_0fgw5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=789540082]
+shape = SubResource("CircleShape2D_ab2ii")

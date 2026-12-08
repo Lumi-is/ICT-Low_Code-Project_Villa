@@ -124,7 +124,7 @@ public partial class Hud : CanvasLayer
 
 	public void SetTimeOfDayLabel(string s)
 	{
-		TimeOfDay.Text = "Time Of Day: "+ s;
+		TimeOfDay.Text = s;
 	}
 
 	public void UpdateResourcesUI()

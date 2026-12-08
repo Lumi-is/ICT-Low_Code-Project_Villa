@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b4geymu6w74eb"]
+
+[ext_resource type="PackedScene" uid="uid://dg8b64fwyyssm" path="res://Scenes/Tiles/WaterTile.tscn" id="1_tco3d"]
+[ext_resource type="PackedScene" uid="uid://bolhcke1ay52y" path="res://Scenes/Tiles/LilyPadOnWater.tscn" id="2_0h5ml"]
+
+[node name="ForestTileset" type="Node2D" unique_id=1786341760]
+
+[node name="WaterTile" parent="." unique_id=510889725 instance=ExtResource("1_tco3d")]
+
+[node name="WaterTile2" parent="." unique_id=622123939 instance=ExtResource("1_tco3d")]
+position = Vector2(128, 0)
+
+[node name="WaterTile3" parent="." unique_id=111981100 instance=ExtResource("1_tco3d")]
+position = Vector2(256, 0)
+
+[node name="WaterTile4" parent="." unique_id=1015391228 instance=ExtResource("1_tco3d")]
+position = Vector2(384, 0)
+
+[node name="WaterTile5" parent="." unique_id=2098714780 instance=ExtResource("1_tco3d")]
+position = Vector2(512, 0)
+
+[node name="WaterTile7" parent="." unique_id=856235161 instance=ExtResource("1_tco3d")]
+position = Vector2(128, 128)
+
+[node name="WaterTile9" parent="." unique_id=443991785 instance=ExtResource("1_tco3d")]
+position = Vector2(384, 128)
+
+[node name="WaterTile10" parent="." unique_id=2081724911 instance=ExtResource("1_tco3d")]
+position = Vector2(512, 128)
+
+[node name="WaterTile11" parent="." unique_id=792347817 instance=ExtResource("1_tco3d")]
+position = Vector2(0, 256)
+
+[node name="WaterTile13" parent="." unique_id=1192961498 instance=ExtResource("1_tco3d")]
+position = Vector2(256, 256)
+
+[node name="WaterTile15" parent="." unique_id=1666558111 instance=ExtResource("1_tco3d")]
+position = Vector2(512, 256)
+
+[node name="WaterTile18" parent="." unique_id=1554562439 instance=ExtResource("1_tco3d")]
+position = Vector2(256, 384)
+
+[node name="WaterTile19" parent="." unique_id=1130745323 instance=ExtResource("1_tco3d")]
+position = Vector2(384, 384)
+
+[node name="WaterTile20" parent="." unique_id=659168426 instance=ExtResource("1_tco3d")]
+position = Vector2(512, 384)
+
+[node name="WaterTile21" parent="." unique_id=1220893761 instance=ExtResource("1_tco3d")]
+position = Vector2(0, 512)
+
+[node name="WaterTile22" parent="." unique_id=182023870 instance=ExtResource("1_tco3d")]
+position = Vector2(128, 512)
+
+[node name="WaterTile23" parent="." unique_id=1817440313 instance=ExtResource("1_tco3d")]
+position = Vector2(256, 512)
+
+[node name="WaterTile25" parent="." unique_id=626366843 instance=ExtResource("1_tco3d")]
+position = Vector2(512, 512)
+
+[node name="LilyPad" parent="." unique_id=1164374512 instance=ExtResource("2_0h5ml")]
+position = Vector2(0, 384)
+
+[node name="LilyPad2" parent="." unique_id=227149434 instance=ExtResource("2_0h5ml")]
+position = Vector2(128, 384)
+
+[node name="LilyPad3" parent="." unique_id=1767203929 instance=ExtResource("2_0h5ml")]
+position = Vector2(384, 512)
+
+[node name="LilyPad4" parent="." unique_id=919614797 instance=ExtResource("2_0h5ml")]
+position = Vector2(384, 256)
+
+[node name="LilyPad5" parent="." unique_id=156984851 instance=ExtResource("2_0h5ml")]
+position = Vector2(128, 256)
+
+[node name="LilyPad6" parent="." unique_id=121225427 instance=ExtResource("2_0h5ml")]
+position = Vector2(0, 128)
+
+[node name="LilyPad7" parent="." unique_id=1558784396 instance=ExtResource("2_0h5ml")]
+position = Vector2(256, 128)

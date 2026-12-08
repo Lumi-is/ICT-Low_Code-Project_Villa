@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://c5txfi3s5sdg1"]
+
+[ext_resource type="Texture2D" uid="uid://cpeqbni7b68wk" path="res://Graphics/Spells/Fireball/explosion_frame_1.png" id="1_mgi1m"]
+[ext_resource type="Script" uid="uid://daft5urwxiovr" path="res://Scenes/Spells/FireballAnimation.cs" id="1_o7xb7"]
+[ext_resource type="Texture2D" uid="uid://bxaiu7ytgt3kn" path="res://Graphics/Spells/Fireball/explosion_frame_2.png" id="2_o7xb7"]
+[ext_resource type="Texture2D" uid="uid://vsj58nl8e80j" path="res://Graphics/Spells/Fireball/explosion_frame_3.png" id="3_tb2c1"]
+[ext_resource type="Texture2D" uid="uid://dg0ar4a0y1dy3" path="res://Graphics/Spells/Fireball/explosion_frame_4.png" id="4_75spu"]
+[ext_resource type="Texture2D" uid="uid://bfw2d7874b6mg" path="res://Graphics/Spells/Fireball/explosion_frame_5.png" id="5_o6kxj"]
+[ext_resource type="Texture2D" uid="uid://cj466j4nwjrds" path="res://Graphics/Spells/Fireball/explosion_frame_6.png" id="6_8csnl"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ab2ii"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_mgi1m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_o7xb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tb2c1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_75spu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_o6kxj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8csnl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 13.0
+}]
+
+[node name="FireballAnimation" type="Node2D" unique_id=41069123 node_paths=PackedStringArray("animation")]
+script = ExtResource("1_o7xb7")
+animation = NodePath("AnimatedSprite2D")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1981252015]
+z_index = 5
+position = Vector2(0, -25)
+scale = Vector2(0.6, 0.6)
+sprite_frames = SubResource("SpriteFrames_ab2ii")
+frame = 1
+frame_progress = 0.5561176
+
+[connection signal="animation_looped" from="AnimatedSprite2D" to="." method="OnAnimationFinish"]

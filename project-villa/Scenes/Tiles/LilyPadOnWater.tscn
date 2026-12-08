@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bolhcke1ay52y"]
+
+[ext_resource type="Texture2D" uid="uid://bmf7k4srlmmek" path="res://Graphics/Tiles/water_final_lilypad_frame_1.png" id="1_sae3t"]
+[ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_okcby"]
+[ext_resource type="Texture2D" uid="uid://cism6fe2wh8g2" path="res://Graphics/Tiles/tile_border_blue.png" id="3_l5cvm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
+size = Vector2(126, 128)
+
+[node name="LilyPad" type="Node2D" unique_id=510889725]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=229245507]
+texture = ExtResource("1_sae3t")
+
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=850750638 node_paths=PackedStringArray("graphics")]
+script = ExtResource("2_okcby")
+graphics = NodePath("..")
+tileType = "water"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1487479412]
+shape = SubResource("RectangleShape2D_ab2ii")
+
+[node name="TileBasicBorder" type="Sprite2D" parent="Sprite2D" unique_id=2045391325]
+texture = ExtResource("3_l5cvm")
+
+[connection signal="mouse_entered" from="Sprite2D/Area2D" to="Sprite2D/Area2D" method="OnMouseEntered"]
+[connection signal="mouse_exited" from="Sprite2D/Area2D" to="Sprite2D/Area2D" method="OnMouseExited"]
