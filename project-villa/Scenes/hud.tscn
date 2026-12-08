@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://cdc2m4h6mxbnq" path="res://Sound_effects/menu_selection.ogg" id="9_5ep0j"]
 [ext_resource type="Script" uid="uid://xbixrw6saxkf" path="res://Scripts/UiSound.cs" id="10_4f5kr"]
 [ext_resource type="Theme" uid="uid://dyj55fj53ka1a" path="res://UITheme.tres" id="11_4f5kr"]
+[ext_resource type="Texture2D" uid="uid://b65re3dvs5qh7" path="res://Graphics/HUD/text_info_box.png" id="11_piegi"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gqxqw"]
 bg_color = Color(0.6, 0.6, 0.6, 0.39215687)
@@ -23,18 +24,6 @@ expand_margin_top = 4.0
 expand_margin_right = 10.0
 expand_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ep0j"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-bg_color = Color(0.913628, 0.73333484, 0.60838586, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
 [node name="HUD" type="CanvasLayer" unique_id=324807081 node_paths=PackedStringArray("PauseButton", "ShopButton", "PassTurnButton", "TimeOfDay", "DeckLabel", "ResourcesLabel", "CardMessageLabel", "tutorialPanel", "tutorialLabel")]
 process_mode = 3
 script = ExtResource("1_hud")
@@ -45,8 +34,8 @@ TimeOfDay = NodePath("HBoxContainer2/TimeOfDay")
 DeckLabel = NodePath("HBoxContainer/Stats/HBoxContainer/deck")
 ResourcesLabel = NodePath("resources")
 CardMessageLabel = NodePath("CardMessage")
-tutorialPanel = NodePath("Tutorial")
-tutorialLabel = NodePath("Tutorial/TutorialText")
+tutorialPanel = NodePath("TextInfoBox")
+tutorialLabel = NodePath("TextInfoBox/TutorialText")
 
 [node name="CardSystem" type="Node" parent="." unique_id=1991182741]
 
@@ -196,23 +185,20 @@ text = "Pass Turn"
 layout_mode = 2
 text = "Time Of Day: Dusk"
 
-[node name="Tutorial" type="Panel" parent="." unique_id=1508290944]
-offset_left = 30.0
-offset_top = 731.0
-offset_right = 618.0
-offset_bottom = 1054.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_5ep0j")
+[node name="TextInfoBox" type="Sprite2D" parent="." unique_id=1534776521]
+position = Vector2(326, 951)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("11_piegi")
 
-[node name="TutorialText" type="Label" parent="Tutorial" unique_id=532780817]
-layout_mode = 0
-offset_left = 17.0
-offset_top = 17.0
-offset_right = 568.0
-offset_bottom = 310.0
+[node name="TutorialText" type="Label" parent="TextInfoBox" unique_id=532780817]
+offset_left = -697.1429
+offset_top = -177.14287
+offset_right = 719.99994
+offset_bottom = 125.71431
 theme = ExtResource("11_4f5kr")
 theme_override_colors/font_color = Color(0.23263052, 4.9803293e-05, 0.24358255, 1)
 theme_override_colors/font_shadow_color = Color(0.086104214, 0.086104214, 0.086104214, 0.22900002)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 70
 text = "This is the tutorial box. 
 It will tell you all sorts of things. "
 autowrap_mode = 3
