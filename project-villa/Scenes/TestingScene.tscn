@@ -26,7 +26,6 @@
 [ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="22_g2sj5"]
 [ext_resource type="PackedScene" uid="uid://b4geymu6w74eb" path="res://Scenes/Tilesets/LilyPadWater1Tileset.tscn" id="24_q2jv6"]
 [ext_resource type="PackedScene" uid="uid://dollem8dkjdkk" path="res://Scenes/Tilesets/LilyPadWater2Tileset.tscn" id="25_bwj5l"]
-[ext_resource type="PackedScene" uid="uid://c5txfi3s5sdg1" path="res://Scenes/Spells/FireballAnimation.tscn" id="25_wno5y"]
 [ext_resource type="PackedScene" uid="uid://d0w0tg7c7kmd3" path="res://Scenes/Tilesets/LilyPadWater3Tileset.tscn" id="26_wno5y"]
 
 [sub_resource type="Resource" id="Resource_q2jv6"]
@@ -1730,10 +1729,6 @@ position = Vector2(-320, -64)
 
 [node name="WoodHarvestable217" parent="WoodHarvestableParent" unique_id=1179625419 instance=ExtResource("19_bwj5l")]
 position = Vector2(704, 960)
-
-[node name="FireballAnimation" parent="." unique_id=41069123 instance=ExtResource("25_wno5y")]
-z_index = 5
-position = Vector2(64, 192)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1494648843]
 environment = SubResource("Environment_ab2ii")

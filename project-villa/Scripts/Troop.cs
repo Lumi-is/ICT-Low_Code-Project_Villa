@@ -9,6 +9,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 {
 	[Export] public string troopType;
 	[Export] public Sprite2D graphics;
+	[Export] public bool canFly;
 
 	public bool[][] viableLocations = new bool[5][];
 	public Vector2 moveStartPos = Vector2.Zero;
@@ -77,11 +78,11 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		} else if(troopType == "bishop")
 		{
 			// Moves like a bishop from chess
-			bool[] row0 = {true, false, false, false, true};
+			bool[] row0 = {false, false, false, false, false};
 			bool[] row1 = {false, true, false, true, false};
 			bool[] row2 = {false, false, startPos, false, false};
 			bool[] row3 = {false, true, false, true, false};
-			bool[] row4 = {true, false, false, false, true};
+			bool[] row4 = {false, false, false, false, false};
 			viableLocations[0] = row0;
 			viableLocations[1] = row1;
 			viableLocations[2] = row2;
@@ -278,7 +279,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		Tile currentTile = WorldManager.GetTileAtWorldPosition(releasePos);
 		//GD.Print(currentTile.Name);
 
-		if(!currentTile.walkable) return false;
+		if(!currentTile.walkable && !canFly) return false;
 		
 		var nearestCellToRelease = WorldManager.GetNearestCell(releasePos);
 		var nearestCellToStart = WorldManager.GetNearestCell(startPos);

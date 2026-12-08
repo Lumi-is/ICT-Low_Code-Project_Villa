@@ -110,7 +110,7 @@ namespace Global
 
 		public static bool IsTileFree(Tile tile)
 		{
-			if (tile == null || !tile.walkable)
+			if (tile == null || !tile.walkable || !tile.ground)
 			{
 				return false;
 			}

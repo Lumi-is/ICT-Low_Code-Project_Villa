@@ -26,6 +26,7 @@ public partial class Harvestable : Placeable, IClickable
 
 	public override void OnDestroy()
 	{
+		WorldManager.harvestableList.Remove(this);
 		ResourceManager.Add(type, amount);
 		base.OnDestroy();
 	}
