@@ -4,6 +4,6 @@
 [ext_resource type="Script" uid="uid://b61ifrtfh0bly" path="res://Scripts/Factory.cs" id="2_7d51m"]
 
 [node name="Building" type="Sprite2D" unique_id=1941866764]
-scale = Vector2(0.25, 0.25)
+scale = Vector2(0.16, 0.16)
 texture = ExtResource("1_tevmr")
 script = ExtResource("2_7d51m")

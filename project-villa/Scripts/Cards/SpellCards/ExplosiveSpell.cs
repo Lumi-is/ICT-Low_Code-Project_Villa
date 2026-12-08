@@ -19,6 +19,8 @@ public partial class ExplosiveSpell : Card
             Node node = WorldManager.placeableDict[nearestCell];
             Building building = (Building)node;
 
+            if(building is TownCentreBuilding || building is EnemyTownCentre) return false;
+
             WorldManager.placeableDict[nearestCell] = null;
 
             building.Destruct();

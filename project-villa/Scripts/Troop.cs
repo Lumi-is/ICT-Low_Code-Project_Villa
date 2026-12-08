@@ -210,7 +210,6 @@ public partial class Troop : Placeable, IClickable, IDraggable
 			GD.Print("This many Y tiles to nearest "+WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).Y);
 			if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.harvestableSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.harvestableSearchRange.Y) 
 			{
-				GD.Print("AAAAAAAAAAa");
 				return nearestHarvestable;
 			}
 		}

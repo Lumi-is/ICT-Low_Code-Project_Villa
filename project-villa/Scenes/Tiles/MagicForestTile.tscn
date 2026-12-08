@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dklchjjjoeqee" path="res://Graphics/Tiles/full_magical_forest_tile.png" id="1_5duuo"]
 [ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_5duuo"]
-[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/Tiles/tile_basic_border.png" id="3_5duuo"]
+[ext_resource type="Texture2D" uid="uid://dhc1ys4nj317" path="res://Graphics/Tiles/tile_border_cyan.png" id="3_5duuo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
 size = Vector2(126, 128)
