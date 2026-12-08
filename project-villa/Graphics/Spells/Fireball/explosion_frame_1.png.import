@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byxkficbekf5t"
-path="res://.godot/imported/water_lilypad_tile_2_frame_2.png-aa92b72cd543c1bb79c3465c2efdb5a3.ctex"
+uid="uid://cpeqbni7b68wk"
+path="res://.godot/imported/explosion_frame_1.png-9f21f96d11d1d1f97a5e60f48e407654.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Graphics/Tiles/water_lilypad_tile_2_frame_2.png"
-dest_files=["res://.godot/imported/water_lilypad_tile_2_frame_2.png-aa92b72cd543c1bb79c3465c2efdb5a3.ctex"]
+source_file="res://Graphics/Spells/Fireball/explosion_frame_1.png"
+dest_files=["res://.godot/imported/explosion_frame_1.png-9f21f96d11d1d1f97a5e60f48e407654.ctex"]
 
 [params]
 

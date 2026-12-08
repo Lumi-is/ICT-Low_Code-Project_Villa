@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://ca6ex85635oe4" path="res://Scripts/EnemyTownCentre.cs" id="2_o8f5q"]
 
 [node name="Building" type="Sprite2D" unique_id=1941866764]
+z_index = 6
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_o8f5q")
 script = ExtResource("2_o8f5q")

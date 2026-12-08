@@ -19,10 +19,15 @@
 [ext_resource type="PackedScene" uid="uid://e3gp787ihftm" path="res://Scenes/Enemies/BaseEnemy.tscn" id="18_bfoy2"]
 [ext_resource type="PackedScene" uid="uid://cji5r0e16h34c" path="res://Scenes/Tilesets/WaterForestCornerBottomLeft.tscn" id="18_g3j8d"]
 [ext_resource type="PackedScene" uid="uid://3yvl84nwt8oe" path="res://Scenes/Tilesets/MagicToForestCornerBottomRight.tscn" id="18_s6h4c"]
+[ext_resource type="PackedScene" uid="uid://bibl2lf8a8ax7" path="res://Scenes/Harvestables/magicWoodHarvestable.tscn" id="19_bwj5l"]
 [ext_resource type="PackedScene" uid="uid://bvu4437gj2b5v" path="res://Scenes/Tilesets/FieldToForestCornerTopLeft.tscn" id="19_n7e1r"]
 [ext_resource type="Script" uid="uid://c4csssh6ee8g" path="res://CardSystem/Card.cs" id="20_46lu0"]
 [ext_resource type="Script" uid="uid://d0ae25o8vdvxw" path="res://Scripts/Cards/BuildCard.cs" id="21_uh4ah"]
 [ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="22_g2sj5"]
+[ext_resource type="PackedScene" uid="uid://b4geymu6w74eb" path="res://Scenes/Tilesets/LilyPadWater1Tileset.tscn" id="24_q2jv6"]
+[ext_resource type="PackedScene" uid="uid://dollem8dkjdkk" path="res://Scenes/Tilesets/LilyPadWater2Tileset.tscn" id="25_bwj5l"]
+[ext_resource type="PackedScene" uid="uid://c5txfi3s5sdg1" path="res://Scenes/Spells/FireballAnimation.tscn" id="25_wno5y"]
+[ext_resource type="PackedScene" uid="uid://d0w0tg7c7kmd3" path="res://Scenes/Tilesets/LilyPadWater3Tileset.tscn" id="26_wno5y"]
 
 [sub_resource type="Resource" id="Resource_q2jv6"]
 script = ExtResource("21_uh4ah")
@@ -94,6 +99,7 @@ position_smoothing_enabled = true
 speed = 10.0
 
 [node name="HUD" parent="." unique_id=1748293055 instance=ExtResource("2_hud")]
+visible = false
 
 [node name="GameEndScreen" parent="." unique_id=1475302117 instance=ExtResource("5_g3j8d")]
 
@@ -113,15 +119,6 @@ position = Vector2(-576, 64)
 
 [node name="MagiForestTileset8" parent="GlobalTileParent" unique_id=1114958432 instance=ExtResource("8_y1la5")]
 position = Vector2(64, 704)
-
-[node name="ForestTileset" parent="GlobalTileParent" unique_id=668044644 instance=ExtResource("16_vymqe")]
-position = Vector2(-832, -832)
-
-[node name="ForestTileset2" parent="GlobalTileParent" unique_id=1554442968 instance=ExtResource("16_vymqe")]
-position = Vector2(-192, -832)
-
-[node name="ForestTileset3" parent="GlobalTileParent" unique_id=958531181 instance=ExtResource("16_vymqe")]
-position = Vector2(448, -832)
 
 [node name="FieldTileset" parent="GlobalTileParent" unique_id=279897105 instance=ExtResource("12_imgje")]
 position = Vector2(-576, -1216)
@@ -1078,7 +1075,7 @@ stoneAmount = 20
 magicAmount = 20
 foodAmount = 20
 cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y"), SubResource("Resource_nurho")])
-troopSearchRange = Vector2i(5, 5)
+townCentreSearchRange = Vector2i(5, 5)
 harvestableSearchRange = Vector2i(6, 6)
 
 [node name="WoodHarvestableParent" type="Node" parent="." unique_id=44082173]
@@ -1154,9 +1151,6 @@ position = Vector2(1472, 320)
 
 [node name="WoodHarvestable187" parent="WoodHarvestableParent" unique_id=1564722517 instance=ExtResource("15_vymqe")]
 position = Vector2(1216, 64)
-
-[node name="WoodHarvestable188" parent="WoodHarvestableParent" unique_id=2004764038 instance=ExtResource("15_vymqe")]
-position = Vector2(1088, 448)
 
 [node name="WoodHarvestable189" parent="WoodHarvestableParent" unique_id=1407030365 instance=ExtResource("15_vymqe")]
 position = Vector2(1472, 704)
@@ -1355,33 +1349,6 @@ position = Vector2(-448, 2112)
 
 [node name="WoodHarvestable45" parent="WoodHarvestableParent" unique_id=2015848675 instance=ExtResource("15_vymqe")]
 position = Vector2(-448, 1088)
-
-[node name="WoodHarvestable46" parent="WoodHarvestableParent" unique_id=2088105787 instance=ExtResource("15_vymqe")]
-position = Vector2(-320, 704)
-
-[node name="WoodHarvestable47" parent="WoodHarvestableParent" unique_id=731548696 instance=ExtResource("15_vymqe")]
-position = Vector2(320, 576)
-
-[node name="WoodHarvestable48" parent="WoodHarvestableParent" unique_id=1105585272 instance=ExtResource("15_vymqe")]
-position = Vector2(832, 192)
-
-[node name="WoodHarvestable49" parent="WoodHarvestableParent" unique_id=1258052960 instance=ExtResource("15_vymqe")]
-position = Vector2(-704, 192)
-
-[node name="WoodHarvestable50" parent="WoodHarvestableParent" unique_id=238437658 instance=ExtResource("15_vymqe")]
-position = Vector2(-320, 320)
-
-[node name="WoodHarvestable51" parent="WoodHarvestableParent" unique_id=531066563 instance=ExtResource("15_vymqe")]
-position = Vector2(576, -64)
-
-[node name="WoodHarvestable52" parent="WoodHarvestableParent" unique_id=1827912283 instance=ExtResource("15_vymqe")]
-position = Vector2(704, 448)
-
-[node name="WoodHarvestable53" parent="WoodHarvestableParent" unique_id=184938510 instance=ExtResource("15_vymqe")]
-position = Vector2(-960, -192)
-
-[node name="WoodHarvestable54" parent="WoodHarvestableParent" unique_id=2130393711 instance=ExtResource("15_vymqe")]
-position = Vector2(64, 960)
 
 [node name="WoodHarvestable55" parent="WoodHarvestableParent" unique_id=397171263 instance=ExtResource("15_vymqe")]
 position = Vector2(-1216, -1984)
@@ -1710,8 +1677,102 @@ position = Vector2(-1344, -2880)
 [node name="WoodHarvestable163" parent="WoodHarvestableParent" unique_id=1397870147 instance=ExtResource("15_vymqe")]
 position = Vector2(960, -3136)
 
-[node name="WoodHarvestable210" parent="WoodHarvestableParent" unique_id=2098830247 instance=ExtResource("15_vymqe")]
+[node name="WoodHarvestable210" parent="WoodHarvestableParent" unique_id=571308624 instance=ExtResource("15_vymqe")]
 position = Vector2(-1856, 832)
+
+[node name="WoodHarvestable46" parent="WoodHarvestableParent" unique_id=2098830247 instance=ExtResource("19_bwj5l")]
+position = Vector2(-320, 960)
+
+[node name="WoodHarvestable47" parent="WoodHarvestableParent" unique_id=1902816445 instance=ExtResource("19_bwj5l")]
+position = Vector2(-192, 704)
+
+[node name="WoodHarvestable48" parent="WoodHarvestableParent" unique_id=28547918 instance=ExtResource("19_bwj5l")]
+position = Vector2(64, 960)
+
+[node name="WoodHarvestable49" parent="WoodHarvestableParent" unique_id=292495456 instance=ExtResource("19_bwj5l")]
+position = Vector2(192, 832)
+
+[node name="WoodHarvestable50" parent="WoodHarvestableParent" unique_id=1561941594 instance=ExtResource("19_bwj5l")]
+position = Vector2(320, 704)
+
+[node name="WoodHarvestable51" parent="WoodHarvestableParent" unique_id=720635128 instance=ExtResource("19_bwj5l")]
+position = Vector2(320, 832)
+
+[node name="WoodHarvestable52" parent="WoodHarvestableParent" unique_id=1706373831 instance=ExtResource("19_bwj5l")]
+position = Vector2(576, 576)
+
+[node name="WoodHarvestable53" parent="WoodHarvestableParent" unique_id=1613551935 instance=ExtResource("19_bwj5l")]
+position = Vector2(448, 320)
+
+[node name="WoodHarvestable54" parent="WoodHarvestableParent" unique_id=818214969 instance=ExtResource("19_bwj5l")]
+position = Vector2(832, 448)
+
+[node name="WoodHarvestable188" parent="WoodHarvestableParent" unique_id=1194842561 instance=ExtResource("19_bwj5l")]
+position = Vector2(704, 192)
+
+[node name="WoodHarvestable211" parent="WoodHarvestableParent" unique_id=1122345605 instance=ExtResource("19_bwj5l")]
+position = Vector2(960, 192)
+
+[node name="WoodHarvestable212" parent="WoodHarvestableParent" unique_id=487109215 instance=ExtResource("19_bwj5l")]
+position = Vector2(832, -64)
+
+[node name="WoodHarvestable213" parent="WoodHarvestableParent" unique_id=1783988103 instance=ExtResource("19_bwj5l")]
+position = Vector2(960, -192)
+
+[node name="WoodHarvestable214" parent="WoodHarvestableParent" unique_id=1375576115 instance=ExtResource("19_bwj5l")]
+position = Vector2(1088, -64)
+
+[node name="WoodHarvestable215" parent="WoodHarvestableParent" unique_id=32758473 instance=ExtResource("19_bwj5l")]
+position = Vector2(448, -64)
+
+[node name="WoodHarvestable216" parent="WoodHarvestableParent" unique_id=1580245988 instance=ExtResource("19_bwj5l")]
+position = Vector2(-320, -64)
+
+[node name="WoodHarvestable217" parent="WoodHarvestableParent" unique_id=1179625419 instance=ExtResource("19_bwj5l")]
+position = Vector2(704, 960)
+
+[node name="FireballAnimation" parent="." unique_id=41069123 instance=ExtResource("25_wno5y")]
+z_index = 5
+position = Vector2(64, 192)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1494648843]
 environment = SubResource("Environment_ab2ii")
+
+[node name="ForestTileset" parent="." unique_id=745986582 instance=ExtResource("24_q2jv6")]
+position = Vector2(448, -832)
+
+[node name="ForestTileset2" parent="." unique_id=4424260 instance=ExtResource("25_bwj5l")]
+position = Vector2(-192, -832)
+
+[node name="ForestTileset3" parent="." unique_id=2069967950 instance=ExtResource("26_wno5y")]
+position = Vector2(-832, -832)
+
+[node name="WoodHarvestable" parent="." unique_id=716456751 instance=ExtResource("19_bwj5l")]
+position = Vector2(-448, 704)
+
+[node name="WoodHarvestable2" parent="." unique_id=170544907 instance=ExtResource("19_bwj5l")]
+position = Vector2(-704, 448)
+
+[node name="WoodHarvestable3" parent="." unique_id=199242542 instance=ExtResource("19_bwj5l")]
+position = Vector2(-576, 320)
+
+[node name="WoodHarvestable4" parent="." unique_id=372552113 instance=ExtResource("19_bwj5l")]
+position = Vector2(-832, 192)
+
+[node name="WoodHarvestable5" parent="." unique_id=587420668 instance=ExtResource("19_bwj5l")]
+position = Vector2(-704, 64)
+
+[node name="WoodHarvestable6" parent="." unique_id=916376962 instance=ExtResource("19_bwj5l")]
+position = Vector2(-576, 192)
+
+[node name="WoodHarvestable7" parent="." unique_id=1431564642 instance=ExtResource("19_bwj5l")]
+position = Vector2(-448, 448)
+
+[node name="WoodHarvestable8" parent="." unique_id=1119239600 instance=ExtResource("19_bwj5l")]
+position = Vector2(-576, 576)
+
+[node name="WoodHarvestable9" parent="." unique_id=124500977 instance=ExtResource("19_bwj5l")]
+position = Vector2(-576, 832)
+
+[node name="WoodHarvestable10" parent="." unique_id=785727313 instance=ExtResource("19_bwj5l")]
+position = Vector2(-576, -192)

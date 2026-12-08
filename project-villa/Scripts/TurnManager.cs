@@ -124,7 +124,7 @@ public partial class TurnManager : Node
 			case "playerActionPhase":
 				MainCamera.instance.SetTarget(Vector2.Zero);
 				// What to do
-				Hud.instance.SetTimeOfDayLabel("Midnight");
+				Hud.instance.SetTimeOfDayLabel("It's your turn.");
 
 				canvasModulate.Color = canvasModulate.Color.Lerp(midNightColor, (float)delta);
 
