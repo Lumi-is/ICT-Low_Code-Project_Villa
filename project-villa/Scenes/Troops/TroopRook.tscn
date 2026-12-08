@@ -17,6 +17,7 @@ troopType = "rook"
 graphics = NodePath("Sprite2D")
 canTurn = true
 textures = Array[Texture2D]([ExtResource("2_knbg2"), ExtResource("2_bivv0"), ExtResource("4_wsnq5"), ExtResource("5_awe60")])
+tutorialText = "Your main ground units. They can move a maximum of 2 tiles per turn, either vertically or horizontally. “We will not let them destroy our forest!”"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4

@@ -13,7 +13,7 @@ z_index = 2
 script = ExtResource("1_qcfsc")
 graphics = NodePath("Sprite2D")
 owner = NodePath(".")
-tutorialText = "This is the Town Centre, the origin of all the witches' magic. Protect it at all costs."
+tutorialText = "This is the Town Centre, the origin of all the witches' magic.Protect it at all costs. \"Don't be shy young one! Join us, for this night is a special one.\""
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1184878306]
 z_index = 2
