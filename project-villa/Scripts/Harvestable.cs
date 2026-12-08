@@ -37,12 +37,17 @@ public partial class Harvestable : Placeable, IClickable
 
 	public void Highlight()
 	{
-		
+		if(OptionsMenu.tutorialsOnOff)
+		{
+			Hud.instance.tutorialLabel.Text = tutorialText;
+			Hud.instance.tutorialPanel.Show();
+		}
 	}
 
 	public void Reset()
 	{
-		
+		Hud.instance.tutorialLabel.Text = "";
+		Hud.instance.tutorialPanel.Hide();
 	}
 
 	public void OnClickEvent()

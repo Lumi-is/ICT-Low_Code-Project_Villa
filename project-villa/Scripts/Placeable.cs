@@ -6,6 +6,8 @@ public partial class Placeable : Node2D
 {
 	[Export] public Node2D owner;
 
+	[Export] public string tutorialText;
+
 	public virtual void Destruct()
 	{
 		OnDestroy();

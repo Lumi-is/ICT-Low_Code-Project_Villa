@@ -45,12 +45,17 @@ public partial class Troop : Placeable, IClickable, IDraggable
 
 	public void Highlight()
 	{
-		
+		if(OptionsMenu.tutorialsOnOff)
+		{
+			Hud.instance.tutorialLabel.Text = tutorialText;
+			Hud.instance.tutorialPanel.Show();
+		}
 	}
 
 	public void Reset()
 	{
-		
+		Hud.instance.tutorialLabel.Text = "";
+		Hud.instance.tutorialPanel.Hide();
 	}
 	public override void _Ready()
 	{	
@@ -204,10 +209,8 @@ public partial class Troop : Placeable, IClickable, IDraggable
 			} 
 		}
 
-		if(nearestHarvestable != null)
+		if(nearestHarvestable != null && troopType != "bishop")
 		{
-			GD.Print("This many X tiles to nearest "+WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).X);
-			GD.Print("This many Y tiles to nearest "+WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).Y);
 			if(WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).X < owner.harvestableSearchRange.X && WorldManager.GetDistanceAsCellAmount(WorldManager.GetNearestCell(nearestHarvestable.Position),WorldManager.GetNearestCell(GlobalPosition)).Y < owner.harvestableSearchRange.Y) 
 			{
 				return nearestHarvestable;
@@ -215,7 +218,7 @@ public partial class Troop : Placeable, IClickable, IDraggable
 		}
 
 		//Else		
-		objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(-1, 2)*3);
+		objective.GlobalPosition = GlobalPosition + new Vector2(WorldManager.tileSize * r.Next(-1, 2)*3, WorldManager.tileSize * r.Next(0, 2)*3);
 		return objective;
 	}
 

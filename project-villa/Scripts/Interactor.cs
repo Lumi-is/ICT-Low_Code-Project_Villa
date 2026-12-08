@@ -130,7 +130,7 @@ public partial class Interactor : Node2D
 			cDraggable = null;
 		}
 
-		if (colliders.Count == 1 && colliders[0] is IClickable clickable && cDraggable == null)
+		if (colliders.Count >= 1 && colliders[0] is IClickable clickable && cDraggable == null)
 		{
 			cClickable = clickable;
 

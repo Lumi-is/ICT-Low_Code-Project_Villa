@@ -2,6 +2,7 @@ using Godot;
 
 public partial class OptionsMenu : CanvasLayer
 {
+	public static bool tutorialsOnOff = true;
 	[Signal]
 	public delegate void ClosedEventHandler();
 
@@ -10,12 +11,14 @@ public partial class OptionsMenu : CanvasLayer
 	[Export] private OptionButton _resolutionOption;
 	[Export] private Button _creditsButton;
 	[Export] private Button _backButton;
+	[Export] private OptionButton tutorialsOption;
 
 	private static readonly Vector2I[] _resolutions =
 	{
 		new Vector2I(1280, 720),
 		new Vector2I(1600, 900),
-		new Vector2I(1920, 1080)
+		new Vector2I(1920, 1080),
+		new Vector2I(2560, 1440)
 	};
 
 	[Export(PropertyHint.File, "*.tscn")]
@@ -40,11 +43,17 @@ public partial class OptionsMenu : CanvasLayer
 		_resolutionOption.AddItem("1280 x 720");
 		_resolutionOption.AddItem("1600 x 900");
 		_resolutionOption.AddItem("1920 x 1080");
+		_resolutionOption.AddItem("2560 x 1440");
 		_resolutionOption.Selected = 2;
+
+		tutorialsOption.Clear();
+		tutorialsOption.AddItem("On");
+		tutorialsOption.AddItem("Off");
 
 		_sfxSlider.ValueChanged += OnSfxVolumeChanged;
 		_windowModeOption.ItemSelected += OnWindowModeSelected;
 		_resolutionOption.ItemSelected += OnResolutionSelected;
+		tutorialsOption.ItemSelected += OnTutorialOptionSelected;
 		_creditsButton.Pressed += OnCreditsPressed;
 		_backButton.Pressed += OnBackPressed;
 
@@ -89,6 +98,22 @@ public partial class OptionsMenu : CanvasLayer
 		}
 
 		ApplyWindowSize(_resolutions[index]);
+	}
+
+	private void OnTutorialOptionSelected(long index)
+	{
+		if(index < 0 || index >= 2)
+		{
+			return;
+		}
+
+		if(index == 0)
+		{
+			tutorialsOnOff = true;
+		} else
+		{
+			tutorialsOnOff = false;
+		}
 	}
 
 	private void ApplySelectedResolution()
