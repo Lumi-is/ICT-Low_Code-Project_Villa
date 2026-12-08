@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bock2lbqv06xs" path="res://Scenes/Tiles/MagicForestTile.tscn" id="1_ht2d1"]
 [ext_resource type="PackedScene" uid="uid://ybwho02bfq17" path="res://Scenes/Tiles/ForestTile.tscn" id="2_el5mn"]
+[ext_resource type="PackedScene" uid="uid://dg1i27mon7m44" path="res://Scenes/Tiles/TransitionTileTopMagicBotForestIncline.tscn" id="3_el5mn"]
 
 [node name="MagicToForestCornerBottomRight" type="Node2D" unique_id=232258043]
 
@@ -19,9 +20,6 @@ position = Vector2(128, 0)
 [node name="MagicForestTile5" parent="." unique_id=748464912 instance=ExtResource("1_ht2d1")]
 position = Vector2(-128, 0)
 
-[node name="ForestTile" parent="." unique_id=79412513 instance=ExtResource("2_el5mn")]
-position = Vector2(128, 128)
-
 [node name="ForestTile2" parent="." unique_id=939299838 instance=ExtResource("2_el5mn")]
 position = Vector2(256, 256)
 
@@ -37,17 +35,11 @@ position = Vector2(0, 256)
 [node name="ForestTile6" parent="." unique_id=1161641059 instance=ExtResource("2_el5mn")]
 position = Vector2(-128, 256)
 
-[node name="ForestTile7" parent="." unique_id=1161480131 instance=ExtResource("2_el5mn")]
-position = Vector2(-256, 256)
-
 [node name="ForestTile8" parent="." unique_id=2048137345 instance=ExtResource("2_el5mn")]
 position = Vector2(256, 0)
 
 [node name="ForestTile9" parent="." unique_id=1852997838 instance=ExtResource("2_el5mn")]
 position = Vector2(256, -128)
-
-[node name="ForestTile10" parent="." unique_id=1346689984 instance=ExtResource("2_el5mn")]
-position = Vector2(256, -256)
 
 [node name="MagicForestTile6" parent="." unique_id=1559733434 instance=ExtResource("1_ht2d1")]
 position = Vector2(-128, 128)
@@ -78,3 +70,12 @@ position = Vector2(-128, -256)
 
 [node name="MagicForestTile15" parent="." unique_id=1519942039 instance=ExtResource("1_ht2d1")]
 position = Vector2(-256, -256)
+
+[node name="ForestTile" parent="." unique_id=1944857642 instance=ExtResource("3_el5mn")]
+position = Vector2(128, 128)
+
+[node name="ForestTile7" parent="." unique_id=1877752265 instance=ExtResource("3_el5mn")]
+position = Vector2(-256, 256)
+
+[node name="ForestTile10" parent="." unique_id=1150870187 instance=ExtResource("3_el5mn")]
+position = Vector2(256, -256)

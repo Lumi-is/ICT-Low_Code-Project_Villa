@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ybwho02bfq17" path="res://Scenes/Tiles/ForestTile.tscn" id="1_ekgyy"]
 [ext_resource type="PackedScene" uid="uid://dg8b64fwyyssm" path="res://Scenes/Tiles/WaterTile.tscn" id="2_jgdlu"]
+[ext_resource type="PackedScene" uid="uid://1bipchhup1vq" path="res://Scenes/Tiles/TransitionTileTopWaterBotForestIncline.tscn" id="3_jgdlu"]
 
 [node name="WaterForestCornerTopLeft" type="Node2D" unique_id=186559254]
 
@@ -27,9 +28,6 @@ position = Vector2(-128, 128)
 
 [node name="ForestTile8" parent="." unique_id=1718184046 instance=ExtResource("1_ekgyy")]
 position = Vector2(128, -128)
-
-[node name="WaterTile" parent="." unique_id=439938176 instance=ExtResource("2_jgdlu")]
-position = Vector2(-128, -128)
 
 [node name="WaterTile2" parent="." unique_id=1731535624 instance=ExtResource("2_jgdlu")]
 position = Vector2(-256, -256)
@@ -73,8 +71,11 @@ position = Vector2(-128, 256)
 [node name="ForestTile15" parent="." unique_id=1187500811 instance=ExtResource("1_ekgyy")]
 position = Vector2(256, 256)
 
-[node name="WaterTile9" parent="." unique_id=455680423 instance=ExtResource("2_jgdlu")]
+[node name="ForestTile16" parent="." unique_id=772942819 instance=ExtResource("3_jgdlu")]
+position = Vector2(-128, -128)
+
+[node name="ForestTile17" parent="." unique_id=1466577725 instance=ExtResource("3_jgdlu")]
 position = Vector2(-256, 256)
 
-[node name="WaterTile10" parent="." unique_id=555890758 instance=ExtResource("2_jgdlu")]
+[node name="ForestTile18" parent="." unique_id=943659782 instance=ExtResource("3_jgdlu")]
 position = Vector2(256, -256)

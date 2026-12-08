@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bock2lbqv06xs" path="res://Scenes/Tiles/MagicForestTile.tscn" id="1_erjbk"]
 [ext_resource type="PackedScene" uid="uid://ybwho02bfq17" path="res://Scenes/Tiles/ForestTile.tscn" id="2_iefjd"]
+[ext_resource type="PackedScene" uid="uid://cou3sthhvy2ke" path="res://Scenes/Tiles/TransitionTileTopForestBotMagicDecline.tscn" id="3_276mm"]
 
 [node name="MagicToForestCorner" type="Node2D" unique_id=183700287]
 
@@ -21,12 +22,6 @@ position = Vector2(256, 0)
 
 [node name="ForestTile5" parent="." unique_id=200101046 instance=ExtResource("2_iefjd")]
 position = Vector2(256, 128)
-
-[node name="ForestTile6" parent="." unique_id=165269999 instance=ExtResource("2_iefjd")]
-position = Vector2(256, 256)
-
-[node name="ForestTile7" parent="." unique_id=996844742 instance=ExtResource("2_iefjd")]
-position = Vector2(128, -128)
 
 [node name="ForestTile8" parent="." unique_id=2082597861 instance=ExtResource("2_iefjd")]
 position = Vector2(0, -256)
@@ -55,9 +50,6 @@ position = Vector2(0, 128)
 [node name="MagicForestTile8" parent="." unique_id=848658490 instance=ExtResource("1_erjbk")]
 position = Vector2(-128, 128)
 
-[node name="ForestTile10" parent="." unique_id=1179141708 instance=ExtResource("2_iefjd")]
-position = Vector2(-256, -256)
-
 [node name="MagicForestTile9" parent="." unique_id=157773200 instance=ExtResource("1_erjbk")]
 position = Vector2(-256, -128)
 
@@ -78,3 +70,12 @@ position = Vector2(-128, 256)
 
 [node name="MagicForestTile15" parent="." unique_id=1028287223 instance=ExtResource("1_erjbk")]
 position = Vector2(-256, 256)
+
+[node name="ForestTile6" parent="." unique_id=1328915480 instance=ExtResource("3_276mm")]
+position = Vector2(128, -128)
+
+[node name="ForestTile7" parent="." unique_id=762961350 instance=ExtResource("3_276mm")]
+position = Vector2(256, 256)
+
+[node name="ForestTile10" parent="." unique_id=13306451 instance=ExtResource("3_276mm")]
+position = Vector2(-256, -256)

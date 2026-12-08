@@ -15,7 +15,6 @@ public partial class CardView : Control
 	private Label _foodCost;
 	private Label _description;
 	private Label _category;
-	private ColorRect _icon;
 	private PanelContainer _panel;
 	private StyleBoxFlat _style;
 
@@ -28,7 +27,6 @@ public partial class CardView : Control
 		_foodCost = GetNode<Label>("%FoodNumber");
 		_description = GetNode<Label>("%Description");
 		_category = GetNode<Label>("%Category");
-		_icon = GetNode<ColorRect>("%IconPanel");
 		_panel = GetNode<PanelContainer>("%Panel");
 
 		_style = new StyleBoxFlat
@@ -155,7 +153,7 @@ public partial class CardView : Control
 		_description.Text = Card.Description;
 		_category.Text = Card.Category.ToUpper();
 		_style.BorderColor = Card.AccentColor;
-		_icon.Color = Card.AccentColor.Darkened(0.65f);
+		_style.BgColor = Card.AccentColor.Darkened(0.15f);
 	}
 
 	private static void SetCostLabel(Label label, int amount, Color accent)
@@ -164,7 +162,7 @@ public partial class CardView : Control
 
 		if (amount > 0)
 		{
-			label.AddThemeColorOverride("font_color", accent.Lightened(0.3f));
+			label.AddThemeColorOverride("font_color", accent.Darkened(1.0f));
 		}
 	}
 }

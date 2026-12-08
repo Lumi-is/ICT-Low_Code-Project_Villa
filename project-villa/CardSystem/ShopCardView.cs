@@ -17,7 +17,6 @@ public partial class ShopCardView : Control
 	private Label _description;
 	private Label _category;
 	private Label _price;
-	private ColorRect _icon;
 	private Button _buyButton;
 	private PanelContainer _panel;
 	private StyleBoxFlat _style;
@@ -32,7 +31,6 @@ public partial class ShopCardView : Control
 		_description = GetNode<Label>("%Description");
 		_category = GetNode<Label>("%Category");
 		_price = GetNode<Label>("%Price");
-		_icon = GetNode<ColorRect>("%IconPanel");
 		_buyButton = GetNode<Button>("%BuyButton");
 		_panel = GetNode<PanelContainer>("%Panel");
 
@@ -89,7 +87,7 @@ public partial class ShopCardView : Control
 		_category.Text = Card.Category.ToUpper();
 		_price.Text = Card.ShopPrice <= 0 ? "Price: Free" : "Price: " + Card.ShopPrice + " Magic";
 		_style.BorderColor = Card.AccentColor;
-		_icon.Color = Card.AccentColor.Darkened(0.65f);
+		_style.BgColor = Card.AccentColor.Darkened(0.15f);
 	}
 
 	private static void SetCostLabel(Label label, int amount, Color accent)
@@ -98,7 +96,7 @@ public partial class ShopCardView : Control
 
 		if (amount > 0)
 		{
-			label.AddThemeColorOverride("font_color", accent.Lightened(0.3f));
+			label.AddThemeColorOverride("font_color", accent.Darkened(1.0f));
 		}
 	}
 }
