@@ -7,10 +7,11 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_ajpt7"]
 radius = 64.0
 
-[node name="TownCentre" type="Area2D" unique_id=629746736]
+[node name="TownCentre" type="Area2D" unique_id=629746736 node_paths=PackedStringArray("owner")]
 modulate = Color(1.3745651, 1.2442425, 1.3745651, 1)
 z_index = 2
 script = ExtResource("1_qcfsc")
+owner = NodePath(".")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1184878306]
 z_index = 2

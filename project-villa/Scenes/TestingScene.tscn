@@ -20,6 +20,43 @@
 [ext_resource type="PackedScene" uid="uid://cji5r0e16h34c" path="res://Scenes/Tilesets/WaterForestCornerBottomLeft.tscn" id="18_g3j8d"]
 [ext_resource type="PackedScene" uid="uid://3yvl84nwt8oe" path="res://Scenes/Tilesets/MagicToForestCornerBottomRight.tscn" id="18_s6h4c"]
 [ext_resource type="PackedScene" uid="uid://bvu4437gj2b5v" path="res://Scenes/Tilesets/FieldToForestCornerTopLeft.tscn" id="19_n7e1r"]
+[ext_resource type="Script" uid="uid://c4csssh6ee8g" path="res://CardSystem/Card.cs" id="20_46lu0"]
+[ext_resource type="Script" uid="uid://d0ae25o8vdvxw" path="res://Scripts/Cards/BuildCard.cs" id="21_uh4ah"]
+[ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="22_g2sj5"]
+
+[sub_resource type="Resource" id="Resource_q2jv6"]
+script = ExtResource("21_uh4ah")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyHousing.tscn"
+DisplayName = "Enemy Housing"
+WoodCost = 20
+StoneCost = 10
+ShopPrice = 0
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
+
+[sub_resource type="Resource" id="Resource_bwj5l"]
+script = ExtResource("22_g2sj5")
+path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
+DisplayName = "Enemy Rook"
+FoodCost = 30
+ShopPrice = 0
+metadata/_custom_type_script = "uid://bhiwttlhqrw13"
+
+[sub_resource type="Resource" id="Resource_wno5y"]
+script = ExtResource("22_g2sj5")
+path = "res://Scenes/Troops/EnemyTroops/EnemyTroopBishop.tscn"
+DisplayName = "Bishop"
+FoodCost = 30
+ShopPrice = 0
+metadata/_custom_type_script = "uid://bhiwttlhqrw13"
+
+[sub_resource type="Resource" id="Resource_nurho"]
+script = ExtResource("21_uh4ah")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyFactory.tscn"
+DisplayName = "Build Factory"
+WoodCost = 10
+StoneCost = 20
+ShopPrice = 0
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Environment" id="Environment_ab2ii"]
 background_mode = 3
@@ -1032,12 +1069,13 @@ position = Vector2(-576, -1856)
 [node name="FieldToForestCorner" parent="GlobalTileParent" unique_id=870650623 instance=ExtResource("13_05r3a")]
 position = Vector2(704, -1856)
 
-[node name="BaseEnemy" parent="GlobalTileParent" unique_id=1768514008 instance=ExtResource("18_bfoy2")]
+[node name="BaseEnemy" parent="." unique_id=1768514008 instance=ExtResource("18_bfoy2")]
 position = Vector2(64, -1472)
-woodAmount = 100
-stoneAmount = 100
-magicAmount = 100
-foodAmount = 100
+woodAmount = 20
+stoneAmount = 20
+magicAmount = 20
+foodAmount = 20
+cardPool = Array[ExtResource("20_46lu0")]([SubResource("Resource_q2jv6"), SubResource("Resource_bwj5l"), SubResource("Resource_wno5y"), SubResource("Resource_nurho")])
 
 [node name="WoodHarvestableParent" type="Node" parent="." unique_id=44082173]
 
