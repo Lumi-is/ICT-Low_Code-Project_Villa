@@ -12,6 +12,7 @@ priority = 4
 script = ExtResource("1_qdyck")
 troopType = "bishop"
 graphics = NodePath("Sprite2D")
+canFly = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4

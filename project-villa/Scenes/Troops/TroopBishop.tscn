@@ -12,6 +12,7 @@ scale = Vector2(0.25, 0.25)
 script = ExtResource("2_483v5")
 troopType = "bishop"
 graphics = NodePath("Sprite2D")
+canFly = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4

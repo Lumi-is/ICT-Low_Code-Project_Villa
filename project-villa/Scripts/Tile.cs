@@ -7,6 +7,7 @@ public partial class Tile : Node2D, IClickable
 	[Export] public Sprite2D graphics;
 	[Export] public string tileType = "field";
 	[Export] public bool walkable = true;
+	[Export] public bool ground = true;
 	
 	private bool isHighlighted;
 
