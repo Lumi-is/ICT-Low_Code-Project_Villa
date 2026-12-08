@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://lhit70dgmqg2"]
 
-[ext_resource type="Texture2D" uid="uid://dqcvqh8dms8u2" path="res://Graphics/Troops/bishop_dragon_fly_up.png" id="1_87t73"]
 [ext_resource type="Script" uid="uid://b7w5vcjlwkkwk" path="res://Scripts/Troop.cs" id="2_483v5"]
+[ext_resource type="Texture2D" uid="uid://dv6gtyulh50nv" path="res://Graphics/Troops/dragon_fly_up_right.png" id="2_k6axc"]
+[ext_resource type="Texture2D" uid="uid://dqqpqu7wlyq65" path="res://Graphics/Troops/dragon_fly_down_right.png" id="3_l3rh2"]
+[ext_resource type="Texture2D" uid="uid://b30xxtcum1isc" path="res://Graphics/Troops/dragon_fly_down_left.png" id="4_k86q2"]
+[ext_resource type="Texture2D" uid="uid://boa376jn0xu6b" path="res://Graphics/Troops/dragon_fly_up_left.png" id="5_gedgd"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bivv0"]
 radius = 265.08865
@@ -13,10 +16,12 @@ script = ExtResource("2_483v5")
 troopType = "bishop"
 graphics = NodePath("Sprite2D")
 canFly = true
+canTurn = true
+textures = Array[Texture2D]([ExtResource("2_k6axc"), ExtResource("3_l3rh2"), ExtResource("4_k86q2"), ExtResource("5_gedgd")])
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4
-texture = ExtResource("1_87t73")
+texture = ExtResource("2_k6axc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448086846]
 shape = SubResource("CircleShape2D_bivv0")
