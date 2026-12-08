@@ -31,65 +31,80 @@ namespace System.Calculations
 			return new Vector2I(Math.Sign(xPos),Math.Sign(yPos));
 		}
 
-		public static List<Troop> SortList(Vector2 pos, List<Troop> troopList)
+		public static List<Troop> SortList(Vector2 pos, List<Troop> array)
 		{
-			for (int i = 0; i < troopList.Count - 1;)
-			{
-				var current = troopList[i];
-				var next = troopList[i + 1];
+			int length = array.Count;
 
-				if (Distance(next.GlobalPosition, pos) > Distance(current.GlobalPosition, pos))
+			Troop temp = array[0];
+
+			for (int i = 0; i < length; i++)
+			{
+				for (int j = i+1; j < length; j++)
 				{
-					(troopList[i + 1], troopList[i]) = (troopList[i], troopList[i + 1]);
-				}
-				else
-				{
-					i++;
+					if (Distance(array[i].GlobalPosition, pos) > Distance(array[j].GlobalPosition, pos))
+					{
+						temp = array[i];
+
+						array[i] = array[j];
+
+						array[j] = temp;
+					}
 				}
 			}
 
-			return troopList;
+			return array;        
 		}
 
-		public static List<Building> SortList(Vector2 pos, List<Building> buildingList)
+		public static List<Building> SortList(Vector2 pos, List<Building> array)
 		{
-			for (int i = 0; i < buildingList.Count - 1;)
-			{
-				var current = buildingList[i];
-				var next = buildingList[i + 1];
+			int length = array.Count;
 
-				if (Distance(next.GlobalPosition, pos) > Distance(current.GlobalPosition, pos))
+			Building temp = array[0];
+
+			for (int i = 0; i < length; i++)
+			{
+				for (int j = i+1; j < length; j++)
 				{
-					(buildingList[i + 1], buildingList[i]) = (buildingList[i], buildingList[i + 1]);
-				}
-				else
-				{
-					i++;
+					if (Distance(array[i].GlobalPosition, pos) > Distance(array[j].GlobalPosition, pos))
+					{
+						temp = array[i];
+
+						array[i] = array[j];
+
+						array[j] = temp;
+					}
 				}
 			}
 
-			return buildingList;
+			return array;        
 		}
 
-		public static List<Harvestable> SortList(Vector2 pos, List<Harvestable> harvestableList)
+		// Sorts -> Smallest first
+		public static List<Harvestable> SortList(Vector2 pos, List<Harvestable> array)
 		{
-			for (int i = 0; i < harvestableList.Count - 1;)
-			{
-				var current = harvestableList[i];
-				var next = harvestableList[i + 1];
+			int length = array.Count;
 
-				if (Distance(next.GlobalPosition, pos) > Distance(current.GlobalPosition, pos))
+			Harvestable temp = array[0];
+
+			for (int i = 0; i < length; i++)
+			{
+				for (int j = i+1; j < length; j++)
 				{
-					(harvestableList[i + 1], harvestableList[i]) = (harvestableList[i], harvestableList[i + 1]);
-				}
-				else
-				{
-					i++;
+					if (Distance(array[i].GlobalPosition, pos) > Distance(array[j].GlobalPosition, pos))
+					{
+						temp = array[i];
+
+						array[i] = array[j];
+
+						array[j] = temp;
+					}
 				}
 			}
 
-			return harvestableList;
+			return array;        
 		}
+
+		
 
 		public static bool TryStartTimedSingletonAction(Action act, float delay)
 		{
