@@ -15,7 +15,7 @@ public partial class Hud : CanvasLayer
 	[Export] public RichTextLabel ResourcesLabel;
 	[Export] public Label CardMessageLabel;
 
-	[Export] public Panel tutorialPanel;
+	[Export] public Sprite2D tutorialPanel;
 	[Export] public Label tutorialLabel;
 
 	[ExportGroup("Menus")]
