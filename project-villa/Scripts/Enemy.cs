@@ -105,6 +105,7 @@ public partial class Enemy : Node2D
 				IncrementCurrentAction();
 
 				Compute.TryStartTimedSingletonAction(DoCurrentAction, 2);
+			
 				
 				break;
 
@@ -146,18 +147,31 @@ public partial class Enemy : Node2D
 						return;
 					}
 
-					if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
+					if(EnoughResources(cardToPlay))
 					{
-						Compute.TimeAction(MainCamera.instance.SetTarget, i, playPos);
-						hand.Remove(cardToPlay);
-						i++;
-					}  else if(failedAmount > 100)
-					{
-						i++;
+						if(cardToPlay.TryPlay(this, CardPlayController.instance, playPos))
+						{
+							stoneAmount =- cardToPlay.StoneCost;
+							woodAmount =- cardToPlay.WoodCost;
+							magicAmount =- cardToPlay.MagicCost;
+							foodAmount =- cardToPlay.FoodCost;
+
+							Compute.TimeAction(MainCamera.instance.SetTarget, i, playPos);
+							hand.Remove(cardToPlay);
+							i++;
+						}  else if(failedAmount > 100)
+						{
+							i++;
+						} else
+						{
+							failedAmount++;
+						}
 					} else
 					{
-						failedAmount++;
+						i++;
 					}
+
+					
 				}
 
 				Compute.TimeAction(IncrementCurrentAction, turnCardPlayAmount + 0.5f);
@@ -217,6 +231,18 @@ public partial class Enemy : Node2D
 				Compute.TimeAction(MarkAsDone, enemyTroopCount + 2);
 				break;
 		}
+	}
+
+	public bool EnoughResources(Card card)
+	{
+		if(stoneAmount >= card.StoneCost && woodAmount >= card.WoodCost && magicAmount >= card.MagicCost && foodAmount >= card.FoodCost)
+		{
+			return true;
+		} else
+		{
+			return false;
+		}
+		
 	}
 
 	public void MarkAsDone()

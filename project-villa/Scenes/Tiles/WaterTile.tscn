@@ -9,20 +9,20 @@ size = Vector2(126, 128)
 
 [node name="WaterTile" type="Node2D" unique_id=510889725]
 
-[node name="Graphics" type="Sprite2D" parent="." unique_id=1265410453]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=229245507]
 texture = ExtResource("1_eu31c")
 
-[node name="Area2D" type="Area2D" parent="Graphics" unique_id=850750638 node_paths=PackedStringArray("graphics")]
+[node name="Area2D" type="Area2D" parent="Sprite2D" unique_id=850750638 node_paths=PackedStringArray("graphics")]
 script = ExtResource("2_eu31c")
 graphics = NodePath("..")
 tileType = "water"
 walkable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Graphics/Area2D" unique_id=1487479412]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Sprite2D/Area2D" unique_id=1487479412]
 shape = SubResource("RectangleShape2D_ab2ii")
 
-[node name="TileBasicBorder" type="Sprite2D" parent="Graphics" unique_id=2045391325]
+[node name="TileBasicBorder" type="Sprite2D" parent="Sprite2D" unique_id=2045391325]
 texture = ExtResource("3_eu31c")
 
-[connection signal="mouse_entered" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseEntered"]
-[connection signal="mouse_exited" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseExited"]
+[connection signal="mouse_entered" from="Sprite2D/Area2D" to="Sprite2D/Area2D" method="OnMouseEntered"]
+[connection signal="mouse_exited" from="Sprite2D/Area2D" to="Sprite2D/Area2D" method="OnMouseExited"]

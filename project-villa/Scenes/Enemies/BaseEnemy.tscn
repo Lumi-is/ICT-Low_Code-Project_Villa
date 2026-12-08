@@ -5,36 +5,54 @@
 [ext_resource type="Script" uid="uid://d0ae25o8vdvxw" path="res://Scripts/Cards/BuildCard.cs" id="3_3kqih"]
 [ext_resource type="Script" uid="uid://bhiwttlhqrw13" path="res://Scripts/Cards/TroopCard.cs" id="4_3kqih"]
 [ext_resource type="PackedScene" uid="uid://1tjprmme84l" path="res://Scenes/Buildings/EnemyBuildings/EnemyTownCentre.tscn" id="5_h8b0u"]
-[ext_resource type="Texture2D" uid="uid://bjw6iw267y6bt" path="res://Graphics/Buildings/Enemy/human_town_center.png" id="6_425oj"]
+
+[sub_resource type="Resource" id="Resource_iocll"]
+script = ExtResource("3_3kqih")
+path = "res://Scenes/Buildings/EnemyBuildings/EnemyFactory.tscn"
+DisplayName = "Build Factory"
+WoodCost = 10
+StoneCost = 20
+metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Resource" id="Resource_05r3a"]
 script = ExtResource("3_3kqih")
 path = "res://Scenes/Buildings/EnemyBuildings/EnemyHousing.tscn"
 DisplayName = "Enemy Housing"
+WoodCost = 20
+StoneCost = 10
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Resource" id="Resource_5kk2g"]
 script = ExtResource("4_3kqih")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopRook.tscn"
 DisplayName = "Enemy Rook"
+FoodCost = 30
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
 [sub_resource type="Resource" id="Resource_425oj"]
 script = ExtResource("4_3kqih")
 path = "res://Scenes/Troops/EnemyTroops/EnemyTroopBishop.tscn"
 DisplayName = "Bishop"
+FoodCost = 30
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
+size = Vector2(512, 512)
 
 [node name="BaseEnemy" type="Node2D" unique_id=1768514008]
 z_index = 1
 script = ExtResource("1_dvkj7")
-cardPool = Array[ExtResource("2_w42t2")]([SubResource("Resource_05r3a"), SubResource("Resource_5kk2g"), SubResource("Resource_425oj")])
+cardPool = Array[ExtResource("2_w42t2")]([SubResource("Resource_iocll"), SubResource("Resource_05r3a"), SubResource("Resource_5kk2g"), SubResource("Resource_425oj")])
 troopSearchRange = Vector2i(4, 4)
 townCentreSearchRange = Vector2i(3, 3)
 buildingSearchRange = Vector2i(2, 2)
 harvestableSearchRange = Vector2i(4, 4)
 
 [node name="TownCentre" parent="." unique_id=1941866764 node_paths=PackedStringArray("enemy", "owner") instance=ExtResource("5_h8b0u")]
-texture = ExtResource("6_425oj")
 enemy = NodePath("..")
 owner = NodePath("..")
+
+[node name="Area2D" type="Area2D" parent="TownCentre" unique_id=208499480]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TownCentre/Area2D" unique_id=500176099]
+shape = SubResource("RectangleShape2D_ab2ii")

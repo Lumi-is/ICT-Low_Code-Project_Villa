@@ -7,3 +7,4 @@
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_l3ylm")
 script = ExtResource("2_iolrg")
+foodAmount = 5
