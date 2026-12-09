@@ -64,7 +64,7 @@ metadata/_custom_type_script = "uid://c0w1j5lyn14oe"
 [sub_resource type="Resource" id="Resource_nrmsl"]
 script = ExtResource("7_hm266")
 DisplayName = "Walking Troops"
-Description = "Spawns a troop which walks straight, either horizontally or vertically. 
+Description = "Spawns a troop which walks either horizontally or vertically. 
 Max 2 steps / turn.  "
 AccentColor = Color(0.62241155, 0.4340046, 0.9346616, 1)
 FoodCost = 25
@@ -75,9 +75,8 @@ metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 script = ExtResource("7_hm266")
 path = "res://Scenes/Troops/TroopBishop.tscn"
 DisplayName = "Flying Dragon"
-Description = "Spawns a troop which can fly diagonally.
-Max 2 steps / turn.
-Can fly over water."
+Description = "Spawns a troop which flies diagonally.
+Max 2 steps / turn."
 AccentColor = Color(0.7699793, 0.44455805, 0.45512408, 1)
 FoodCost = 35
 ShopPrice = 20

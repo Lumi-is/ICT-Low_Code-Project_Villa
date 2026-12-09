@@ -66,8 +66,8 @@ public partial class TownCentreBuilding : Building
 		//add cards to player
 		ResourceManager.Add(ResourceManager.ResourceType.Wood, 5 * level);
 		ResourceManager.Add(ResourceManager.ResourceType.Stone, 5 * level);
-		ResourceManager.Add(ResourceManager.ResourceType.Magic, 3 * level);
-		ResourceManager.Add(ResourceManager.ResourceType.Food, 3 * level);
+		ResourceManager.Add(ResourceManager.ResourceType.Magic, 5 * level);
+		ResourceManager.Add(ResourceManager.ResourceType.Food, 5 * level);
 	}
 
 	public static Node2D GetInstance()
