@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b66anvwa3rqo8" path="res://Graphics/Tiles/TopForestBotFieldDecline.png" id="1_a7wwn"]
 [ext_resource type="Script" uid="uid://cgprejno0doeh" path="res://Scripts/Tile.cs" id="2_ssjie"]
-[ext_resource type="Texture2D" uid="uid://rg3ef4ytr5a5" path="res://Graphics/Tiles/tile_basic_border.png" id="3_wm1wm"]
+[ext_resource type="Texture2D" uid="uid://br388yjsb1yo2" path="res://Graphics/Tiles/tile_border_green_fixed.png" id="3_a7wwn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
 size = Vector2(126, 128)
@@ -21,7 +21,7 @@ tileType = "forest"
 shape = SubResource("RectangleShape2D_ab2ii")
 
 [node name="TileBasicBorder" type="Sprite2D" parent="Graphics" unique_id=803901729]
-texture = ExtResource("3_wm1wm")
+texture = ExtResource("3_a7wwn")
 
 [connection signal="mouse_entered" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseEntered"]
 [connection signal="mouse_exited" from="Graphics/Area2D" to="Graphics/Area2D" method="OnMouseExited"]
