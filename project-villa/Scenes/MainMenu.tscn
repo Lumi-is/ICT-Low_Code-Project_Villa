@@ -102,16 +102,21 @@ environment = SubResource("Environment_ab2ii")
 [node name="CanvasModulate" type="CanvasModulate" parent="." unique_id=1784842185]
 color = Color(0.83952415, 0.7528677, 0.7833561, 1)
 
-[node name="Title" type="Sprite2D" parent="." unique_id=631341197]
+[node name="not a title" type="Sprite2D" parent="." unique_id=631341197]
 position = Vector2(226, 154)
 scale = Vector2(0.12, 0.12)
 texture = ExtResource("8_koqhg")
 
-[node name="Title2" type="Sprite2D" parent="Title" unique_id=574254703]
+[node name="not a title either" type="Sprite2D" parent="not a title" unique_id=574254703]
 modulate = Color(0, 0, 0, 0.5)
 position = Vector2(20, 25)
 scale = Vector2(0.99999994, 0.99999994)
 texture = ExtResource("8_koqhg")
+
+[node name="GameTitle" type="Label" parent="." unique_id=929130017]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 24.0
 
 [connection signal="mouse_entered" from="VBoxContainer/StartButton" to="HoverSound" method="PlaySound"]
 [connection signal="pressed" from="VBoxContainer/StartButton" to="ClickSound" method="PlaySound"]
