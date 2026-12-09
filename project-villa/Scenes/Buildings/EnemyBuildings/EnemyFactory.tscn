@@ -3,7 +3,17 @@
 [ext_resource type="Texture2D" uid="uid://c38wstwuhtf4u" path="res://Graphics/Buildings/Enemy/human_workshop.png" id="1_tevmr"]
 [ext_resource type="Script" uid="uid://b61ifrtfh0bly" path="res://Scripts/Factory.cs" id="2_7d51m"]
 
-[node name="Building" type="Sprite2D" unique_id=1941866764]
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 64.0
+
+[node name="Building" type="Area2D" unique_id=1941866764 node_paths=PackedStringArray("graphics")]
+z_index = 2
+script = ExtResource("2_7d51m")
+graphics = NodePath("Sprite2D")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("1_tevmr")
-script = ExtResource("2_7d51m")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")

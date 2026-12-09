@@ -3,13 +3,22 @@
 [ext_resource type="Texture2D" uid="uid://bjw6iw267y6bt" path="res://Graphics/Buildings/Enemy/human_town_center.png" id="1_o8f5q"]
 [ext_resource type="Script" uid="uid://ca6ex85635oe4" path="res://Scripts/EnemyTownCentre.cs" id="2_o8f5q"]
 
-[node name="Building" type="Sprite2D" unique_id=1941866764]
+[sub_resource type="CircleShape2D" id="CircleShape2D_enemy"]
+radius = 64.0
+
+[node name="Building" type="Area2D" unique_id=1941866764 node_paths=PackedStringArray("graphics")]
 z_index = 6
-scale = Vector2(0.25, 0.25)
-texture = ExtResource("1_o8f5q")
 script = ExtResource("2_o8f5q")
+graphics = NodePath("Sprite2D")
 stoneAmount = 5
 woodAmount = 5
 magicAmount = 5
 foodAmount = 5
 tutorialText = "This is the Church of the humans - their main base of operations, if you will.  “You must destroy them, before they destroy us.”"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_o8f5q")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_enemy")

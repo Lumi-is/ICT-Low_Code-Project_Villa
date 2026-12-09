@@ -36,9 +36,6 @@ DisplayName = "Bishop"
 FoodCost = 30
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ab2ii"]
-size = Vector2(512, 512)
-
 [node name="BaseEnemy" type="Node2D" unique_id=1768514008]
 z_index = 1
 script = ExtResource("1_dvkj7")
@@ -55,8 +52,3 @@ harvestableSearchRange = Vector2i(4, 4)
 [node name="TownCentre" parent="." unique_id=1941866764 node_paths=PackedStringArray("enemy", "owner") instance=ExtResource("5_h8b0u")]
 enemy = NodePath("..")
 owner = NodePath("..")
-
-[node name="Area2D" type="Area2D" parent="TownCentre" unique_id=208499480]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="TownCentre/Area2D" unique_id=500176099]
-shape = SubResource("RectangleShape2D_ab2ii")
