@@ -107,6 +107,12 @@ position = Vector2(226, 154)
 scale = Vector2(0.12, 0.12)
 texture = ExtResource("8_koqhg")
 
+[node name="Title2" type="Sprite2D" parent="Title" unique_id=574254703]
+modulate = Color(0, 0, 0, 0.5)
+position = Vector2(20, 25)
+scale = Vector2(0.99999994, 0.99999994)
+texture = ExtResource("8_koqhg")
+
 [connection signal="mouse_entered" from="VBoxContainer/StartButton" to="HoverSound" method="PlaySound"]
 [connection signal="pressed" from="VBoxContainer/StartButton" to="ClickSound" method="PlaySound"]
 [connection signal="mouse_entered" from="VBoxContainer/OptionsButton" to="HoverSound" method="PlaySound"]

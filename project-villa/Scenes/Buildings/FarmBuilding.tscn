@@ -8,7 +8,7 @@
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_l3ylm")
 script = ExtResource("2_iolrg")
-foodAmount = 2
+foodAmount = 5
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1265802632]
 position = Vector2(-119.999985, -54.999996)

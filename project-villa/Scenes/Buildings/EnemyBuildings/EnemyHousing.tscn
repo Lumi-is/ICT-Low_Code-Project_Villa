@@ -11,9 +11,9 @@ z_index = 2
 script = ExtResource("2_nrfs6")
 graphics = NodePath("Sprite2D")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=765588635]
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_gjuwh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1519826666]
 shape = SubResource("CircleShape2D_enemy")

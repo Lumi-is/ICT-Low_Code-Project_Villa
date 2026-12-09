@@ -38,7 +38,7 @@ public partial class Harvestable : Placeable, IClickable
 
 	public void Highlight()
 	{
-		if(OptionsMenu.tutorialsOnOff)
+		if(OptionsMenu.tutorialsOnOff && tutorialText != "")
 		{
 			Hud.instance.tutorialLabel.Text = tutorialText;
 			Hud.instance.tutorialPanel.Show();

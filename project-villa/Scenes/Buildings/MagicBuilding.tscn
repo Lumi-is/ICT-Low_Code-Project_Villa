@@ -7,4 +7,4 @@
 scale = Vector2(0.2, 0.2)
 texture = ExtResource("1_hwc1p")
 script = ExtResource("2_t8ec3")
-magicAmount = 2
+magicAmount = 5

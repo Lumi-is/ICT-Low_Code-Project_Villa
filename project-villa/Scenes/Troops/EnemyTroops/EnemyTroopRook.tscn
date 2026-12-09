@@ -23,5 +23,5 @@ texture = ExtResource("2_5kk2g")
 shape = SubResource("CircleShape2D_bivv0")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=1928223540]
-energy = 0.67
+energy = 0.2
 texture = ExtResource("3_h26yq")

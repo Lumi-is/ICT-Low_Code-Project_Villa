@@ -9,7 +9,7 @@
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("1_f5sbr")
 script = ExtResource("2_2smm0")
-stoneAmount = 2
+stoneAmount = 5
 
 [node name="RookWitches" type="Sprite2D" parent="." unique_id=712260792]
 position = Vector2(-64.000015, 67.99999)

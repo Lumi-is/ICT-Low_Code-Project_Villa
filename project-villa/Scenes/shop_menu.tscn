@@ -12,11 +12,11 @@
 script = ExtResource("4_hm266")
 path = "res://Scenes/Buildings/FarmBuilding.tscn"
 DisplayName = "Build Farm"
-Description = "Provides 2 food per turn."
+Description = "Provides 5 food per turn."
 AccentColor = Color(0.8070275, 0.64666104, 0.4517278, 1)
-WoodCost = 15
+WoodCost = 35
 StoneCost = 20
-ShopPrice = 12
+ShopPrice = 20
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
 [sub_resource type="Resource" id="Resource_h1qh4"]
@@ -27,8 +27,8 @@ level 2: 5 or more housing
 level3: 15 or more housing"
 Category = "Building"
 AccentColor = Color(0.40406618, 0.6407748, 0.9510061, 1)
-WoodCost = 5
-StoneCost = 5
+WoodCost = 15
+StoneCost = 15
 ShopPrice = 5
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
@@ -37,18 +37,19 @@ script = ExtResource("6_hik0y")
 DisplayName = "Draw Cards"
 Description = "Draws two cards. If your hand is full, they go to the deck."
 AccentColor = Color(0.3475886, 0.69011426, 0.36525872, 1)
-MagicCost = 10
+MagicCost = 25
+ShopPrice = 15
 metadata/_custom_type_script = "uid://dus116ba6peu5"
 
 [sub_resource type="Resource" id="Resource_xbhrw"]
 script = ExtResource("4_hm266")
 path = "res://Scenes/Buildings/MineBuilding.tscn"
 DisplayName = "Build Mine"
-Description = "Gives 2 stone per turn."
+Description = "Gives 5 stone per turn."
 Category = "Building"
 AccentColor = Color(0.836807, 0.55097497, 0.22750449, 1)
-WoodCost = 5
-StoneCost = 15
+WoodCost = 15
+StoneCost = 35
 ShopPrice = 12
 metadata/_custom_type_script = "uid://d0ae25o8vdvxw"
 
@@ -57,7 +58,7 @@ script = ExtResource("6_xbhrw")
 DisplayName = "Explosive Spell"
 Description = "Destroys any building/troop on the tile where this spell is played."
 AccentColor = Color(0.91831225, 0.29846334, 0.3852321, 1)
-MagicCost = 15
+MagicCost = 35
 ShopPrice = 15
 metadata/_custom_type_script = "uid://c0w1j5lyn14oe"
 
@@ -67,8 +68,9 @@ DisplayName = "Walking Troops"
 Description = "Spawns a troop which walks either horizontally or vertically. 
 Max 2 steps / turn.  "
 AccentColor = Color(0.62241155, 0.4340046, 0.9346616, 1)
-FoodCost = 25
-ShopPrice = 15
+MagicCost = 10
+FoodCost = 40
+ShopPrice = 20
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
 [sub_resource type="Resource" id="Resource_hik0y"]
@@ -78,7 +80,8 @@ DisplayName = "Flying Dragon"
 Description = "Spawns a troop which flies diagonally.
 Max 2 steps / turn."
 AccentColor = Color(0.7699793, 0.44455805, 0.45512408, 1)
-FoodCost = 35
+MagicCost = 25
+FoodCost = 60
 ShopPrice = 20
 metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 
@@ -86,10 +89,10 @@ metadata/_custom_type_script = "uid://bhiwttlhqrw13"
 script = ExtResource("4_hm266")
 path = "res://Scenes/Buildings/MagicBuilding.tscn"
 DisplayName = "Build Shrine"
-Description = "Provides 2 magic per turn."
+Description = "Provides 5 magic per turn."
 Category = "Building"
 AccentColor = Color(0.89220667, 0.50100774, 0.7649694, 1)
-WoodCost = 35
+WoodCost = 45
 StoneCost = 25
 MagicCost = 10
 ShopPrice = 25

@@ -10,10 +10,11 @@ radius = 64.0
 z_index = 2
 script = ExtResource("2_7d51m")
 graphics = NodePath("Sprite2D")
+tutorialText = "A Workshop, using which the humans get their resources. \"The insatiable greed of man will be their downfall.\""
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=340276005]
 scale = Vector2(0.16, 0.16)
 texture = ExtResource("1_tevmr")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=945018923]
 shape = SubResource("CircleShape2D_enemy")
