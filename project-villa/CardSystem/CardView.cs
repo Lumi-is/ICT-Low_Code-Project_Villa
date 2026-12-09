@@ -18,6 +18,8 @@ public partial class CardView : Control
 	private TextureRect _artwork;
 	private PanelContainer _panel;
 	private StyleBoxFlat _style;
+	[Export] public Panel desc_panel;
+	private StyleBoxFlat _desc_style;
 
 	public override void _Ready()
 	{
@@ -44,7 +46,23 @@ public partial class CardView : Control
 			BorderWidthBottom = 2,
 			BorderColor = new Color("#e0b85a"),
 		};
+
+		_desc_style = new StyleBoxFlat
+		{
+			BgColor = new Color("#141b26"),
+			CornerRadiusTopLeft = 14,
+			CornerRadiusTopRight = 14,
+			CornerRadiusBottomLeft = 14,
+			CornerRadiusBottomRight = 14,
+			BorderWidthLeft = 2,
+			BorderWidthTop = 2,
+			BorderWidthRight = 2,
+			BorderWidthBottom = 2,
+			BorderColor = new Color("#e0b85a"),
+		};
+
 		_panel.AddThemeStyleboxOverride("panel", _style);
+		desc_panel.AddThemeStyleboxOverride("panel", _desc_style);
 
 		Resized += SetPivot;
 		SetPivot();
@@ -156,6 +174,8 @@ public partial class CardView : Control
 		_category.Text = Card.Category.ToUpper();
 		_style.BorderColor = Card.AccentColor;
 		_style.BgColor = Card.AccentColor.Darkened(0.15f);
+		_desc_style.BorderColor = Card.AccentColor;
+		_desc_style.BgColor = Card.AccentColor.Lightened(0.35f);
 
 		if (_artwork != null)
 		{

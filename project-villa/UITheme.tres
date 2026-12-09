@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://dyj55fj53ka1a"]
 
-[ext_resource type="FontFile" uid="uid://cl8qjxyd8c5cr" path="res://Fonts/AgravePro-VariableFont_wght.ttf" id="1_font"]
+[ext_resource type="FontFile" uid="uid://b1ifj0uedphya" path="res://Fonts/AgravePro-Bold.ttf" id="1_cqvjm"]
 
 [resource]
-default_font = ExtResource("1_font")
+default_font = ExtResource("1_cqvjm")

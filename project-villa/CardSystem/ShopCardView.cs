@@ -22,6 +22,9 @@ public partial class ShopCardView : Control
 	private PanelContainer _panel;
 	private StyleBoxFlat _style;
 
+	[Export] public Panel _desc_panel;
+	private StyleBoxFlat _desc_style;
+
 	public override void _Ready()
 	{
 		_title = GetNode<Label>("%Title");
@@ -49,7 +52,22 @@ public partial class ShopCardView : Control
 			BorderWidthBottom = 2,
 			BorderColor = new Color("#e0b85a"),
 		};
+
+		_desc_style = new StyleBoxFlat
+		{
+			BgColor = new Color("#141b26"),
+			CornerRadiusTopLeft = 14,
+			CornerRadiusTopRight = 14,
+			CornerRadiusBottomLeft = 14,
+			CornerRadiusBottomRight = 14,
+			BorderWidthLeft = 2,
+			BorderWidthTop = 2,
+			BorderWidthRight = 2,
+			BorderWidthBottom = 2,
+			BorderColor = new Color("#e0b85a"),
+		};
 		_panel.AddThemeStyleboxOverride("panel", _style);
+		_desc_panel.AddThemeStyleboxOverride("panel", _desc_style);
 
 		_buyButton.Pressed += OnBuyPressed;
 		UpdateVisuals();
@@ -90,6 +108,8 @@ public partial class ShopCardView : Control
 		_price.Text = Card.ShopPrice <= 0 ? "Price: Free" : "Price: " + Card.ShopPrice + " Magic";
 		_style.BorderColor = Card.AccentColor;
 		_style.BgColor = Card.AccentColor.Darkened(0.15f);
+		_desc_style.BorderColor = Card.AccentColor;
+		_desc_style.BgColor = Card.AccentColor.Lightened(0.35f);
 
 		if (_artwork != null)
 		{

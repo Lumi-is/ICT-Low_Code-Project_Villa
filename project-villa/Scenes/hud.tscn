@@ -186,21 +186,23 @@ layout_mode = 2
 text = "Time Of Day: Dusk"
 
 [node name="TextInfoBox" type="Sprite2D" parent="." unique_id=1534776521]
-position = Vector2(390.00003, 934)
-scale = Vector2(0.35, 0.35)
+position = Vector2(417, 932.00006)
+scale = Vector2(0.45, 0.45)
 texture = ExtResource("11_piegi")
 
 [node name="TutorialText" type="Label" parent="TextInfoBox" unique_id=532780817]
-offset_left = -660.0001
-offset_top = -180.00005
-offset_right = 739.9999
-offset_bottom = 142.85713
+offset_left = -717.14294
+offset_top = -171.42862
+offset_right = 731.42847
+offset_bottom = 151.42856
 theme = ExtResource("11_4f5kr")
 theme_override_colors/font_color = Color(0.23263052, 4.9803293e-05, 0.24358255, 1)
 theme_override_colors/font_shadow_color = Color(0.086104214, 0.086104214, 0.086104214, 0.22900002)
-theme_override_font_sizes/font_size = 68
+theme_override_font_sizes/font_size = 48
 text = "This is the tutorial box. 
-It will tell you all sorts of things. "
+It will tell you all sorts of things. 
+Test
+Test"
 autowrap_mode = 3
 text_overrun_behavior = 2
 

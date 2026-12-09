@@ -101,11 +101,11 @@ public partial class Troop : Placeable, IClickable, IDraggable
 				faceDict.Add(new(-1,-1),textures[3]);
 			}
 			// Moves like a bishop from chess
-			bool[] row0 = {false, false, false, false, false};
+			bool[] row0 = {true, false, false, false, true};
 			bool[] row1 = {false, true, false, true, false};
 			bool[] row2 = {false, false, startPos, false, false};
 			bool[] row3 = {false, true, false, true, false};
-			bool[] row4 = {false, false, false, false, false};
+			bool[] row4 = {true, false, false, false, true};
 			viableLocations[0] = row0;
 			viableLocations[1] = row1;
 			viableLocations[2] = row2;

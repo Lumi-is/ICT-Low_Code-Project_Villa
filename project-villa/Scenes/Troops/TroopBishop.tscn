@@ -19,7 +19,7 @@ graphics = NodePath("Sprite2D")
 canFly = true
 canTurn = true
 textures = Array[Texture2D]([ExtResource("2_k6axc"), ExtResource("3_l3rh2"), ExtResource("4_k86q2"), ExtResource("5_gedgd")])
-tutorialText = "A mighty dragon. Can move a maximum of one tile per turn diagonally. Can fly over water. “A symbol of destruction for man, but a symbol of peace for us.”"
+tutorialText = "A mighty dragon. Can move a maximum of two tiles per turn diagonally. Can fly over water. “A symbol of destruction for man, but a symbol of peace for us.”"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=23153516]
 z_index = 4
